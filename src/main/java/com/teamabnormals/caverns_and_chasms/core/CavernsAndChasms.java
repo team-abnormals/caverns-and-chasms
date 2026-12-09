@@ -24,7 +24,6 @@ import com.teamabnormals.caverns_and_chasms.core.registry.CCStructureTypes.CCStr
 import com.teamabnormals.caverns_and_chasms.core.registry.datapack.CCStructureRepaletters;
 import com.teamabnormals.caverns_and_chasms.core.registry.helper.CCBlockSubRegistryHelper;
 import com.teamabnormals.caverns_and_chasms.core.registry.helper.CCItemSubRegistryHelper;
-import com.teamabnormals.gallery.core.data.client.GalleryItemModelProvider;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.DataGenerator;
@@ -165,8 +164,6 @@ public class CavernsAndChasms {
 		generator.addProvider(client, new CCBlockStateProvider(output, helper));
 		generator.addProvider(client, new CCSpriteSourceProvider(output, provider, helper));
 		//generator.addProvider(client, new CCLanguageProvider(generator));
-
-		generator.addProvider(client, new GalleryItemModelProvider(MOD_ID, output, helper, provider));
 	}
 
 	private void registerPayloadHandlers(RegisterPayloadHandlersEvent event) {

@@ -43,8 +43,8 @@ public class CCItemTagsProvider extends BlueprintItemTagsProvider {
 		this.tag(Tags.Items.MUSIC_DISCS).add(MUSIC_DISC_ANALOGUE.get(), MUSIC_DISC_EPILOGUE.get(), MUSIC_DISC_COPY.get());
 		this.tag(ItemTags.PIGLIN_LOVED).add(CCBlocks.LAVA_LAMP.asItem(), CCBlocks.GOLDEN_BARS.asItem(), CCBlocks.GOLDEN_CHAIN.asItem(), GOLDEN_BUCKET.get(), GOLDEN_WATER_BUCKET.get(), GOLDEN_LAVA_BUCKET.get(), GOLDEN_MILK_BUCKET.get(), GOLDEN_POWDER_SNOW_BUCKET.get(), CCBlocks.GOLD_BRICKS.asItem(), CCBlocks.GOLD_BRICK_STAIRS.asItem(), CCBlocks.GOLD_BRICK_SLAB.asItem(), CCBlocks.GOLD_BRICK_WALL.asItem(), CCBlocks.CHISELED_GOLD_BRICKS.asItem());
 		this.tag(ItemTags.PIGLIN_REPELLENTS).add(CCBlocks.SOUL_BRAZIER.asItem());
-		this.tag(ItemTags.BOATS).add(AZALEA_BOAT.getFirst().get());
-		this.tag(ItemTags.CHEST_BOATS).add(AZALEA_BOAT.getSecond().get());
+		this.tag(ItemTags.BOATS).add(AZALEA_BOAT.get());
+		this.tag(ItemTags.CHEST_BOATS).add(AZALEA_CHEST_BOAT.get());
 		this.tag(BlueprintItemTags.FURNACE_BOATS).add(AZALEA_FURNACE_BOAT.get());
 		this.tag(BlueprintItemTags.LARGE_BOATS).add(LARGE_AZALEA_BOAT.get());
 		this.tag(ItemTags.ARROWS).add(LARGE_ARROW.get(), BLUNT_ARROW.get(), RICOCHET_ARROW.get());

@@ -238,7 +238,8 @@ public class CCItems {
 	public static final DeferredItem<Item> GOLDEN_POWDER_SNOW_BUCKET = ITEMS.createItem("golden_powder_snow_bucket", () -> new GoldenSolidBucketItem(Blocks.POWDER_SNOW, SoundEvents.POWDER_SNOW_PLACE, new Item.Properties().craftRemainder(GOLDEN_BUCKET.get()).stacksTo(1)));
 	public static final DeferredItem<Item> GOLDEN_MILK_BUCKET = ITEMS.createItem("golden_milk_bucket", () -> new GoldenMilkBucketItem(new Item.Properties().craftRemainder(GOLDEN_BUCKET.get()).stacksTo(1)));
 
-	public static final Pair<DeferredItem<BlueprintBoatItem>, DeferredItem<BlueprintBoatItem>> AZALEA_BOAT = ITEMS.createBoatAndChestBoatItem("azalea", CCBlocks.AZALEA_PLANKS);
+	public static final DeferredItem<Item> AZALEA_BOAT = ITEMS.createItem("azalea_boat", () -> new BoatItem(false, CCEnums.AZALEA_BOAT_TYPE.getValue(), new Item.Properties().stacksTo(1)));
+	public static final DeferredItem<Item> AZALEA_CHEST_BOAT = ITEMS.createItem("azalea_chest_boat", () -> new BoatItem(true, CCEnums.AZALEA_BOAT_TYPE.getValue(), new Item.Properties().stacksTo(1)));
 	public static final DeferredItem<Item> AZALEA_FURNACE_BOAT = ITEMS.createItem("azalea_furnace_boat", ModList.get().isLoaded("boatload") ? CCBoatTypes.AZALEA_FURNACE_BOAT : () -> new Item(new Item.Properties()));
 	public static final DeferredItem<Item> LARGE_AZALEA_BOAT = ITEMS.createItem("large_azalea_boat", ModList.get().isLoaded("boatload") ? CCBoatTypes.LARGE_AZALEA_BOAT : () -> new Item(new Item.Properties()));
 
@@ -327,7 +328,7 @@ public class CCItems {
 				.addItemsBefore(of(Items.FISHING_ROD), PACKING_CONTAINER)
 				.addItemsAfter(of(Items.ENDER_EYE), BEJEWELED_PEARL)
 				.addItemsBefore(of(Items.MUSIC_DISC_PIGSTEP), MUSIC_DISC_ANALOGUE, MUSIC_DISC_EPILOGUE)
-				.addItemsBefore(of(Items.BAMBOO_RAFT), AZALEA_BOAT.getFirst(), AZALEA_BOAT.getSecond())
+				.addItemsBefore(of(Items.BAMBOO_RAFT), AZALEA_BOAT, AZALEA_CHEST_BOAT)
 				.addItemsBefore(modLoaded(Items.BAMBOO_RAFT, "boatload"), AZALEA_FURNACE_BOAT, LARGE_AZALEA_BOAT)
 				.editor(event -> event.getParameters().holders().lookup(Registries.INSTRUMENT).ifPresent(registry -> {
 					generateInstrumentTypes(event, registry, COPPER_HORN.get(), CCInstrumentTags.HARMONY_COPPER_HORNS, CCInstrumentTags.MELODY_COPPER_HORNS, CCInstrumentTags.BASS_COPPER_HORNS);
