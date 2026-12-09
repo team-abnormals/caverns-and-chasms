@@ -7,6 +7,7 @@ public class CCConstants {
 	public static final String BOATLOAD = "boatload";
 	public static final String ENDERGETIC = "endergetic";
 	public static final String FARMERS_DELIGHT = "farmersdelight";
+	public static final String VANILLA_BACKPORT = "vanillabackport";
 	public static final String WOODWORKS = "woodworks";
 
 	public static final ResourceLocation BAMBOO_LADDER = ResourceLocation.fromNamespaceAndPath("woodworks", "bamboo_ladder");
@@ -24,5 +25,8 @@ public class CCConstants {
 
 	public static boolean farmersDelight() {
 		return ModList.get().isLoaded(FARMERS_DELIGHT);
+	}
+	public static boolean vanillaBackport() {
+		return ModList.get().isLoaded(VANILLA_BACKPORT);
 	}
 }

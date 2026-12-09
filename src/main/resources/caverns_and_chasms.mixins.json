@@ -1,6 +1,7 @@
 {
   "required": true,
   "package": "com.teamabnormals.caverns_and_chasms.core.mixin",
+  "plugin": "com.teamabnormals.caverns_and_chasms.core.mixin.CCMixinPlugin",
   "compatibilityLevel": "JAVA_21",
   "minVersion": "0.8",
   "refmap": "caverns_and_chasms.refmap.json",
@@ -14,6 +15,7 @@
     "PlayerListMixin",
     "ServerGamePacketListenerImplMixin",
     "ServerLevelMixin",
+    "SpearRendererMixin",
     "VanillaInventoryCodeHooksMixin",
     "block.BaseFireBlockMixin",
     "block.BlockBehaviourAccessor",

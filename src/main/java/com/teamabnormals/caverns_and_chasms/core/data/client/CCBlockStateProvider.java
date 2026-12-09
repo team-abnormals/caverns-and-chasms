@@ -20,8 +20,10 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.block.state.properties.RailShape;
 import net.neoforged.neoforge.client.model.generators.*;
 import net.neoforged.neoforge.client.model.generators.ModelFile.ExistingModelFile;
@@ -360,6 +362,7 @@ public class CCBlockStateProvider extends BlueprintBlockStateProvider {
 		this.woodworksBlocks(AZALEA_PLANKS, AZALEA_BOARDS, AZALEA_LADDER, AZALEA_BOOKSHELF, AZALEA_BEEHIVE, AZALEA_CHEST, TRAPPED_AZALEA_CHEST);
 		this.chiseledBookshelfBlock(CHISELED_AZALEA_BOOKSHELF, ALTERNATE_BOOKSHELF_POSITIONS);
 		this.cabinetBlock(AZALEA_CABINET);
+		this.shelfBlock(AZALEA_SHELF, STRIPPED_AZALEA_LOG);
 
 		this.falseHopeBlock(FALSE_HOPE, POTTED_FALSE_HOPE);
 
@@ -1228,5 +1231,46 @@ public class CCBlockStateProvider extends BlueprintBlockStateProvider {
 	public ResourceLocation blockModel(Block block) {
 		ResourceLocation name = BuiltInRegistries.BLOCK.getKey(block);
 		return ResourceLocation.fromNamespaceAndPath(name.getNamespace(), ModelProvider.BLOCK_FOLDER + "/" + name.getPath());
+	}
+
+	public final void shelfBlock(DeferredBlock<Block> shelf, DeferredBlock<Block> strippedLog) {
+		ResourceLocation texture = blockTexture(shelf.get());
+		ResourceLocation particle = blockTexture(strippedLog.get());
+
+		MultiPartBlockStateBuilder builder = getMultipartBuilder(shelf.get());
+
+		addShelfPart(builder, shelf, "template_shelf_body", texture, particle, null, null);
+		addShelfPart(builder, shelf, "template_shelf_unpowered", texture, particle, false, null);
+		addShelfPart(builder, shelf, "template_shelf_unconnected", texture, particle, true, "unconnected");
+		addShelfPart(builder, shelf, "template_shelf_left", texture, particle, true, "left");
+		addShelfPart(builder, shelf, "template_shelf_center", texture, particle, true, "center");
+		addShelfPart(builder, shelf, "template_shelf_right", texture, particle, true, "right");
+		ModelFile inventory = shelfModel(shelf, "template_shelf_inventory", texture, particle);
+
+		this.itemModels().withExistingParent(name(shelf.get()), inventory.getLocation());
+	}
+
+	private void addShelfPart(MultiPartBlockStateBuilder builder, DeferredBlock<Block> shelf, String template, ResourceLocation texture, ResourceLocation particle, Boolean powered, String sideChain) {
+		ModelFile model = shelfModel(shelf, template, texture, particle);
+		for (Direction direction : Direction.Plane.HORIZONTAL) {
+			MultiPartBlockStateBuilder.PartBuilder part = builder.part().modelFile(model).rotationY(((int) direction.toYRot() + 180) % 360).addModel();
+			part.condition(BlockStateProperties.HORIZONTAL_FACING, direction);
+			if (powered != null) {
+				part.condition(BlockStateProperties.POWERED, powered);
+			}
+
+			if (sideChain != null) {
+				Property<?> property = shelf.get().getStateDefinition().getProperty("side_chain");
+				addSideChainCondition(part, property, sideChain);
+			}
+		}
+	}
+
+	private static <T extends Comparable<T>> void addSideChainCondition(MultiPartBlockStateBuilder.PartBuilder part, Property<T> property, String value) {
+		part.condition(property, property.getValue(value).orElseThrow());
+	}
+
+	private ModelFile shelfModel(DeferredBlock<Block> shelf, String template, ResourceLocation texture, ResourceLocation particle) {
+		return models().withExistingParent(name(shelf.get()) + template.replace("template", ""), mcLoc("block/" + template)).texture("all", texture).texture("particle", particle);
 	}
 }

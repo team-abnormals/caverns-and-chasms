@@ -466,6 +466,7 @@ public class CCLootTableProvider extends LootTableProvider {
 			this.add(AZALEA_BOOKSHELF.get(), (block) -> createSingleItemTableWithSilkTouch(block, Items.BOOK, ConstantValue.exactly(3.0F)));
 			this.dropWhenSilkTouch(CHISELED_AZALEA_BOOKSHELF.get());
 			this.add(AZALEA_CABINET.get(), this::createNameableBlockEntityTable);
+			this.dropSelf(AZALEA_SHELF.get());
 
 			this.dropSelf(FALSE_HOPE.get());
 			this.dropSelf(MOSCHATEL.get());

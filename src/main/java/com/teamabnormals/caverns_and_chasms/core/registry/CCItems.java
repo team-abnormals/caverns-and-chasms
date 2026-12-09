@@ -1,5 +1,7 @@
 package com.teamabnormals.caverns_and_chasms.core.registry;
 
+import com.blackgear.vanillabackport.common.level.items.NautilusArmorItem;
+import com.blackgear.vanillabackport.common.level.items.spear.SpearItem;
 import com.teamabnormals.blueprint.core.util.item.CreativeModeTabContentsPopulator;
 import com.teamabnormals.blueprint.core.util.registry.BlockSubRegistryHelper;
 import com.teamabnormals.caverns_and_chasms.common.block.holdable.MovingDoorType;
@@ -24,6 +26,7 @@ import com.teamabnormals.caverns_and_chasms.core.registry.datapack.CCTrimPattern
 import com.teamabnormals.caverns_and_chasms.core.registry.helper.CCItemSubRegistryHelper;
 import com.teamabnormals.caverns_and_chasms.integration.boatload.CCBoatTypes;
 import com.teamabnormals.caverns_and_chasms.integration.farmersdelight.FDIntegration;
+import com.teamabnormals.caverns_and_chasms.integration.vanillabackport.VBIntegration;
 import it.unimi.dsi.fastutil.objects.ObjectSortedSet;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -171,6 +174,24 @@ public class CCItems {
 	public static final DeferredItem<Item> WAXED_OXIDIZED_COPPER_HORSE_ARMOR = ITEMS.createItem("waxed_oxidized_copper_horse_armor", () -> new CopperHorseArmorItem(CCArmorMaterials.OXIDIZED_COPPER, new Item.Properties().stacksTo(1)));
 	public static final DeferredItem<Item> WAXED_OXIDIZED_COPPER_KNIFE = ITEMS.createItem("waxed_oxidized_copper_knife", CCConstants.farmersDelight() ? FDIntegration.WAXED_OXIDIZED_COPPER_KNIFE : () -> new Item(new Properties()));
 
+	public static final DeferredItem<Item> COPPER_SPEAR = ITEMS.createItem("copper_spear", CCConstants.vanillaBackport() ? VBIntegration.COPPER_SPEAR : () -> new Item(new Properties()));
+	public static final DeferredItem<Item> EXPOSED_COPPER_SPEAR = ITEMS.createItem("exposed_copper_spear", CCConstants.vanillaBackport() ? VBIntegration.EXPOSED_COPPER_SPEAR : () -> new Item(new Properties()));
+	public static final DeferredItem<Item> WEATHERED_COPPER_SPEAR = ITEMS.createItem("weathered_copper_spear", CCConstants.vanillaBackport() ? VBIntegration.WEATHERED_COPPER_SPEAR : () -> new Item(new Properties()));
+	public static final DeferredItem<Item> OXIDIZED_COPPER_SPEAR = ITEMS.createItem("oxidized_copper_spear", CCConstants.vanillaBackport() ? VBIntegration.OXIDIZED_COPPER_SPEAR : () -> new Item(new Properties()));
+	public static final DeferredItem<Item> WAXED_COPPER_SPEAR = ITEMS.createItem("waxed_copper_spear", CCConstants.vanillaBackport() ? VBIntegration.WAXED_COPPER_SPEAR : () -> new Item(new Properties()));
+	public static final DeferredItem<Item> WAXED_EXPOSED_COPPER_SPEAR = ITEMS.createItem("waxed_exposed_copper_spear", CCConstants.vanillaBackport() ? VBIntegration.WAXED_EXPOSED_COPPER_SPEAR : () -> new Item(new Properties()));
+	public static final DeferredItem<Item> WAXED_WEATHERED_COPPER_SPEAR = ITEMS.createItem("waxed_weathered_copper_spear", CCConstants.vanillaBackport() ? VBIntegration.WAXED_WEATHERED_COPPER_SPEAR : () -> new Item(new Properties()));
+	public static final DeferredItem<Item> WAXED_OXIDIZED_COPPER_SPEAR = ITEMS.createItem("waxed_oxidized_copper_spear", CCConstants.vanillaBackport() ? VBIntegration.WAXED_OXIDIZED_COPPER_SPEAR : () -> new Item(new Properties()));
+
+	public static final DeferredItem<Item> COPPER_NAUTILUS_ARMOR = ITEMS.createItem("copper_nautilus_armor", CCConstants.vanillaBackport() ? VBIntegration.COPPER_NAUTILUS_ARMOR : () -> new Item(new Properties()));
+	public static final DeferredItem<Item> EXPOSED_COPPER_NAUTILUS_ARMOR = ITEMS.createItem("exposed_copper_nautilus_armor", CCConstants.vanillaBackport() ? VBIntegration.EXPOSED_COPPER_NAUTILUS_ARMOR : () -> new Item(new Properties()));
+	public static final DeferredItem<Item> WEATHERED_COPPER_NAUTILUS_ARMOR = ITEMS.createItem("weathered_copper_nautilus_armor", CCConstants.vanillaBackport() ? VBIntegration.WEATHERED_COPPER_NAUTILUS_ARMOR : () -> new Item(new Properties()));
+	public static final DeferredItem<Item> OXIDIZED_COPPER_NAUTILUS_ARMOR = ITEMS.createItem("oxidized_copper_nautilus_armor", CCConstants.vanillaBackport() ? VBIntegration.OXIDIZED_COPPER_NAUTILUS_ARMOR : () -> new Item(new Properties()));
+	public static final DeferredItem<Item> WAXED_COPPER_NAUTILUS_ARMOR = ITEMS.createItem("waxed_copper_nautilus_armor", CCConstants.vanillaBackport() ? VBIntegration.WAXED_COPPER_NAUTILUS_ARMOR : () -> new Item(new Properties()));
+	public static final DeferredItem<Item> WAXED_EXPOSED_COPPER_NAUTILUS_ARMOR = ITEMS.createItem("waxed_exposed_copper_nautilus_armor", CCConstants.vanillaBackport() ? VBIntegration.WAXED_EXPOSED_COPPER_NAUTILUS_ARMOR : () -> new Item(new Properties()));
+	public static final DeferredItem<Item> WAXED_WEATHERED_COPPER_NAUTILUS_ARMOR = ITEMS.createItem("waxed_weathered_copper_nautilus_armor", CCConstants.vanillaBackport() ? VBIntegration.WAXED_WEATHERED_COPPER_NAUTILUS_ARMOR : () -> new Item(new Properties()));
+	public static final DeferredItem<Item> WAXED_OXIDIZED_COPPER_NAUTILUS_ARMOR = ITEMS.createItem("waxed_oxidized_copper_nautilus_armor", CCConstants.vanillaBackport() ? VBIntegration.WAXED_OXIDIZED_COPPER_NAUTILUS_ARMOR : () -> new Item(new Properties()));
+
 	public static final DeferredItem<Item> NETHERITE_NUGGET = ITEMS.createItem("netherite_nugget", () -> new Item(new Item.Properties().fireResistant()));
 	public static final DeferredItem<Item> NETHERITE_HORSE_ARMOR = ITEMS.createItem("netherite_horse_armor", () -> new NetheriteHorseArmorItem(ArmorMaterials.NETHERITE, new Item.Properties().fireResistant().stacksTo(1)));
 
@@ -189,6 +210,8 @@ public class CCItems {
 	public static final DeferredItem<Item> SILVER_BOOTS = ITEMS.createItem("silver_boots", () -> new SilverArmorItem(CCArmorMaterials.SILVER, Type.BOOTS, new Item.Properties().durability(Type.BOOTS.getDurability(11))));
 	public static final DeferredItem<Item> SILVER_HORSE_ARMOR = ITEMS.createItem("silver_horse_armor", () -> new SilverHorseArmorItem(CCArmorMaterials.SILVER, new Item.Properties().stacksTo(1)));
 	public static final DeferredItem<Item> SILVER_KNIFE = ITEMS.createItem("silver_knife", CCConstants.farmersDelight() ? FDIntegration.SILVER_KNIFE : () -> new Item(new Properties()));
+	public static final DeferredItem<Item> SILVER_SPEAR = ITEMS.createItem("silver_spear", CCConstants.vanillaBackport() ? VBIntegration.SILVER_SPEAR : () -> new Item(new Properties()));
+	public static final DeferredItem<Item> SILVER_NAUTILUS_ARMOR = ITEMS.createItem("silver_nautilus_armor", CCConstants.vanillaBackport() ? VBIntegration.SILVER_NAUTILUS_ARMOR : () -> new Item(new Properties()));
 	public static final DeferredItem<Item> DEPTH_GAUGE = ITEMS.createItem("depth_gauge", () -> new Item(new Item.Properties()));
 	public static final DeferredItem<Item> LARGE_ARROW = ITEMS.createItem("large_arrow", () -> new LargeArrowItem(new Item.Properties()));
 
@@ -205,6 +228,8 @@ public class CCItems {
 	public static final DeferredItem<Item> NECROMIUM_BOOTS = ITEMS.createItem("necromium_boots", () -> new NecromiumArmorItem(CCArmorMaterials.NECROMIUM, Type.BOOTS, new Item.Properties().fireResistant().durability(Type.BOOTS.getDurability(37))));
 	public static final DeferredItem<Item> NECROMIUM_HORSE_ARMOR = ITEMS.createItem("necromium_horse_armor", () -> new NecromiumHorseArmorItem(CCArmorMaterials.NECROMIUM, new Item.Properties().stacksTo(1).fireResistant()));
 	public static final DeferredItem<Item> NECROMIUM_KNIFE = ITEMS.createItem("necromium_knife", CCConstants.farmersDelight() ? FDIntegration.NECROMIUM_KNIFE : () -> new Item(new Properties()));
+	public static final DeferredItem<Item> NECROMIUM_SPEAR = ITEMS.createItem("necromium_spear", CCConstants.vanillaBackport() ? VBIntegration.NECROMIUM_SPEAR : () -> new Item(new Properties()));
+	public static final DeferredItem<Item> NECROMIUM_NAUTILUS_ARMOR = ITEMS.createItem("necromium_nautilus_armor", CCConstants.vanillaBackport() ? VBIntegration.NECROMIUM_NAUTILUS_ARMOR : () -> new Item(new Properties()));
 
 	public static final DeferredItem<Item> LIVING_FLESH = ITEMS.createItem("living_flesh", () -> new Item(new Item.Properties()));
 	public static final DeferredItem<Item> SANGUINE_HELMET = ITEMS.createItem("sanguine_helmet", () -> new SanguineArmorItem(CCArmorMaterials.SANGUINE, Type.HELMET, new Item.Properties().durability(Type.HELMET.getDurability(23))));

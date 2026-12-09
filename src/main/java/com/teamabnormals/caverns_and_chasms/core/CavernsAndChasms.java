@@ -21,17 +21,15 @@ import com.teamabnormals.caverns_and_chasms.core.registry.*;
 import com.teamabnormals.caverns_and_chasms.core.registry.CCRecipes.CCRecipeSerializers;
 import com.teamabnormals.caverns_and_chasms.core.registry.CCRecipes.CCRecipeTypes;
 import com.teamabnormals.caverns_and_chasms.core.registry.CCStructureTypes.CCStructurePieceTypes;
-import com.teamabnormals.caverns_and_chasms.core.registry.datapack.CCStructureRepaletters;
 import com.teamabnormals.caverns_and_chasms.core.registry.helper.CCBlockSubRegistryHelper;
 import com.teamabnormals.caverns_and_chasms.core.registry.helper.CCItemSubRegistryHelper;
 import com.teamabnormals.caverns_and_chasms.integration.farmersdelight.FDIntegration;
-import com.teamabnormals.caverns_and_chasms.integration.farmersdelight.FDRecipeProvider;
+import com.teamabnormals.caverns_and_chasms.integration.vanillabackport.VBIntegration;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
-import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -39,7 +37,6 @@ import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.config.ModConfigEvent;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.capabilities.Capabilities.ItemHandler;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.common.NeoForgeMod;
@@ -110,8 +107,8 @@ public class CavernsAndChasms {
 		bus.addListener(this::clientSetup);
 		bus.addListener(this::dataSetup);
 
-		if (CCConstants.farmersDelight())
-			bus.addListener(FDIntegration::addBlockEntityTypes);
+		if (CCConstants.farmersDelight()) bus.addListener(FDIntegration::addBlockEntityTypes);
+		if (CCConstants.vanillaBackport()) bus.addListener(VBIntegration::addBlockEntityTypes);
 
 		container.registerConfig(ModConfig.Type.COMMON, CCConfig.COMMON_SPEC);
 		container.registerConfig(ModConfig.Type.CLIENT, CCConfig.CLIENT_SPEC);

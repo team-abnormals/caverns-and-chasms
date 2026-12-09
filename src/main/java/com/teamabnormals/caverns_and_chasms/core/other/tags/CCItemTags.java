@@ -44,6 +44,8 @@ public class CCItemTags {
 	public static final TagKey<Item> COPPER_RAILS = itemTag("copper_rails");
 	public static final TagKey<Item> COPPER_HORSE_ARMOR = itemTag("copper_horse_armor");
 	public static final TagKey<Item> COPPER_KNIVES = itemTag("copper_knives");
+	public static final TagKey<Item> COPPER_SPEARS = itemTag("copper_spears");
+	public static final TagKey<Item> COPPER_NAUTILUS_ARMOR = itemTag("copper_nautilus_armor");
 
 	public static final TagKey<Item> SMELTS_TO_SILVER_NUGGET = itemTag("smelts_to_silver_nugget");
 	public static final TagKey<Item> SMELTS_TO_COPPER_INGOT = itemTag("smelts_to_copper_ingot");
@@ -110,6 +112,8 @@ public class CCItemTags {
 	public static final TagKey<Item> BOTTLES_MILK = TagUtil.itemTag("c", "bottles/milk");
 
 	public static final TagKey<Item> ENDER_FIRE_BASE_BLOCKS = TagUtil.itemTag("endergetic", "ender_fire_base_blocks");
+
+	public static final TagKey<Item> SPEARS = TagUtil.itemTag("minecraft", "spears");
 
 	private static TagKey<Item> itemTag(String name) {
 		return TagUtil.itemTag(CavernsAndChasms.MOD_ID, name);

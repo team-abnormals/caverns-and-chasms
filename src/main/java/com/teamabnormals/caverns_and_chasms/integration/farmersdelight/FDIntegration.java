@@ -4,6 +4,7 @@ import com.teamabnormals.blueprint.core.util.item.CreativeModeTabContentsPopulat
 import com.teamabnormals.caverns_and_chasms.core.other.CCConstants;
 import com.teamabnormals.caverns_and_chasms.core.other.CCTiers.CCItemTiers;
 import com.teamabnormals.caverns_and_chasms.core.registry.CCBlocks;
+import com.teamabnormals.caverns_and_chasms.core.registry.CCBlocks.CCProperties;
 import com.teamabnormals.caverns_and_chasms.core.registry.CCItems;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -24,7 +25,7 @@ import java.util.function.Supplier;
 import static net.minecraft.world.item.crafting.Ingredient.of;
 
 public class FDIntegration {
-	public static final Supplier<Block> AZALEA_CABINET = () -> new CabinetBlock(Block.Properties.ofFullCopy(Blocks.BARREL));
+	public static final Supplier<Block> AZALEA_CABINET = () -> new CabinetBlock(CCProperties.AZALEA.chest());
 
 	public static final Supplier<Item> COPPER_KNIFE = createCopperKnife(WeatherState.UNAFFECTED);
 	public static final Supplier<Item> EXPOSED_COPPER_KNIFE = createCopperKnife(WeatherState.EXPOSED);

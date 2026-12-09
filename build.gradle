@@ -15,6 +15,10 @@ base {
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
+sourceSets {
+    data
+}
+
 neoForge {
     version = neoforge
 
@@ -41,6 +45,7 @@ neoForge {
 
         data {
             data()
+            sourceSet = sourceSets.data
             gameDirectory = file("runs/data")
             programArguments.addAll "--mod", mod_id, "--all", "--output", file("src/generated/resources/").getAbsolutePath(), "--existing", file("src/main/resources/").getAbsolutePath(), "--existing-mod", "blueprint"
         }
@@ -49,12 +54,21 @@ neoForge {
     mods {
         "${mod_id}" {
             sourceSet sourceSets.main
+            sourceSet sourceSets.data
         }
     }
 }
 
 sourceSets.main.resources {
     srcDir "src/generated/resources"
+}
+
+configurations {
+    datagenCompile
+    compileOnly.extendsFrom(datagenCompile)
+    getByName(sourceSets.data.compileClasspathConfigurationName).extendsFrom(compileClasspath)
+    getByName(sourceSets.data.runtimeClasspathConfigurationName).extendsFrom(runtimeClasspath)
+    getByName(sourceSets.data.implementationConfigurationName).extendsFrom(datagenCompile)
 }
 
 dependencies {
@@ -68,8 +82,9 @@ dependencies {
     compileOnly "mezz.jei:jei-${mc_version}-neoforge-api:${jei}"
     runtimeOnly "mezz.jei:jei-${mc_version}-neoforge:${jei}"
 
-
-    implementation "maven.modrinth:farmers-delight:${mc_version}-${farmers_delight}"
+    datagenCompile "maven.modrinth:farmers-delight:${mc_version}-${farmers_delight}"
+    datagenCompile "maven.modrinth:vanillabackport:${vanillabackport}"
+    datagenCompile "maven.modrinth:platform:${platform}"
     compileOnly "maven.modrinth:quark:${quark}"
     compileOnly "maven.modrinth:zeta:${zeta}"
 }

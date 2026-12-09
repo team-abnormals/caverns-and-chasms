@@ -38,6 +38,8 @@ import com.teamabnormals.caverns_and_chasms.core.other.CCEnums;
 import com.teamabnormals.caverns_and_chasms.core.registry.CCSoundEvents.CCSoundTypes;
 import com.teamabnormals.caverns_and_chasms.core.registry.helper.CCBlockSubRegistryHelper;
 import com.teamabnormals.caverns_and_chasms.integration.farmersdelight.FDIntegration;
+import com.teamabnormals.caverns_and_chasms.integration.vanillabackport.VBIntegration;
+import com.teamabnormals.caverns_and_chasms.integration.vanillabackport.item.BlueprintShelfBlock;
 import net.minecraft.client.renderer.blockentity.SkullBlockRenderer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -653,6 +655,7 @@ public class CCBlocks {
 	public static final DeferredBlock<BlueprintChestBlock> AZALEA_CHEST = BLOCKS.createChestBlock("azalea", CCProperties.AZALEA.chest());
 	public static final DeferredBlock<BlueprintTrappedChestBlock> TRAPPED_AZALEA_CHEST = BLOCKS.createTrappedChestBlock("azalea", CCProperties.AZALEA.chest());
 	public static final DeferredBlock<Block> AZALEA_CABINET = BLOCKS.createBlock("azalea_cabinet", CCConstants.farmersDelight() ? FDIntegration.AZALEA_CABINET : BlueprintCabinetBlock::new);
+	public static final DeferredBlock<Block> AZALEA_SHELF = BLOCKS.createBlock("azalea_shelf", CCConstants.vanillaBackport() ? VBIntegration.AZALEA_SHELF : BlueprintShelfBlock::new);
 
 	public static final DeferredBlock<Block> FALSE_HOPE = BLOCKS.createBlock("false_hope", () -> new FalseHopeBlock(MobEffects.BLINDNESS, 8, CCProperties.FALSE_HOPE));
 

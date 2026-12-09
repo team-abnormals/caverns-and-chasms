@@ -1,0 +1,42 @@
+{
+  "parent": "minecraft:item/handheld",
+  "base": {
+    "parent": "minecraft:item/handheld",
+    "textures": {
+      "layer0": "caverns_and_chasms:item/necromium_spear"
+    }
+  },
+  "loader": "neoforge:separate_transforms",
+  "perspectives": {
+    "firstperson_lefthand": {
+      "parent": "minecraft:item/spear_in_hand",
+      "textures": {
+        "layer0": "caverns_and_chasms:item/necromium_spear_in_hand"
+      }
+    },
+    "firstperson_righthand": {
+      "parent": "minecraft:item/spear_in_hand",
+      "textures": {
+        "layer0": "caverns_and_chasms:item/necromium_spear_in_hand"
+      }
+    },
+    "head": {
+      "parent": "minecraft:item/spear_in_hand",
+      "textures": {
+        "layer0": "caverns_and_chasms:item/necromium_spear_in_hand"
+      }
+    },
+    "thirdperson_lefthand": {
+      "parent": "minecraft:item/spear_in_hand",
+      "textures": {
+        "layer0": "caverns_and_chasms:item/necromium_spear_in_hand"
+      }
+    },
+    "thirdperson_righthand": {
+      "parent": "minecraft:item/spear_in_hand",
+      "textures": {
+        "layer0": "caverns_and_chasms:item/necromium_spear_in_hand"
+      }
+    }
+  }
+}

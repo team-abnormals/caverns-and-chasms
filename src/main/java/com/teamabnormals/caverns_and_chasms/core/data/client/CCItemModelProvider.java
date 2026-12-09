@@ -6,12 +6,16 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.PackType;
+import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.level.ItemLike;
 import net.neoforged.neoforge.client.model.generators.ItemModelBuilder;
 import net.neoforged.neoforge.client.model.generators.ModelFile;
+import net.neoforged.neoforge.client.model.generators.ModelFile.ExistingModelFile;
 import net.neoforged.neoforge.client.model.generators.ModelFile.UncheckedModelFile;
+import net.neoforged.neoforge.client.model.generators.loaders.SeparateTransformsModelBuilder;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -34,9 +38,9 @@ public class CCItemModelProvider extends BlueprintItemModelProvider {
 				COPPER_NUGGET, OXIDIZED_COPPER_GOLEM,
 				EXPOSED_COPPER_INGOT, WEATHERED_COPPER_INGOT, OXIDIZED_COPPER_INGOT,
 				RAW_SILVER, LARGE_ARROW,
-				SILVER_INGOT, SILVER_NUGGET, SILVER_HORSE_ARMOR,
+				SILVER_INGOT, SILVER_NUGGET, SILVER_HORSE_ARMOR, SILVER_NAUTILUS_ARMOR,
 				RAW_TIN, TIN_INGOT, TIN_NUGGET, TINPLATE, RICOCHET_ARROW,
-				NECROMIUM_INGOT, NECROMIUM_NUGGET, NECROMIUM_HORSE_ARMOR,
+				NECROMIUM_INGOT, NECROMIUM_NUGGET, NECROMIUM_HORSE_ARMOR, NECROMIUM_NAUTILUS_ARMOR,
 				NETHERITE_NUGGET, NETHERITE_HORSE_ARMOR,
 				BEJEWELED_APPLE, BLUNT_ARROW, SPINEL, TMT_MINECART, ZIRCONIA,
 				TURQUOISE, UNICORN_HORN,
@@ -49,7 +53,9 @@ public class CCItemModelProvider extends BlueprintItemModelProvider {
 				AZALEA_BOAT, AZALEA_CHEST_BOAT, AZALEA_FURNACE_BOAT, LARGE_AZALEA_BOAT,
 				WAXED_EXPOSED_COPPER_INGOT, WAXED_WEATHERED_COPPER_INGOT, WAXED_OXIDIZED_COPPER_INGOT,
 				COPPER_HORSE_ARMOR, EXPOSED_COPPER_HORSE_ARMOR, WEATHERED_COPPER_HORSE_ARMOR, OXIDIZED_COPPER_HORSE_ARMOR,
-				WAXED_COPPER_HORSE_ARMOR, WAXED_EXPOSED_COPPER_HORSE_ARMOR, WAXED_WEATHERED_COPPER_HORSE_ARMOR, WAXED_OXIDIZED_COPPER_HORSE_ARMOR
+				WAXED_COPPER_HORSE_ARMOR, WAXED_EXPOSED_COPPER_HORSE_ARMOR, WAXED_WEATHERED_COPPER_HORSE_ARMOR, WAXED_OXIDIZED_COPPER_HORSE_ARMOR,
+				COPPER_NAUTILUS_ARMOR, EXPOSED_COPPER_NAUTILUS_ARMOR, WEATHERED_COPPER_NAUTILUS_ARMOR, OXIDIZED_COPPER_NAUTILUS_ARMOR,
+				WAXED_COPPER_NAUTILUS_ARMOR, WAXED_EXPOSED_COPPER_NAUTILUS_ARMOR, WAXED_WEATHERED_COPPER_NAUTILUS_ARMOR, WAXED_OXIDIZED_COPPER_NAUTILUS_ARMOR
 		);
 
 		this.overlayItem(TOOLBELT, "generated");
@@ -68,6 +74,12 @@ public class CCItemModelProvider extends BlueprintItemModelProvider {
 				WAXED_OXIDIZED_COPPER_SWORD, WAXED_OXIDIZED_COPPER_PICKAXE, WAXED_OXIDIZED_COPPER_AXE, WAXED_OXIDIZED_COPPER_SHOVEL, WAXED_OXIDIZED_COPPER_HOE, WAXED_OXIDIZED_COPPER_KNIFE,
 				SILVER_SWORD, SILVER_PICKAXE, SILVER_AXE, SILVER_SHOVEL, SILVER_HOE, SILVER_KNIFE,
 				NECROMIUM_SWORD, NECROMIUM_PICKAXE, NECROMIUM_AXE, NECROMIUM_SHOVEL, NECROMIUM_HOE, NECROMIUM_KNIFE
+		);
+
+		this.spearItem(
+				COPPER_SPEAR, EXPOSED_COPPER_SPEAR, WEATHERED_COPPER_SPEAR, OXIDIZED_COPPER_SPEAR,
+				WAXED_COPPER_SPEAR, WAXED_EXPOSED_COPPER_SPEAR, WAXED_WEATHERED_COPPER_SPEAR, WAXED_OXIDIZED_COPPER_SPEAR,
+				SILVER_SPEAR, NECROMIUM_SPEAR
 		);
 
 		this.item(WAXED_OXIDIZED_COPPER_GOLEM, "oxidized_copper_golem", "generated");
@@ -97,6 +109,23 @@ public class CCItemModelProvider extends BlueprintItemModelProvider {
 		return this.withExistingParent(name(item), "item/" + type)
 				.texture("layer0", itemTexture(item))
 				.texture("layer1", itemTexture(item).withSuffix("_overlay"));
+	}
+
+	@SafeVarargs
+	public final void spearItem(DeferredItem<Item>... items) {
+		for (DeferredItem<Item> item : items) {
+			ResourceLocation texture = ResourceLocation.parse(itemTexture(item).toString().replace("waxed_", ""));
+			ItemModelBuilder inventory = this.withExistingParent(name(item) + "_inventory", "item/handheld").texture("layer0", texture.toString());
+			ItemModelBuilder inHand = this.withExistingParent(name(item) + "_in_hand", "item/spear_in_hand").texture("layer0", texture.withSuffix("_in_hand").toString());
+			this.withExistingParent(name(item), "item/handheld")
+					.customLoader(SeparateTransformsModelBuilder::begin)
+					.base(inventory)
+					.perspective(ItemDisplayContext.THIRD_PERSON_RIGHT_HAND, inHand)
+					.perspective(ItemDisplayContext.THIRD_PERSON_LEFT_HAND, inHand)
+					.perspective(ItemDisplayContext.FIRST_PERSON_RIGHT_HAND, inHand)
+					.perspective(ItemDisplayContext.FIRST_PERSON_LEFT_HAND, inHand)
+					.perspective(ItemDisplayContext.HEAD, inHand);
+		}
 	}
 
 	public ItemModelBuilder packingContainerItem(DeferredItem<Item> item, String type) {
