@@ -2,6 +2,7 @@ package com.teamabnormals.caverns_and_chasms.core.registry;
 
 import com.mojang.datafixers.util.Pair;
 import com.teamabnormals.blueprint.common.block.BlueprintBeehiveBlock;
+import com.teamabnormals.blueprint.common.block.BlueprintCabinetBlock;
 import com.teamabnormals.blueprint.common.block.BlueprintDirectionalBlock;
 import com.teamabnormals.blueprint.common.block.LogBlock;
 import com.teamabnormals.blueprint.common.block.chest.BlueprintChestBlock;
@@ -651,7 +652,7 @@ public class CCBlocks {
 	public static final DeferredBlock<Block> AZALEA_BEEHIVE = BLOCKS.createBlock("azalea_beehive", () -> new BlueprintBeehiveBlock(CCProperties.AZALEA.beehive()));
 	public static final DeferredBlock<BlueprintChestBlock> AZALEA_CHEST = BLOCKS.createChestBlock("azalea", CCProperties.AZALEA.chest());
 	public static final DeferredBlock<BlueprintTrappedChestBlock> TRAPPED_AZALEA_CHEST = BLOCKS.createTrappedChestBlock("azalea", CCProperties.AZALEA.chest());
-	public static final DeferredBlock<Block> AZALEA_CABINET = BLOCKS.createBlock("azalea_cabinet", CCConstants.farmersDelight() ? FDIntegration.AZALEA_CABINET : DummyCabinetBlock::new);
+	public static final DeferredBlock<Block> AZALEA_CABINET = BLOCKS.createBlock("azalea_cabinet", CCConstants.farmersDelight() ? FDIntegration.AZALEA_CABINET : BlueprintCabinetBlock::new);
 
 	public static final DeferredBlock<Block> FALSE_HOPE = BLOCKS.createBlock("false_hope", () -> new FalseHopeBlock(MobEffects.BLINDNESS, 8, CCProperties.FALSE_HOPE));
 

@@ -25,6 +25,7 @@ import com.teamabnormals.caverns_and_chasms.core.registry.datapack.CCStructureRe
 import com.teamabnormals.caverns_and_chasms.core.registry.helper.CCBlockSubRegistryHelper;
 import com.teamabnormals.caverns_and_chasms.core.registry.helper.CCItemSubRegistryHelper;
 import com.teamabnormals.caverns_and_chasms.integration.farmersdelight.FDIntegration;
+import com.teamabnormals.caverns_and_chasms.integration.farmersdelight.FDRecipeProvider;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.DataGenerator;
@@ -154,8 +155,8 @@ public class CavernsAndChasms {
 		generator.addProvider(server, new CCDataMapProvider(output, provider));
 		generator.addProvider(server, new CCRecipeProvider(output, provider));
 		generator.addProvider(server, new CCLootTableProvider(output, provider));
-		generator.addProvider(server, CCAdvancementProvider.create(output, provider, helper));
 		generator.addProvider(server, new CCDataRemolderProvider(output, provider));
+		generator.addProvider(server, CCAdvancementProvider.create(output, provider, helper));
 
 		boolean client = event.includeClient();
 		generator.addProvider(client, new CCItemModelProvider(output, helper));

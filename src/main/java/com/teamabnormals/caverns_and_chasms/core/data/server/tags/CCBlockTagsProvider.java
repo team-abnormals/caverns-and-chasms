@@ -153,7 +153,7 @@ public class CCBlockTagsProvider extends BlockTagsProvider {
 				MAGMATIC_RHYOLITE.get(), MAGMATIC_RHYOLITE_STAIRS.get(), MAGMATIC_RHYOLITE_SLAB.get(), POLISHED_MAGMATIC_RHYOLITE.get(), POLISHED_MAGMATIC_RHYOLITE_STAIRS.get(), POLISHED_MAGMATIC_RHYOLITE_SLAB.get(),
 				MAGMATIC_RHYOLITE_BRICKS.get(), MAGMATIC_RHYOLITE_BRICK_STAIRS.get(), MAGMATIC_RHYOLITE_BRICK_SLAB.get(), CHISELED_MAGMATIC_RHYOLITE_BRICKS.get()
 		);
-		this.tag(BlockTags.MINEABLE_WITH_AXE).add(CUPRIC_CAMPFIRE.get(), DISMANTLING_TABLE.get(), CAVE_GROWTHS.get(), LURID_CAVE_GROWTHS.get(), WISPY_CAVE_GROWTHS.get(), GRAINY_CAVE_GROWTHS.get(), WEIRD_CAVE_GROWTHS.get(), ZESTY_CAVE_GROWTHS.get(), AZALEA_CABINET.get());
+		this.tag(BlockTags.MINEABLE_WITH_AXE).addTag(CCBlockTags.CAVE_GROWTHS).add(CUPRIC_CAMPFIRE.get(), DISMANTLING_TABLE.get());
 		this.tag(BlockTags.MINEABLE_WITH_SHOVEL).add(ROCKY_DIRT.get(), SOUL_SILVER_ORE.get(), FLINT_BLOCK.get(), GUNPOWDER_BLOCK.get());
 		this.tag(BlockTags.MINEABLE_WITH_HOE).add(ROTTEN_FLESH_BLOCK.get());
 		this.tag(BlockTags.NEEDS_STONE_TOOL).add(
@@ -321,8 +321,8 @@ public class CCBlockTagsProvider extends BlockTagsProvider {
 		this.tag(CCBlockTags.COPPER_CHAINS).add(COPPER_CHAIN.get(), EXPOSED_COPPER_CHAIN.get(), WEATHERED_COPPER_CHAIN.get(), OXIDIZED_COPPER_CHAIN.get(), WAXED_COPPER_CHAIN.get(), WAXED_EXPOSED_COPPER_CHAIN.get(), WAXED_WEATHERED_COPPER_CHAIN.get(), WAXED_OXIDIZED_COPPER_CHAIN.get());
 		this.tag(Tags.Blocks.CHAINS).addTag(CCBlockTags.COPPER_CHAINS).add(SILVER_CHAIN.get(), GOLDEN_CHAIN.get(), TIN_CHAIN.get());
 
-		this.tag(ModTags.Blocks.CABINETS_WOODEN).add(AZALEA_CABINET.get());
-		this.tag(ModTags.Blocks.TRAY_HEAT_SOURCES).addTag(CCBlockTags.BRAZIERS).add(LAVA_LAMP.get());
+		this.tag(BlueprintBlockTags.WOODEN_CABINETS).add(AZALEA_CABINET.get());
+		this.tag(BlueprintBlockTags.TRAY_HEAT_SOURCES).addTag(CCBlockTags.BRAZIERS).add(LAVA_LAMP.get());
 	}
 
 	public IntrinsicHolderTagsProvider.IntrinsicTagAppender<Block> collect(TagKey<Block> tag, Predicate<? super Block> predicate, Block... exclude) {

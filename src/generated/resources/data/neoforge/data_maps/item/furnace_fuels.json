@@ -1,8 +1,5 @@
 {
   "values": {
-    "#farmersdelight:cabinets/wooden": {
-      "burn_time": 300
-    },
     "caverns_and_chasms:charcoal_block": {
       "burn_time": 14400
     }

@@ -8,16 +8,16 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "m": {
-      "tag": "c:ingots/silver"
+    "#": {
+      "tag": "c:rods/wooden"
     },
-    "s": {
-      "item": "minecraft:stick"
+    "X": {
+      "tag": "c:ingots/silver"
     }
   },
   "pattern": [
-    "m",
-    "s"
+    "X",
+    "#"
   ],
   "result": {
     "count": 1,

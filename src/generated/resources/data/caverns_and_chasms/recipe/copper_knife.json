@@ -8,16 +8,16 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "m": {
-      "item": "minecraft:copper_block"
+    "#": {
+      "tag": "c:rods/wooden"
     },
-    "s": {
-      "item": "minecraft:stick"
+    "X": {
+      "item": "minecraft:copper_block"
     }
   },
   "pattern": [
-    "m",
-    "s"
+    "X",
+    "#"
   ],
   "result": {
     "count": 1,

@@ -8,16 +8,16 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "m": {
-      "item": "minecraft:waxed_weathered_copper"
+    "#": {
+      "tag": "c:rods/wooden"
     },
-    "s": {
-      "item": "minecraft:stick"
+    "X": {
+      "item": "minecraft:waxed_weathered_copper"
     }
   },
   "pattern": [
-    "m",
-    "s"
+    "X",
+    "#"
   ],
   "result": {
     "count": 1,

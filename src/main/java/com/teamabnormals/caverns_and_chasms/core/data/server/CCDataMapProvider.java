@@ -9,6 +9,7 @@ import com.teamabnormals.caverns_and_chasms.core.other.CCDataMaps.*;
 import com.teamabnormals.caverns_and_chasms.core.other.CCGameEvents;
 import com.teamabnormals.caverns_and_chasms.core.other.CCLootTables;
 import com.teamabnormals.caverns_and_chasms.core.other.tags.CCBlockTags;
+import com.teamabnormals.caverns_and_chasms.core.other.tags.CCItemTags;
 import com.teamabnormals.caverns_and_chasms.core.registry.CCBlocks;
 import com.teamabnormals.caverns_and_chasms.core.registry.CCEntityTypes;
 import com.teamabnormals.caverns_and_chasms.core.registry.CCItems;
@@ -132,18 +133,12 @@ public class CCDataMapProvider extends DataMapProvider {
 				.add(CCGameEvents.TUNING_FORK_VIBRATE, new VibrationFrequency(10), false);
 
 		this.builder(NeoForgeDataMaps.FURNACE_FUELS)
-				.add(ModTags.Items.CABINETS_WOODEN, new FurnaceFuel(300), false)
 				.add(CHARCOAL_BLOCK.getId(), new FurnaceFuel(14400), false);
 
 		this.builder(NeoForgeDataMaps.COMPOSTABLES)
 				.add(FALSE_HOPE.getId(), new Compostable(0.65F), false)
 				.add(MOSCHATEL.getId(), new Compostable(0.65F), false)
-				.add(CAVE_GROWTHS.getId(), new Compostable(0.30F), false)
-				.add(LURID_CAVE_GROWTHS.getId(), new Compostable(0.30F), false)
-				.add(WISPY_CAVE_GROWTHS.getId(), new Compostable(0.30F), false)
-				.add(GRAINY_CAVE_GROWTHS.getId(), new Compostable(0.30F), false)
-				.add(WEIRD_CAVE_GROWTHS.getId(), new Compostable(0.30F), false)
-				.add(ZESTY_CAVE_GROWTHS.getId(), new Compostable(0.30F), false);
+				.add(CCItemTags.CAVE_GROWTHS, new Compostable(0.30F), false);
 
 		Builder<Oxidizable, Block> oxidizableBlockBuilder = this.builder(NeoForgeDataMaps.OXIDIZABLES);
 		Builder<OxidizableItem, Item> oxidizableItemBuilder = this.builder(CCDataMaps.OXIDIZABLES);

@@ -25,6 +25,7 @@ public class CCItemTags {
 	public static final TagKey<Item> ROLLER_DOOR_LIFT_ITEMS = itemTag("roller_door_lift_items");
 	public static final TagKey<Item> TRIM_MODIFIERS = itemTag("trim_modifiers");
 	public static final TagKey<Item> SPARKLERS = itemTag("sparklers");
+	public static final TagKey<Item> CAVE_GROWTHS = itemTag("cave_growths");
 
 	public static final TagKey<Item> GLARE_FOOD = itemTag("glare_food");
 	public static final TagKey<Item> RAT_FOOD = itemTag("rat_food");
@@ -43,6 +44,16 @@ public class CCItemTags {
 	public static final TagKey<Item> COPPER_RAILS = itemTag("copper_rails");
 	public static final TagKey<Item> COPPER_HORSE_ARMOR = itemTag("copper_horse_armor");
 	public static final TagKey<Item> COPPER_KNIVES = itemTag("copper_knives");
+
+	public static final TagKey<Item> SMELTS_TO_SILVER_NUGGET = itemTag("smelts_to_silver_nugget");
+	public static final TagKey<Item> SMELTS_TO_COPPER_INGOT = itemTag("smelts_to_copper_ingot");
+	public static final TagKey<Item> SMELTS_TO_EXPOSED_COPPER_INGOT = itemTag("smelts_to_exposed_copper_ingot");
+	public static final TagKey<Item> SMELTS_TO_WEATHERED_COPPER_INGOT = itemTag("smelts_to_weathered_copper_ingot");
+	public static final TagKey<Item> SMELTS_TO_OXIDIZED_COPPER_INGOT = itemTag("smelts_to_oxidized_copper_ingot");
+	public static final TagKey<Item> SMELTS_TO_WAXED_COPPER_INGOT = itemTag("smelts_to_waxed_copper_ingot");
+	public static final TagKey<Item> SMELTS_TO_WAXED_EXPOSED_COPPER_INGOT = itemTag("smelts_to_waxed_exposed_copper_ingot");
+	public static final TagKey<Item> SMELTS_TO_WAXED_WEATHERED_COPPER_INGOT = itemTag("smelts_to_waxed_weathered_copper_ingot");
+	public static final TagKey<Item> SMELTS_TO_WAXED_OXIDIZED_COPPER_INGOT = itemTag("smelts_to_waxed_oxidized_copper_ingot");
 
 	public static final TagKey<Item> COWL_ENCHANTABLE = itemTag("enchantable/cowl");
 	public static final TagKey<Item> TOOLBELT_ENCHANTABLE = itemTag("enchantable/toolbelt");
