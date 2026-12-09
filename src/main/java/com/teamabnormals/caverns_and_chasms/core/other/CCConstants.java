@@ -1,9 +1,13 @@
 package com.teamabnormals.caverns_and_chasms.core.other;
 
 import net.minecraft.resources.ResourceLocation;
+import net.neoforged.fml.ModList;
 
 public class CCConstants {
+	public static final String BOATLOAD = "boatload";
 	public static final String ENDERGETIC = "endergetic";
+	public static final String FARMERS_DELIGHT = "farmersdelight";
+	public static final String WOODWORKS = "woodworks";
 
 	public static final ResourceLocation BAMBOO_LADDER = ResourceLocation.fromNamespaceAndPath("woodworks", "bamboo_ladder");
 	public static final ResourceLocation BAMBOO_BEEHIVE = ResourceLocation.fromNamespaceAndPath("woodworks", "bamboo_beehive");
@@ -13,4 +17,12 @@ public class CCConstants {
 	public static final ResourceLocation MUD_BALL = ResourceLocation.fromNamespaceAndPath("environmental", "mud_ball");
 
 	public static final ResourceLocation EUMUS_BRICK = ResourceLocation.fromNamespaceAndPath(ENDERGETIC, "eumus_brick");
+
+	public static boolean boatload() {
+		return ModList.get().isLoaded(BOATLOAD);
+	}
+
+	public static boolean farmersDelight() {
+		return ModList.get().isLoaded(FARMERS_DELIGHT);
+	}
 }

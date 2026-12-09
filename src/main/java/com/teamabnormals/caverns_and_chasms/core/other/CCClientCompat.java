@@ -68,6 +68,9 @@ public class CCClientCompat {
 		registerItemProperties();
 		CCSkullTypes.registerSkullModels();
 
+		CCItems.setupTabEditors();
+		CCBlocks.setupTabEditors();
+
 		List<ResourceLocation> list = new ArrayList<>(SmithingScreen.EMPTY_SLOT_SMITHING_TEMPLATES);
 		list.add(TrimModifierSmithingTemplateItem.EMPTY_SLOT_SMITHING_TEMPLATE_TRIM_MODIFIER);
 		SmithingScreen.EMPTY_SLOT_SMITHING_TEMPLATES = list;

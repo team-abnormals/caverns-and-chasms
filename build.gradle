@@ -68,15 +68,17 @@ dependencies {
     compileOnly "mezz.jei:jei-${mc_version}-neoforge-api:${jei}"
     runtimeOnly "mezz.jei:jei-${mc_version}-neoforge:${jei}"
 
-    compileOnly "curse.maven:quark-243121:${quark}"
-    compileOnly "curse.maven:zeta-968868:${zeta}"
+
+    implementation "maven.modrinth:farmers-delight:${mc_version}-${farmers_delight}"
+    compileOnly "maven.modrinth:quark:${quark}"
+    compileOnly "maven.modrinth:zeta:${zeta}"
 }
 
 repositories {
     maven { url = "https://maven.teamabnormals.com/" }
     maven { url = "https://maven.blamejared.com/" }
     maven { url = "https://modmaven.dev" }
-    maven { url = "https://www.cursemaven.com" }
+    maven { url = "https://api.modrinth.com/maven" }
 }
 
 tasks.withType(ProcessResources).configureEach {

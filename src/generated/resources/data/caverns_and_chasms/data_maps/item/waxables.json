@@ -18,6 +18,9 @@
     "caverns_and_chasms:copper_horse_armor": {
       "waxed": "caverns_and_chasms:waxed_copper_horse_armor"
     },
+    "caverns_and_chasms:copper_knife": {
+      "waxed": "caverns_and_chasms:waxed_copper_knife"
+    },
     "caverns_and_chasms:copper_leggings": {
       "waxed": "caverns_and_chasms:waxed_copper_leggings"
     },
@@ -50,6 +53,9 @@
     },
     "caverns_and_chasms:exposed_copper_ingot": {
       "waxed": "caverns_and_chasms:waxed_exposed_copper_ingot"
+    },
+    "caverns_and_chasms:exposed_copper_knife": {
+      "waxed": "caverns_and_chasms:waxed_exposed_copper_knife"
     },
     "caverns_and_chasms:exposed_copper_leggings": {
       "waxed": "caverns_and_chasms:waxed_exposed_copper_leggings"
@@ -84,6 +90,9 @@
     "caverns_and_chasms:oxidized_copper_ingot": {
       "waxed": "caverns_and_chasms:waxed_oxidized_copper_ingot"
     },
+    "caverns_and_chasms:oxidized_copper_knife": {
+      "waxed": "caverns_and_chasms:waxed_oxidized_copper_knife"
+    },
     "caverns_and_chasms:oxidized_copper_leggings": {
       "waxed": "caverns_and_chasms:waxed_oxidized_copper_leggings"
     },
@@ -116,6 +125,9 @@
     },
     "caverns_and_chasms:weathered_copper_ingot": {
       "waxed": "caverns_and_chasms:waxed_weathered_copper_ingot"
+    },
+    "caverns_and_chasms:weathered_copper_knife": {
+      "waxed": "caverns_and_chasms:waxed_weathered_copper_knife"
     },
     "caverns_and_chasms:weathered_copper_leggings": {
       "waxed": "caverns_and_chasms:waxed_weathered_copper_leggings"

@@ -23,6 +23,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 import net.neoforged.neoforge.common.data.DataMapProvider;
 import net.neoforged.neoforge.registries.datamaps.builtin.*;
+import vectorwing.farmersdelight.common.tag.ModTags;
 
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
@@ -131,6 +132,7 @@ public class CCDataMapProvider extends DataMapProvider {
 				.add(CCGameEvents.TUNING_FORK_VIBRATE, new VibrationFrequency(10), false);
 
 		this.builder(NeoForgeDataMaps.FURNACE_FUELS)
+				.add(ModTags.Items.CABINETS_WOODEN, new FurnaceFuel(300), false)
 				.add(CHARCOAL_BLOCK.getId(), new FurnaceFuel(14400), false);
 
 		this.builder(NeoForgeDataMaps.COMPOSTABLES)
@@ -184,6 +186,7 @@ public class CCDataMapProvider extends DataMapProvider {
 			.put(COPPER_AXE.get(), EXPOSED_COPPER_AXE.get()).put(EXPOSED_COPPER_AXE.get(), WEATHERED_COPPER_AXE.get()).put(WEATHERED_COPPER_AXE.get(), OXIDIZED_COPPER_AXE.get())
 			.put(COPPER_SHOVEL.get(), EXPOSED_COPPER_SHOVEL.get()).put(EXPOSED_COPPER_SHOVEL.get(), WEATHERED_COPPER_SHOVEL.get()).put(WEATHERED_COPPER_SHOVEL.get(), OXIDIZED_COPPER_SHOVEL.get())
 			.put(COPPER_HOE.get(), EXPOSED_COPPER_HOE.get()).put(EXPOSED_COPPER_HOE.get(), WEATHERED_COPPER_HOE.get()).put(WEATHERED_COPPER_HOE.get(), OXIDIZED_COPPER_HOE.get())
+			.put(COPPER_KNIFE.get(), EXPOSED_COPPER_KNIFE.get()).put(EXPOSED_COPPER_KNIFE.get(), WEATHERED_COPPER_KNIFE.get()).put(WEATHERED_COPPER_KNIFE.get(), OXIDIZED_COPPER_KNIFE.get())
 			.build());
 
 	public static final Supplier<BiMap<Block, Block>> WAXABLE_BLOCKS = Suppliers.memoize(() -> ImmutableBiMap.<Block, Block>builder()
@@ -216,5 +219,6 @@ public class CCDataMapProvider extends DataMapProvider {
 			.put(COPPER_AXE.get(), WAXED_COPPER_AXE.get()).put(EXPOSED_COPPER_AXE.get(), WAXED_EXPOSED_COPPER_AXE.get()).put(WEATHERED_COPPER_AXE.get(), WAXED_WEATHERED_COPPER_AXE.get()).put(OXIDIZED_COPPER_AXE.get(), WAXED_OXIDIZED_COPPER_AXE.get())
 			.put(COPPER_SHOVEL.get(), WAXED_COPPER_SHOVEL.get()).put(EXPOSED_COPPER_SHOVEL.get(), WAXED_EXPOSED_COPPER_SHOVEL.get()).put(WEATHERED_COPPER_SHOVEL.get(), WAXED_WEATHERED_COPPER_SHOVEL.get()).put(OXIDIZED_COPPER_SHOVEL.get(), WAXED_OXIDIZED_COPPER_SHOVEL.get())
 			.put(COPPER_HOE.get(), WAXED_COPPER_HOE.get()).put(EXPOSED_COPPER_HOE.get(), WAXED_EXPOSED_COPPER_HOE.get()).put(WEATHERED_COPPER_HOE.get(), WAXED_WEATHERED_COPPER_HOE.get()).put(OXIDIZED_COPPER_HOE.get(), WAXED_OXIDIZED_COPPER_HOE.get())
+			.put(COPPER_KNIFE.get(), WAXED_COPPER_KNIFE.get()).put(EXPOSED_COPPER_KNIFE.get(), WAXED_EXPOSED_COPPER_KNIFE.get()).put(WEATHERED_COPPER_KNIFE.get(), WAXED_WEATHERED_COPPER_KNIFE.get()).put(OXIDIZED_COPPER_KNIFE.get(), WAXED_OXIDIZED_COPPER_KNIFE.get())
 			.build());
 }

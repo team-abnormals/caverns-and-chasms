@@ -1,7 +1,5 @@
 package com.teamabnormals.caverns_and_chasms.core.other;
 
-import com.teamabnormals.boatload.core.Boatload;
-import com.teamabnormals.boatload.core.registry.BoatloadItems;
 import com.teamabnormals.caverns_and_chasms.core.CavernsAndChasms;
 import com.teamabnormals.caverns_and_chasms.core.registry.CCBlocks;
 import com.teamabnormals.caverns_and_chasms.core.registry.CCItems;
@@ -12,7 +10,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.neoforged.fml.common.asm.enumextension.EnumProxy;
 
 import java.util.function.Supplier;

@@ -2,6 +2,7 @@ package com.teamabnormals.caverns_and_chasms.core.data.server;
 
 import com.google.common.collect.ImmutableList;
 import com.teamabnormals.blueprint.core.data.server.BlueprintRecipeProvider;
+import com.teamabnormals.boatload.core.api.BoatloadBoatType;
 import com.teamabnormals.boatload.core.data.server.BoatloadRecipeProvider;
 import com.teamabnormals.caverns_and_chasms.common.block.FloodlightBlock;
 import com.teamabnormals.caverns_and_chasms.common.block.IngotBlock;
@@ -11,7 +12,9 @@ import com.teamabnormals.caverns_and_chasms.common.recipe.MusicDiscCopying;
 import com.teamabnormals.caverns_and_chasms.common.recipe.NBTWaxing;
 import com.teamabnormals.caverns_and_chasms.common.recipe.SmithingModifierRecipeBuilder;
 import com.teamabnormals.caverns_and_chasms.core.CavernsAndChasms;
+import com.teamabnormals.caverns_and_chasms.core.other.CCConstants;
 import com.teamabnormals.caverns_and_chasms.core.other.tags.CCItemTags;
+import com.teamabnormals.caverns_and_chasms.core.registry.CCBlocks;
 import com.teamabnormals.caverns_and_chasms.core.registry.CCConditionSerializers.CCConditions;
 import com.teamabnormals.caverns_and_chasms.core.registry.CCDataComponents;
 import com.teamabnormals.caverns_and_chasms.core.registry.CCInstruments;
@@ -29,29 +32,40 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.*;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.state.properties.WoodType;
 import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.common.conditions.ICondition;
 import net.neoforged.neoforge.common.conditions.ModLoadedCondition;
 import net.neoforged.neoforge.common.conditions.NotCondition;
 import net.neoforged.neoforge.common.conditions.TagEmptyCondition;
 import net.neoforged.neoforge.common.crafting.DataComponentIngredient;
 import net.neoforged.neoforge.registries.DeferredHolder;
+import org.apache.commons.lang3.ArrayUtils;
+import vectorwing.farmersdelight.common.registry.ModItems;
+import vectorwing.farmersdelight.data.builder.CuttingBoardRecipeBuilder;
+import vectorwing.farmersdelight.data.recipe.CuttingRecipes;
 
+import java.util.Arrays;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 
 import static com.teamabnormals.caverns_and_chasms.core.other.CCBlockFamilies.*;
 import static com.teamabnormals.caverns_and_chasms.core.registry.CCBlocks.*;
+import static com.teamabnormals.caverns_and_chasms.core.registry.CCItems.*;
 import static net.minecraft.data.recipes.RecipeCategory.*;
 
 public class CCRecipeProvider extends BlueprintRecipeProvider {
 	public static final ModLoadedCondition ENDERGETIC_LOADED = new ModLoadedCondition("endergetic");
+	public static final ModLoadedCondition BOATLOADED = new ModLoadedCondition(CCConstants.BOATLOAD);
+	public static final ModLoadedCondition FARMERS_DELIGHT_LOADED = new ModLoadedCondition(CCConstants.FARMERS_DELIGHT);
 
 	private static final ImmutableList<ItemLike> SILVER_SMELTABLES = ImmutableList.of(SILVER_ORE, DEEPSLATE_SILVER_ORE, SOUL_SILVER_ORE, CCItems.RAW_SILVER);
 	private static final ImmutableList<ItemLike> TIN_SMELTABLES = ImmutableList.of(TIN_ORE, DEEPSLATE_TIN_ORE, CYLINDRITE_TIN_ORE, CASSITERITE_TIN_ORE, CCItems.RAW_TIN, SADDLED_EGG);
@@ -193,7 +207,7 @@ public class CCRecipeProvider extends BlueprintRecipeProvider {
 		storageRecipesWithCustomPacking(consumer, MISC, CCItems.SILVER_NUGGET, MISC, CCItems.SILVER_INGOT, "silver_ingot_from_nuggets", "silver_ingot");
 		storageRecipesWithCustomPacking(consumer, MISC, CCItems.TIN_NUGGET, MISC, CCItems.TIN_INGOT, "tin_ingot_from_nuggets", "tin_ingot");
 		storageRecipesWithCustomPacking(consumer, MISC, CCItems.COPPER_NUGGET, MISC, Items.COPPER_INGOT, "copper_ingot_from_nuggets", "copper_ingot");
-		ShapelessRecipeBuilder.shapeless(MISC, CCItems.COPPER_NUGGET, 9).requires(WAXED_COPPER_INGOT).unlockedBy(getHasName(WAXED_COPPER_INGOT), has(CCItems.WAXED_COPPER_INGOT)).save(consumer, getConversionRecipeName(CCItems.COPPER_NUGGET, WAXED_COPPER_INGOT));
+		ShapelessRecipeBuilder.shapeless(MISC, CCItems.COPPER_NUGGET, 9).requires(CCBlocks.WAXED_COPPER_INGOT).unlockedBy(getHasName(CCBlocks.WAXED_COPPER_INGOT), has(CCItems.WAXED_COPPER_INGOT)).save(consumer, getConversionRecipeName(CCItems.COPPER_NUGGET, CCBlocks.WAXED_COPPER_INGOT));
 
 		oreRecipes(consumer, SILVER_SMELTABLES, MISC, CCItems.SILVER_INGOT, 1.0F, 200, 1.0F, 100, "silver_ingot");
 		oreRecipes(consumer, TIN_SMELTABLES, MISC, CCItems.TIN_INGOT, 0.7F, 200, 0.7F, 100, "tin_ingot");
@@ -228,7 +242,7 @@ public class CCRecipeProvider extends BlueprintRecipeProvider {
 		pressurePlateBuilder(REDSTONE, HOLD_PRESSURE_PLATE, Ingredient.of(CCItemTags.INGOTS_TIN)).unlockedBy("has_tin_ingot", has(CCItemTags.INGOTS_TIN)).save(consumer);
 		ShapelessRecipeBuilder.shapeless(REDSTONE, HOLD_BUTTON).requires(ItemTags.WOODEN_BUTTONS).requires(CCItemTags.INGOTS_TIN).unlockedBy("has_tin_ingot", has(CCItemTags.INGOTS_TIN)).save(consumer);
 		ShapedRecipeBuilder.shaped(REDSTONE, WINCH).define('T', CCItemTags.INGOTS_TIN).define('L', Items.LEVER).pattern(" T ").pattern("TLT").pattern(" T ").unlockedBy("has_tin_ingot", has(CCItemTags.INGOTS_TIN)).save(consumer);
-		ShapedRecipeBuilder.shaped(DECORATIONS, DIMMER).define('T', CCItemTags.INGOTS_TIN).define('N', CCItemTags.NUGGETS_TIN).define('R', Items.REDSTONE_TORCH).pattern("NNN").pattern("NRN").pattern(" T ").unlockedBy("has_tin_nuggets", has(CCItemTags.NUGGETS_TIN)).unlockedBy("has_tin_ingot", has(CCItemTags.INGOTS_TIN)).save(consumer);
+		ShapedRecipeBuilder.shaped(DECORATIONS, CCBlocks.DIMMER).define('T', CCItemTags.INGOTS_TIN).define('N', CCItemTags.NUGGETS_TIN).define('R', Items.REDSTONE_TORCH).pattern("NNN").pattern("NRN").pattern(" T ").unlockedBy("has_tin_nuggets", has(CCItemTags.NUGGETS_TIN)).unlockedBy("has_tin_ingot", has(CCItemTags.INGOTS_TIN)).save(consumer);
 		ShapedRecipeBuilder.shaped(REDSTONE, BOUNCER).define('T', CCItemTags.STORAGE_BLOCKS_TIN).define('S', Items.SLIME_BALL).define('R', Tags.Items.DUSTS_REDSTONE).pattern("SRS").pattern("STS").pattern("SRS").unlockedBy("has_slime_ball", has(Items.SLIME_BALL)).unlockedBy("has_tin", has(CCItemTags.STORAGE_BLOCKS_TIN)).save(consumer);
 		ShapedRecipeBuilder.shaped(REDSTONE, HOOP).define('T', CCItemTags.INGOTS_TIN).define('Q', Items.QUARTZ).pattern("TTT").pattern("TQT").pattern("TTT").unlockedBy("has_quartz", has(Items.QUARTZ)).unlockedBy("has_tin_ingot", has(CCItemTags.INGOTS_TIN)).save(consumer);
 		ShapedRecipeBuilder.shaped(DECORATIONS, STORAGE_DUCT).define('I', CCItemTags.INGOTS_TIN).define('B', CCItemTags.STORAGE_BLOCKS_TIN).pattern("I I").pattern("B B").pattern("I I").unlockedBy("has_tin_ingot", has(CCItemTags.INGOTS_TIN)).save(consumer);
@@ -325,13 +339,13 @@ public class CCRecipeProvider extends BlueprintRecipeProvider {
 		platedBricksRecipes(consumer, SILVER_BRICKS_FAMILY);
 
 		platedBricksRecipe(consumer, COPPER_BRICKS, Items.COPPER_INGOT);
-		platedBricksRecipe(consumer, EXPOSED_COPPER_BRICKS, EXPOSED_COPPER_INGOT);
-		platedBricksRecipe(consumer, WEATHERED_COPPER_BRICKS, WEATHERED_COPPER_INGOT);
-		platedBricksRecipe(consumer, OXIDIZED_COPPER_BRICKS, OXIDIZED_COPPER_INGOT);
-		platedBricksRecipe(consumer, WAXED_COPPER_BRICKS, WAXED_COPPER_INGOT);
-		platedBricksRecipe(consumer, WAXED_EXPOSED_COPPER_BRICKS, WAXED_EXPOSED_COPPER_INGOT);
-		platedBricksRecipe(consumer, WAXED_WEATHERED_COPPER_BRICKS, WAXED_WEATHERED_COPPER_INGOT);
-		platedBricksRecipe(consumer, WAXED_OXIDIZED_COPPER_BRICKS, WAXED_OXIDIZED_COPPER_INGOT);
+		platedBricksRecipe(consumer, EXPOSED_COPPER_BRICKS, CCBlocks.EXPOSED_COPPER_INGOT);
+		platedBricksRecipe(consumer, WEATHERED_COPPER_BRICKS, CCBlocks.WEATHERED_COPPER_INGOT);
+		platedBricksRecipe(consumer, OXIDIZED_COPPER_BRICKS, CCBlocks.OXIDIZED_COPPER_INGOT);
+		platedBricksRecipe(consumer, WAXED_COPPER_BRICKS, CCBlocks.WAXED_COPPER_INGOT);
+		platedBricksRecipe(consumer, WAXED_EXPOSED_COPPER_BRICKS, CCBlocks.WAXED_EXPOSED_COPPER_INGOT);
+		platedBricksRecipe(consumer, WAXED_WEATHERED_COPPER_BRICKS, CCBlocks.WAXED_WEATHERED_COPPER_INGOT);
+		platedBricksRecipe(consumer, WAXED_OXIDIZED_COPPER_BRICKS, CCBlocks.WAXED_OXIDIZED_COPPER_INGOT);
 		platedBricksRecipes(consumer, COPPER_BRICKS_FAMILY);
 		platedBricksRecipes(consumer, EXPOSED_COPPER_BRICKS_FAMILY);
 		platedBricksRecipes(consumer, WEATHERED_COPPER_BRICKS_FAMILY);
@@ -605,6 +619,59 @@ public class CCRecipeProvider extends BlueprintRecipeProvider {
 		copySmithingTemplate(consumer, CCItems.TRIM_MODIFIER_SMITHING_TEMPLATE, CCItemTags.GEMS_TURQUOISE);
 
 		ccWaxRecipes(consumer);
+
+		copperKnifeRecipes(consumer, COPPER_KNIFE, Blocks.COPPER_BLOCK, Items.COPPER_INGOT, FARMERS_DELIGHT_LOADED);
+		copperKnifeRecipes(consumer, EXPOSED_COPPER_KNIFE, Blocks.EXPOSED_COPPER, CCItems.EXPOSED_COPPER_INGOT, FARMERS_DELIGHT_LOADED);
+		copperKnifeRecipes(consumer, WEATHERED_COPPER_KNIFE, Blocks.WEATHERED_COPPER, CCItems.WEATHERED_COPPER_INGOT, FARMERS_DELIGHT_LOADED);
+		copperKnifeRecipes(consumer, OXIDIZED_COPPER_KNIFE, Blocks.OXIDIZED_COPPER, CCItems.OXIDIZED_COPPER_INGOT, FARMERS_DELIGHT_LOADED);
+		copperKnifeRecipes(consumer, WAXED_COPPER_KNIFE, Blocks.WAXED_COPPER_BLOCK, CCItems.WAXED_COPPER_INGOT, FARMERS_DELIGHT_LOADED);
+		copperKnifeRecipes(consumer, WAXED_EXPOSED_COPPER_KNIFE, Blocks.WAXED_EXPOSED_COPPER, CCItems.WAXED_EXPOSED_COPPER_INGOT, FARMERS_DELIGHT_LOADED);
+		copperKnifeRecipes(consumer, WAXED_WEATHERED_COPPER_KNIFE, Blocks.WAXED_WEATHERED_COPPER, CCItems.WAXED_WEATHERED_COPPER_INGOT, FARMERS_DELIGHT_LOADED);
+		copperKnifeRecipes(consumer, WAXED_OXIDIZED_COPPER_KNIFE, Blocks.WAXED_OXIDIZED_COPPER, CCItems.WAXED_OXIDIZED_COPPER_INGOT, FARMERS_DELIGHT_LOADED);
+
+		ShapedRecipeBuilder.shaped(COMBAT, SILVER_KNIFE).pattern("m").pattern("s").define('m', CCItemTags.INGOTS_SILVER).define('s', Items.STICK).unlockedBy("has_silver_ingot", has(CCItemTags.INGOTS_SILVER)).save(consumer.withConditions(FARMERS_DELIGHT_LOADED));
+		SimpleCookingRecipeBuilder.smelting(Ingredient.of(SILVER_KNIFE), MISC, CCItems.SILVER_NUGGET, 0.1F, 200).unlockedBy("has_silver_knife", has(SILVER_KNIFE)).save(consumer.withConditions(FARMERS_DELIGHT_LOADED), CavernsAndChasms.location("silver_nugget_from_smelting_knife"));
+		SimpleCookingRecipeBuilder.blasting(Ingredient.of(SILVER_KNIFE), MISC, CCItems.SILVER_NUGGET, 0.1F, 100).unlockedBy("has_silver_knife", has(SILVER_KNIFE)).save(consumer.withConditions(FARMERS_DELIGHT_LOADED), CavernsAndChasms.location("silver_nugget_from_blasting_knife"));
+
+		SmithingTransformRecipeBuilder.smithing(Ingredient.of(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE), Ingredient.of(ModItems.DIAMOND_KNIFE.get()), Ingredient.of(CCItemTags.INGOTS_NECROMIUM), COMBAT, NECROMIUM_KNIFE.get()).unlocks("has_necromium_ingot", has(CCItemTags.INGOTS_NECROMIUM)).save(consumer.withConditions(FARMERS_DELIGHT_LOADED), CavernsAndChasms.location("necromium_knife_smithing"));
+		CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(CCItems.TMT_MINECART), CuttingRecipes.HOES, Items.MINECART).addResult(CCBlocks.TMT).addSound(SoundEvents.METAL_BREAK).salvaging().save(consumer.withConditions(FARMERS_DELIGHT_LOADED));
+
+		CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(CCBlocks.LAPIS_LAZULI_BRICKS.get()), CuttingRecipes.PICKAXES, Items.LAPIS_LAZULI, 4).salvaging().save(consumer.withConditions(FARMERS_DELIGHT_LOADED));
+		CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(CCBlocks.SPINEL_BRICKS.get()), CuttingRecipes.PICKAXES, CCItems.SPINEL.get(), 4).salvaging().save(consumer.withConditions(FARMERS_DELIGHT_LOADED));
+
+		cabinetRecipe(consumer, AZALEA_CABINET, CCBlocks.AZALEA_SLAB, CCBlocks.AZALEA_TRAPDOOR, FARMERS_DELIGHT_LOADED);
+		salvagePlankFromFurniture(consumer, CCProperties.AZALEA_WOOD_TYPE, CCBlocks.AZALEA_PLANKS, List.of(CCBlocks.AZALEA_DOOR, CCBlocks.AZALEA_TRAPDOOR, CCBlocks.AZALEA_SIGNS.getFirst(), CCBlocks.AZALEA_HANGING_SIGNS.getFirst(), CCBlocks.AZALEA_FENCE, CCBlocks.AZALEA_FENCE_GATE, CCBlocks.AZALEA_PRESSURE_PLATE, CCBlocks.AZALEA_BUTTON, AZALEA_BOAT, AZALEA_CABINET), FARMERS_DELIGHT_LOADED);
+		salvageBlockFromVehicle(consumer, CCBoatTypes.AZALEA, FARMERS_DELIGHT_LOADED);
+		stripLogForBark(consumer, CCBlocks.AZALEA_LOG, CCBlocks.STRIPPED_AZALEA_LOG, FARMERS_DELIGHT_LOADED);
+		stripLogForBark(consumer, CCBlocks.AZALEA_WOOD, CCBlocks.STRIPPED_AZALEA_WOOD, FARMERS_DELIGHT_LOADED);
+	}
+
+	public static void copperKnifeRecipes(RecipeOutput output, ItemLike knife, ItemLike block, ItemLike ingot, ICondition... conditions) {
+		ShapedRecipeBuilder.shaped(COMBAT, knife).pattern("m").pattern("s").define('m', block).define('s', Items.STICK).unlockedBy("has_copper_block", has(block)).save(output.withConditions(conditions));
+		SimpleCookingRecipeBuilder.smelting(Ingredient.of(knife), MISC, ingot, 0.1F, 200).unlockedBy(getHasName(knife), has(knife)).save(output.withConditions(conditions), CavernsAndChasms.location(getSmeltingRecipeName(ingot)).withSuffix("_" + getItemName(knife)));
+		SimpleCookingRecipeBuilder.blasting(Ingredient.of(knife), MISC, ingot, 0.1F, 100).unlockedBy(getHasName(knife), has(knife)).save(output.withConditions(conditions), CavernsAndChasms.location(getBlastingRecipeName(ingot)).withSuffix("_" + getItemName(knife)));
+	}
+
+	public static void cabinetRecipe(RecipeOutput output, ItemLike block, ItemLike slab, ItemLike trapdoor, ICondition... conditions) {
+		ShapedRecipeBuilder.shaped(DECORATIONS, block)
+				.pattern("___").pattern("D D").pattern("___").define('_', slab).define('D', trapdoor)
+				.unlockedBy(getHasName(trapdoor), has(trapdoor))
+				.group("fd_cabinet").save(output.withConditions(conditions));
+	}
+
+	private static void salvagePlankFromFurniture(RecipeOutput output, WoodType woodType, ItemLike plank, List<? extends ItemLike> furniture, ICondition... conditions) {
+		CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(furniture.stream().map(ItemStack::new)), CuttingRecipes.AXES, plank, 1, 0.75F).salvaging().save(output.withConditions(conditions), ResourceLocation.parse(woodType.name()).withPrefix("salvaging/").withSuffix("_furniture"));
+	}
+
+	private static void salvageBlockFromVehicle(RecipeOutput output, BoatloadBoatType boatType, ICondition... conditions) {
+		CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(boatType.chestBoat().get()), CuttingRecipes.HOES, boatType.boat().get()).addResult(Items.CHEST).salvaging().save(output.withConditions(conditions));
+
+		ICondition[] boatloadConditions = Arrays.stream(conditions).anyMatch(condition -> condition == BOATLOADED) ? conditions : ArrayUtils.add(conditions, BOATLOADED);
+		CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(boatType.furnaceBoat().get()), CuttingRecipes.HOES, boatType.boat().get()).addResult(Items.FURNACE).salvaging().save(output.withConditions(boatloadConditions));
+	}
+
+	private static void stripLogForBark(RecipeOutput output, ItemLike log, ItemLike strippedLog, ICondition... conditions) {
+		CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(log), CuttingRecipes.AXES_STRIP, strippedLog).addResult(ModItems.TREE_BARK.get()).addSound(SoundEvents.AXE_STRIP).save(output.withConditions(conditions));
 	}
 
 	public static void copperGearRecipes(RecipeOutput consumer, ItemLike ingot, ItemLike block, ItemLike helmet, ItemLike chestplate, ItemLike leggings, ItemLike boots, ItemLike sword, ItemLike pickaxe, ItemLike axe, ItemLike shovel, ItemLike hoe) {

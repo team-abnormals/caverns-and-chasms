@@ -1,7 +1,5 @@
 package com.teamabnormals.caverns_and_chasms.core.registry;
 
-import com.mojang.datafixers.util.Pair;
-import com.teamabnormals.blueprint.common.item.BlueprintBoatItem;
 import com.teamabnormals.blueprint.core.util.item.CreativeModeTabContentsPopulator;
 import com.teamabnormals.blueprint.core.util.registry.BlockSubRegistryHelper;
 import com.teamabnormals.caverns_and_chasms.common.block.holdable.MovingDoorType;
@@ -15,6 +13,7 @@ import com.teamabnormals.caverns_and_chasms.common.item.silver.LargeArrowItem;
 import com.teamabnormals.caverns_and_chasms.common.item.silver.SilverArmorItem;
 import com.teamabnormals.caverns_and_chasms.common.item.silver.SilverHorseArmorItem;
 import com.teamabnormals.caverns_and_chasms.core.CavernsAndChasms;
+import com.teamabnormals.caverns_and_chasms.core.other.CCConstants;
 import com.teamabnormals.caverns_and_chasms.core.other.CCEnums;
 import com.teamabnormals.caverns_and_chasms.core.other.CCTiers.CCArmorMaterials;
 import com.teamabnormals.caverns_and_chasms.core.other.CCTiers.CCItemTiers;
@@ -24,6 +23,7 @@ import com.teamabnormals.caverns_and_chasms.core.registry.datapack.CCJukeboxSong
 import com.teamabnormals.caverns_and_chasms.core.registry.datapack.CCTrimPatterns;
 import com.teamabnormals.caverns_and_chasms.core.registry.helper.CCItemSubRegistryHelper;
 import com.teamabnormals.caverns_and_chasms.integration.boatload.CCBoatTypes;
+import com.teamabnormals.caverns_and_chasms.integration.farmersdelight.FDIntegration;
 import it.unimi.dsi.fastutil.objects.ObjectSortedSet;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -38,13 +38,13 @@ import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.ArmorItem.Type;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.CreativeModeTab.TabVisibility;
+import net.minecraft.world.item.Item.Properties;
 import net.minecraft.world.item.alchemy.Potion;
 import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.WeatheringCopper.WeatherState;
 import net.minecraft.world.level.material.Fluids;
-import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.common.DeferredSpawnEggItem;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -85,6 +85,7 @@ public class CCItems {
 	public static final DeferredItem<Item> COPPER_AXE = ITEMS.createItem("copper_axe", () -> new WeatheringAxeItem(WeatherState.UNAFFECTED, CCItemTiers.COPPER, new Item.Properties().attributes(AxeItem.createAttributes(CCItemTiers.COPPER, 7.0F, -3.2F))));
 	public static final DeferredItem<Item> COPPER_HOE = ITEMS.createItem("copper_hoe", () -> new WeatheringHoeItem(WeatherState.UNAFFECTED, CCItemTiers.COPPER, new Item.Properties().attributes(HoeItem.createAttributes(CCItemTiers.COPPER, -1.0F, -2.0F))));
 	public static final DeferredItem<Item> COPPER_HORSE_ARMOR = ITEMS.createItem("copper_horse_armor", () -> new WeatheringHorseArmorItem(WeatherState.UNAFFECTED, CCArmorMaterials.COPPER, new Item.Properties().stacksTo(1)));
+	public static final DeferredItem<Item> COPPER_KNIFE = ITEMS.createItem("copper_knife", CCConstants.farmersDelight() ? FDIntegration.COPPER_KNIFE : () -> new Item(new Properties()));
 
 	public static final DeferredItem<Item> EXPOSED_COPPER_HELMET = ITEMS.createItem("exposed_copper_helmet", () -> new WeatheringCopperArmorItem(WeatherState.EXPOSED, CCArmorMaterials.EXPOSED_COPPER, Type.HELMET, new Item.Properties().durability(Type.HELMET.getDurability(56))));
 	public static final DeferredItem<Item> EXPOSED_COPPER_CHESTPLATE = ITEMS.createItem("exposed_copper_chestplate", () -> new WeatheringCopperArmorItem(WeatherState.EXPOSED, CCArmorMaterials.EXPOSED_COPPER, Type.CHESTPLATE, new Item.Properties().durability(Type.CHESTPLATE.getDurability(56))));
@@ -96,6 +97,7 @@ public class CCItems {
 	public static final DeferredItem<Item> EXPOSED_COPPER_AXE = ITEMS.createItem("exposed_copper_axe", () -> new WeatheringAxeItem(WeatherState.EXPOSED, CCItemTiers.COPPER, new Item.Properties().attributes(AxeItem.createAttributes(CCItemTiers.COPPER, 7.0F, -3.2F))));
 	public static final DeferredItem<Item> EXPOSED_COPPER_HOE = ITEMS.createItem("exposed_copper_hoe", () -> new WeatheringHoeItem(WeatherState.EXPOSED, CCItemTiers.COPPER, new Item.Properties().attributes(HoeItem.createAttributes(CCItemTiers.COPPER, -1.0F, -2.0F))));
 	public static final DeferredItem<Item> EXPOSED_COPPER_HORSE_ARMOR = ITEMS.createItem("exposed_copper_horse_armor", () -> new WeatheringHorseArmorItem(WeatherState.EXPOSED, CCArmorMaterials.EXPOSED_COPPER, new Item.Properties().stacksTo(1)));
+	public static final DeferredItem<Item> EXPOSED_COPPER_KNIFE = ITEMS.createItem("exposed_copper_knife", CCConstants.farmersDelight() ? FDIntegration.EXPOSED_COPPER_KNIFE : () -> new Item(new Properties()));
 
 	public static final DeferredItem<Item> WEATHERED_COPPER_HELMET = ITEMS.createItem("weathered_copper_helmet", () -> new WeatheringCopperArmorItem(WeatherState.WEATHERED, CCArmorMaterials.WEATHERED_COPPER, Type.HELMET, new Item.Properties().durability(Type.HELMET.getDurability(56))));
 	public static final DeferredItem<Item> WEATHERED_COPPER_CHESTPLATE = ITEMS.createItem("weathered_copper_chestplate", () -> new WeatheringCopperArmorItem(WeatherState.WEATHERED, CCArmorMaterials.WEATHERED_COPPER, Type.CHESTPLATE, new Item.Properties().durability(Type.CHESTPLATE.getDurability(56))));
@@ -107,6 +109,7 @@ public class CCItems {
 	public static final DeferredItem<Item> WEATHERED_COPPER_AXE = ITEMS.createItem("weathered_copper_axe", () -> new WeatheringAxeItem(WeatherState.WEATHERED, CCItemTiers.COPPER, new Item.Properties().attributes(AxeItem.createAttributes(CCItemTiers.COPPER, 7.0F, -3.2F))));
 	public static final DeferredItem<Item> WEATHERED_COPPER_HOE = ITEMS.createItem("weathered_copper_hoe", () -> new WeatheringHoeItem(WeatherState.WEATHERED, CCItemTiers.COPPER, new Item.Properties().attributes(HoeItem.createAttributes(CCItemTiers.COPPER, -1.0F, -2.0F))));
 	public static final DeferredItem<Item> WEATHERED_COPPER_HORSE_ARMOR = ITEMS.createItem("weathered_copper_horse_armor", () -> new WeatheringHorseArmorItem(WeatherState.WEATHERED, CCArmorMaterials.WEATHERED_COPPER, new Item.Properties().stacksTo(1)));
+	public static final DeferredItem<Item> WEATHERED_COPPER_KNIFE = ITEMS.createItem("weathered_copper_knife", CCConstants.farmersDelight() ? FDIntegration.WEATHERED_COPPER_KNIFE : () -> new Item(new Properties()));
 
 	public static final DeferredItem<Item> OXIDIZED_COPPER_HELMET = ITEMS.createItem("oxidized_copper_helmet", () -> new WeatheringCopperArmorItem(WeatherState.OXIDIZED, CCArmorMaterials.OXIDIZED_COPPER, Type.HELMET, new Item.Properties().durability(Type.HELMET.getDurability(56))));
 	public static final DeferredItem<Item> OXIDIZED_COPPER_CHESTPLATE = ITEMS.createItem("oxidized_copper_chestplate", () -> new WeatheringCopperArmorItem(WeatherState.OXIDIZED, CCArmorMaterials.OXIDIZED_COPPER, Type.CHESTPLATE, new Item.Properties().durability(Type.CHESTPLATE.getDurability(56))));
@@ -118,6 +121,7 @@ public class CCItems {
 	public static final DeferredItem<Item> OXIDIZED_COPPER_AXE = ITEMS.createItem("oxidized_copper_axe", () -> new WeatheringAxeItem(WeatherState.OXIDIZED, CCItemTiers.COPPER, new Item.Properties().attributes(AxeItem.createAttributes(CCItemTiers.COPPER, 7.0F, -3.2F))));
 	public static final DeferredItem<Item> OXIDIZED_COPPER_HOE = ITEMS.createItem("oxidized_copper_hoe", () -> new WeatheringHoeItem(WeatherState.OXIDIZED, CCItemTiers.COPPER, new Item.Properties().attributes(HoeItem.createAttributes(CCItemTiers.COPPER, -1.0F, -2.0F))));
 	public static final DeferredItem<Item> OXIDIZED_COPPER_HORSE_ARMOR = ITEMS.createItem("oxidized_copper_horse_armor", () -> new WeatheringHorseArmorItem(WeatherState.OXIDIZED, CCArmorMaterials.OXIDIZED_COPPER, new Item.Properties().stacksTo(1)));
+	public static final DeferredItem<Item> OXIDIZED_COPPER_KNIFE = ITEMS.createItem("oxidized_copper_knife", CCConstants.farmersDelight() ? FDIntegration.OXIDIZED_COPPER_KNIFE : () -> new Item(new Properties()));
 
 	public static final DeferredItem<Item> WAXED_COPPER_HELMET = ITEMS.createItem("waxed_copper_helmet", () -> new CopperArmorItem(CCArmorMaterials.COPPER, Type.HELMET, new Item.Properties().durability(Type.HELMET.getDurability(56))));
 	public static final DeferredItem<Item> WAXED_COPPER_CHESTPLATE = ITEMS.createItem("waxed_copper_chestplate", () -> new CopperArmorItem(CCArmorMaterials.COPPER, Type.CHESTPLATE, new Item.Properties().durability(Type.CHESTPLATE.getDurability(56))));
@@ -129,6 +133,7 @@ public class CCItems {
 	public static final DeferredItem<Item> WAXED_COPPER_AXE = ITEMS.createItem("waxed_copper_axe", () -> new AxeItem(CCItemTiers.COPPER, new Item.Properties().attributes(AxeItem.createAttributes(CCItemTiers.COPPER, 7.0F, -3.2F))));
 	public static final DeferredItem<Item> WAXED_COPPER_HOE = ITEMS.createItem("waxed_copper_hoe", () -> new HoeItem(CCItemTiers.COPPER, new Item.Properties().attributes(HoeItem.createAttributes(CCItemTiers.COPPER, -1.0F, -2.0F))));
 	public static final DeferredItem<Item> WAXED_COPPER_HORSE_ARMOR = ITEMS.createItem("waxed_copper_horse_armor", () -> new CopperHorseArmorItem(CCArmorMaterials.COPPER, new Item.Properties().stacksTo(1)));
+	public static final DeferredItem<Item> WAXED_COPPER_KNIFE = ITEMS.createItem("waxed_copper_knife", CCConstants.farmersDelight() ? FDIntegration.WAXED_COPPER_KNIFE : () -> new Item(new Properties()));
 
 	public static final DeferredItem<Item> WAXED_EXPOSED_COPPER_HELMET = ITEMS.createItem("waxed_exposed_copper_helmet", () -> new CopperArmorItem(CCArmorMaterials.EXPOSED_COPPER, Type.HELMET, new Item.Properties().durability(Type.HELMET.getDurability(56))));
 	public static final DeferredItem<Item> WAXED_EXPOSED_COPPER_CHESTPLATE = ITEMS.createItem("waxed_exposed_copper_chestplate", () -> new CopperArmorItem(CCArmorMaterials.EXPOSED_COPPER, Type.CHESTPLATE, new Item.Properties().durability(Type.CHESTPLATE.getDurability(56))));
@@ -140,6 +145,7 @@ public class CCItems {
 	public static final DeferredItem<Item> WAXED_EXPOSED_COPPER_AXE = ITEMS.createItem("waxed_exposed_copper_axe", () -> new AxeItem(CCItemTiers.COPPER, new Item.Properties().attributes(AxeItem.createAttributes(CCItemTiers.COPPER, 7.0F, -3.2F))));
 	public static final DeferredItem<Item> WAXED_EXPOSED_COPPER_HOE = ITEMS.createItem("waxed_exposed_copper_hoe", () -> new HoeItem(CCItemTiers.COPPER, new Item.Properties().attributes(HoeItem.createAttributes(CCItemTiers.COPPER, -1.0F, -2.0F))));
 	public static final DeferredItem<Item> WAXED_EXPOSED_COPPER_HORSE_ARMOR = ITEMS.createItem("waxed_exposed_copper_horse_armor", () -> new CopperHorseArmorItem(CCArmorMaterials.EXPOSED_COPPER, new Item.Properties().stacksTo(1)));
+	public static final DeferredItem<Item> WAXED_EXPOSED_COPPER_KNIFE = ITEMS.createItem("waxed_exposed_copper_knife", CCConstants.farmersDelight() ? FDIntegration.WAXED_EXPOSED_COPPER_KNIFE : () -> new Item(new Properties()));
 
 	public static final DeferredItem<Item> WAXED_WEATHERED_COPPER_HELMET = ITEMS.createItem("waxed_weathered_copper_helmet", () -> new CopperArmorItem(CCArmorMaterials.WEATHERED_COPPER, Type.HELMET, new Item.Properties().durability(Type.HELMET.getDurability(56))));
 	public static final DeferredItem<Item> WAXED_WEATHERED_COPPER_CHESTPLATE = ITEMS.createItem("waxed_weathered_copper_chestplate", () -> new CopperArmorItem(CCArmorMaterials.WEATHERED_COPPER, Type.CHESTPLATE, new Item.Properties().durability(Type.CHESTPLATE.getDurability(56))));
@@ -151,6 +157,7 @@ public class CCItems {
 	public static final DeferredItem<Item> WAXED_WEATHERED_COPPER_AXE = ITEMS.createItem("waxed_weathered_copper_axe", () -> new AxeItem(CCItemTiers.COPPER, new Item.Properties().attributes(AxeItem.createAttributes(CCItemTiers.COPPER, 7.0F, -3.2F))));
 	public static final DeferredItem<Item> WAXED_WEATHERED_COPPER_HOE = ITEMS.createItem("waxed_weathered_copper_hoe", () -> new HoeItem(CCItemTiers.COPPER, new Item.Properties().attributes(HoeItem.createAttributes(CCItemTiers.COPPER, -1.0F, -2.0F))));
 	public static final DeferredItem<Item> WAXED_WEATHERED_COPPER_HORSE_ARMOR = ITEMS.createItem("waxed_weathered_copper_horse_armor", () -> new CopperHorseArmorItem(CCArmorMaterials.WEATHERED_COPPER, new Item.Properties().stacksTo(1)));
+	public static final DeferredItem<Item> WAXED_WEATHERED_COPPER_KNIFE = ITEMS.createItem("waxed_weathered_copper_knife", CCConstants.farmersDelight() ? FDIntegration.WAXED_WEATHERED_COPPER_KNIFE : () -> new Item(new Properties()));
 
 	public static final DeferredItem<Item> WAXED_OXIDIZED_COPPER_HELMET = ITEMS.createItem("waxed_oxidized_copper_helmet", () -> new CopperArmorItem(CCArmorMaterials.OXIDIZED_COPPER, Type.HELMET, new Item.Properties().durability(Type.HELMET.getDurability(56))));
 	public static final DeferredItem<Item> WAXED_OXIDIZED_COPPER_CHESTPLATE = ITEMS.createItem("waxed_oxidized_copper_chestplate", () -> new CopperArmorItem(CCArmorMaterials.OXIDIZED_COPPER, Type.CHESTPLATE, new Item.Properties().durability(Type.CHESTPLATE.getDurability(56))));
@@ -162,6 +169,7 @@ public class CCItems {
 	public static final DeferredItem<Item> WAXED_OXIDIZED_COPPER_AXE = ITEMS.createItem("waxed_oxidized_copper_axe", () -> new AxeItem(CCItemTiers.COPPER, new Item.Properties().attributes(AxeItem.createAttributes(CCItemTiers.COPPER, 7.0F, -3.2F))));
 	public static final DeferredItem<Item> WAXED_OXIDIZED_COPPER_HOE = ITEMS.createItem("waxed_oxidized_copper_hoe", () -> new HoeItem(CCItemTiers.COPPER, new Item.Properties().attributes(HoeItem.createAttributes(CCItemTiers.COPPER, -1.0F, -2.0F))));
 	public static final DeferredItem<Item> WAXED_OXIDIZED_COPPER_HORSE_ARMOR = ITEMS.createItem("waxed_oxidized_copper_horse_armor", () -> new CopperHorseArmorItem(CCArmorMaterials.OXIDIZED_COPPER, new Item.Properties().stacksTo(1)));
+	public static final DeferredItem<Item> WAXED_OXIDIZED_COPPER_KNIFE = ITEMS.createItem("waxed_oxidized_copper_knife", CCConstants.farmersDelight() ? FDIntegration.WAXED_OXIDIZED_COPPER_KNIFE : () -> new Item(new Properties()));
 
 	public static final DeferredItem<Item> NETHERITE_NUGGET = ITEMS.createItem("netherite_nugget", () -> new Item(new Item.Properties().fireResistant()));
 	public static final DeferredItem<Item> NETHERITE_HORSE_ARMOR = ITEMS.createItem("netherite_horse_armor", () -> new NetheriteHorseArmorItem(ArmorMaterials.NETHERITE, new Item.Properties().fireResistant().stacksTo(1)));
@@ -180,6 +188,7 @@ public class CCItems {
 	public static final DeferredItem<Item> SILVER_LEGGINGS = ITEMS.createItem("silver_leggings", () -> new SilverArmorItem(CCArmorMaterials.SILVER, Type.LEGGINGS, new Item.Properties().durability(Type.LEGGINGS.getDurability(11))));
 	public static final DeferredItem<Item> SILVER_BOOTS = ITEMS.createItem("silver_boots", () -> new SilverArmorItem(CCArmorMaterials.SILVER, Type.BOOTS, new Item.Properties().durability(Type.BOOTS.getDurability(11))));
 	public static final DeferredItem<Item> SILVER_HORSE_ARMOR = ITEMS.createItem("silver_horse_armor", () -> new SilverHorseArmorItem(CCArmorMaterials.SILVER, new Item.Properties().stacksTo(1)));
+	public static final DeferredItem<Item> SILVER_KNIFE = ITEMS.createItem("silver_knife", CCConstants.farmersDelight() ? FDIntegration.SILVER_KNIFE : () -> new Item(new Properties()));
 	public static final DeferredItem<Item> DEPTH_GAUGE = ITEMS.createItem("depth_gauge", () -> new Item(new Item.Properties()));
 	public static final DeferredItem<Item> LARGE_ARROW = ITEMS.createItem("large_arrow", () -> new LargeArrowItem(new Item.Properties()));
 
@@ -195,6 +204,7 @@ public class CCItems {
 	public static final DeferredItem<Item> NECROMIUM_LEGGINGS = ITEMS.createItem("necromium_leggings", () -> new NecromiumArmorItem(CCArmorMaterials.NECROMIUM, Type.LEGGINGS, new Item.Properties().fireResistant().durability(Type.LEGGINGS.getDurability(37))));
 	public static final DeferredItem<Item> NECROMIUM_BOOTS = ITEMS.createItem("necromium_boots", () -> new NecromiumArmorItem(CCArmorMaterials.NECROMIUM, Type.BOOTS, new Item.Properties().fireResistant().durability(Type.BOOTS.getDurability(37))));
 	public static final DeferredItem<Item> NECROMIUM_HORSE_ARMOR = ITEMS.createItem("necromium_horse_armor", () -> new NecromiumHorseArmorItem(CCArmorMaterials.NECROMIUM, new Item.Properties().stacksTo(1).fireResistant()));
+	public static final DeferredItem<Item> NECROMIUM_KNIFE = ITEMS.createItem("necromium_knife", CCConstants.farmersDelight() ? FDIntegration.NECROMIUM_KNIFE : () -> new Item(new Properties()));
 
 	public static final DeferredItem<Item> LIVING_FLESH = ITEMS.createItem("living_flesh", () -> new Item(new Item.Properties()));
 	public static final DeferredItem<Item> SANGUINE_HELMET = ITEMS.createItem("sanguine_helmet", () -> new SanguineArmorItem(CCArmorMaterials.SANGUINE, Type.HELMET, new Item.Properties().durability(Type.HELMET.getDurability(23))));
@@ -240,8 +250,8 @@ public class CCItems {
 
 	public static final DeferredItem<Item> AZALEA_BOAT = ITEMS.createItem("azalea_boat", () -> new BoatItem(false, CCEnums.AZALEA_BOAT_TYPE.getValue(), new Item.Properties().stacksTo(1)));
 	public static final DeferredItem<Item> AZALEA_CHEST_BOAT = ITEMS.createItem("azalea_chest_boat", () -> new BoatItem(true, CCEnums.AZALEA_BOAT_TYPE.getValue(), new Item.Properties().stacksTo(1)));
-	public static final DeferredItem<Item> AZALEA_FURNACE_BOAT = ITEMS.createItem("azalea_furnace_boat", ModList.get().isLoaded("boatload") ? CCBoatTypes.AZALEA_FURNACE_BOAT : () -> new Item(new Item.Properties()));
-	public static final DeferredItem<Item> LARGE_AZALEA_BOAT = ITEMS.createItem("large_azalea_boat", ModList.get().isLoaded("boatload") ? CCBoatTypes.LARGE_AZALEA_BOAT : () -> new Item(new Item.Properties()));
+	public static final DeferredItem<Item> AZALEA_FURNACE_BOAT = ITEMS.createItem("azalea_furnace_boat", CCConstants.boatload() ? CCBoatTypes.AZALEA_FURNACE_BOAT : () -> new Item(new Item.Properties()));
+	public static final DeferredItem<Item> LARGE_AZALEA_BOAT = ITEMS.createItem("large_azalea_boat", CCConstants.boatload() ? CCBoatTypes.LARGE_AZALEA_BOAT : () -> new Item(new Item.Properties()));
 
 	public static final DeferredItem<Item> COPPER_HORN = ITEMS.createItem("copper_horn", () -> new CopperHornItem((new Item.Properties()).stacksTo(1), CCInstrumentTags.HARMONY_COPPER_HORNS, CCInstrumentTags.MELODY_COPPER_HORNS, CCInstrumentTags.BASS_COPPER_HORNS));
 	public static final DeferredItem<Item> LOST_GOAT_HORN = ITEMS.createItem("lost_goat_horn", () -> new InstrumentItem((new Item.Properties()).stacksTo(1), CCInstrumentTags.LOST_GOAT_HORNS));
@@ -362,6 +372,10 @@ public class CCItems {
 				.addItemsAfter(of(Items.TNT_MINECART), TMT_MINECART)
 				.tab(SPAWN_EGGS)
 				.addSpawnEggsAlphabetically(DEEPER_SPAWN_EGG, EVENDEEPER_SPAWN_EGG, PEEPER_SPAWN_EGG, MIME_SPAWN_EGG, GLARE_SPAWN_EGG, COPPER_GOLEM_SPAWN_EGG, RAT_SPAWN_EGG, CAVEFISH_SPAWN_EGG, GRAZER_SPAWN_EGG, SADDLED_GRAZER_SPAWN_EGG);
+
+		if (CCConstants.farmersDelight()) {
+			FDIntegration.setupTabEditors();
+		}
 	}
 
 	public static Predicate<ItemStack> modLoaded(ItemLike item, String... modids) {

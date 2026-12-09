@@ -17,6 +17,8 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import vectorwing.farmersdelight.common.tag.CommonTags;
+import vectorwing.farmersdelight.common.tag.ModTags;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -167,6 +169,7 @@ public class CCItemTagsProvider extends BlueprintItemTagsProvider {
 		this.tag(CCItemTags.COPPER_AXES).add(COPPER_AXE.get(), EXPOSED_COPPER_AXE.get(), WEATHERED_COPPER_AXE.get(), OXIDIZED_COPPER_AXE.get(), WAXED_COPPER_AXE.get(), WAXED_EXPOSED_COPPER_AXE.get(), WAXED_WEATHERED_COPPER_AXE.get(), WAXED_OXIDIZED_COPPER_AXE.get());
 		this.tag(CCItemTags.COPPER_HOES).add(COPPER_HOE.get(), EXPOSED_COPPER_HOE.get(), WEATHERED_COPPER_HOE.get(), OXIDIZED_COPPER_HOE.get(), WAXED_COPPER_HOE.get(), WAXED_EXPOSED_COPPER_HOE.get(), WAXED_WEATHERED_COPPER_HOE.get(), WAXED_OXIDIZED_COPPER_HOE.get());
 		this.tag(CCItemTags.COPPER_SHOVELS).add(COPPER_SHOVEL.get(), EXPOSED_COPPER_SHOVEL.get(), WEATHERED_COPPER_SHOVEL.get(), OXIDIZED_COPPER_SHOVEL.get(), WAXED_COPPER_SHOVEL.get(), WAXED_EXPOSED_COPPER_SHOVEL.get(), WAXED_WEATHERED_COPPER_SHOVEL.get(), WAXED_OXIDIZED_COPPER_SHOVEL.get());
+		this.tag(CCItemTags.COPPER_KNIVES).add(COPPER_KNIFE.get(), EXPOSED_COPPER_KNIFE.get(), WEATHERED_COPPER_KNIFE.get(), OXIDIZED_COPPER_KNIFE.get(), WAXED_COPPER_KNIFE.get(), WAXED_EXPOSED_COPPER_KNIFE.get(), WAXED_WEATHERED_COPPER_KNIFE.get(), WAXED_OXIDIZED_COPPER_KNIFE.get());
 
 		this.tag(CCItemTags.COPPER_HELMETS).add(COPPER_HELMET.get(), EXPOSED_COPPER_HELMET.get(), WEATHERED_COPPER_HELMET.get(), OXIDIZED_COPPER_HELMET.get(), WAXED_COPPER_HELMET.get(), WAXED_EXPOSED_COPPER_HELMET.get(), WAXED_WEATHERED_COPPER_HELMET.get(), WAXED_OXIDIZED_COPPER_HELMET.get());
 		this.tag(CCItemTags.COPPER_CHESTPLATES).add(COPPER_CHESTPLATE.get(), EXPOSED_COPPER_CHESTPLATE.get(), WEATHERED_COPPER_CHESTPLATE.get(), OXIDIZED_COPPER_CHESTPLATE.get(), WAXED_COPPER_CHESTPLATE.get(), WAXED_EXPOSED_COPPER_CHESTPLATE.get(), WAXED_WEATHERED_COPPER_CHESTPLATE.get(), WAXED_OXIDIZED_COPPER_CHESTPLATE.get());
@@ -189,5 +192,8 @@ public class CCItemTagsProvider extends BlueprintItemTagsProvider {
 
 		this.tag(CCItemTags.BOTTLES_MILK);
 		this.tag(CCItemTags.ENDER_FIRE_BASE_BLOCKS);
+
+		this.tag(CommonTags.Items.TOOLS_KNIFE).addTag(CCItemTags.COPPER_KNIVES).add(SILVER_KNIFE.get(), NECROMIUM_KNIFE.get());
+		this.tag(ModTags.Items.KNIVES).addTag(CCItemTags.COPPER_KNIVES).add(SILVER_KNIFE.get(), NECROMIUM_KNIFE.get());
 	}
 }

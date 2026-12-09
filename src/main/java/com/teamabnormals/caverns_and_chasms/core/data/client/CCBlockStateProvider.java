@@ -359,6 +359,7 @@ public class CCBlockStateProvider extends BlueprintBlockStateProvider {
 
 		this.woodworksBlocks(AZALEA_PLANKS, AZALEA_BOARDS, AZALEA_LADDER, AZALEA_BOOKSHELF, AZALEA_BEEHIVE, AZALEA_CHEST, TRAPPED_AZALEA_CHEST);
 		this.chiseledBookshelfBlock(CHISELED_AZALEA_BOOKSHELF, ALTERNATE_BOOKSHELF_POSITIONS);
+		this.cabinetBlock(AZALEA_CABINET);
 
 		this.falseHopeBlock(FALSE_HOPE, POTTED_FALSE_HOPE);
 
@@ -1202,6 +1203,23 @@ public class CCBlockStateProvider extends BlueprintBlockStateProvider {
 		this.slabBlock(base.getBaseBlock(), waxed.get(Variant.SLAB));
 		this.wallBlock(base.getBaseBlock(), waxed.get(Variant.WALL));
 		this.block(base.get(Variant.CHISELED), waxed.get(Variant.CHISELED));
+	}
+
+	private void cabinetBlock(DeferredBlock<Block> cabinet) {
+		Block block = cabinet.get();
+		ResourceLocation registryName = BuiltInRegistries.BLOCK.getKey(block);
+		ResourceLocation name = prefix("block/", registryName);
+		ModelFile cabinetModel = models().orientable(name(block), suffix(name, "_side"), suffix(name, "_front"), suffix(name, "_top"));
+		ModelFile cabinetOpenModel = models().orientable(name(block) + "_open", suffix(name, "_side"), suffix(name, "_front_open"), suffix(name, "_top"));
+		this.cabinetBlock(block, cabinetModel, cabinetOpenModel);
+		this.blockItem(cabinet);
+	}
+
+	public void cabinetBlock(Block block, ModelFile cabinet, ModelFile cabinetOpen) {
+		this.getVariantBuilder(block).forAllStates(state -> ConfiguredModel.builder()
+				.modelFile(state.getValue(BlockStateProperties.OPEN) ? cabinetOpen : cabinet)
+				.rotationY(((int) state.getValue(BlockStateProperties.HORIZONTAL_FACING).toYRot() + 180) % 360)
+				.build());
 	}
 
 	@Override

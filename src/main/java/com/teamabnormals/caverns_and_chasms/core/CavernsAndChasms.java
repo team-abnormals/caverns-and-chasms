@@ -24,6 +24,7 @@ import com.teamabnormals.caverns_and_chasms.core.registry.CCStructureTypes.CCStr
 import com.teamabnormals.caverns_and_chasms.core.registry.datapack.CCStructureRepaletters;
 import com.teamabnormals.caverns_and_chasms.core.registry.helper.CCBlockSubRegistryHelper;
 import com.teamabnormals.caverns_and_chasms.core.registry.helper.CCItemSubRegistryHelper;
+import com.teamabnormals.caverns_and_chasms.integration.farmersdelight.FDIntegration;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.DataGenerator;
@@ -109,10 +110,9 @@ public class CavernsAndChasms {
 		bus.addListener(this::dataSetup);
 
 		CCStructureRepaletters.registerRepaletters();
-		if (FMLEnvironment.dist == Dist.CLIENT) {
-			CCItems.setupTabEditors();
-			CCBlocks.setupTabEditors();
-		}
+
+		if (CCConstants.farmersDelight())
+			bus.addListener(FDIntegration::addBlockEntityTypes);
 
 		container.registerConfig(ModConfig.Type.COMMON, CCConfig.COMMON_SPEC);
 		container.registerConfig(ModConfig.Type.CLIENT, CCConfig.CLIENT_SPEC);

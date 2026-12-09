@@ -1,0 +1,19 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "farmersdelight"
+    }
+  ],
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 0.1,
+  "ingredient": {
+    "item": "caverns_and_chasms:oxidized_copper_knife"
+  },
+  "result": {
+    "count": 1,
+    "id": "caverns_and_chasms:oxidized_copper_ingot"
+  }
+}
