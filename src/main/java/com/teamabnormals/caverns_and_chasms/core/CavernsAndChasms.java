@@ -109,8 +109,6 @@ public class CavernsAndChasms {
 		bus.addListener(this::clientSetup);
 		bus.addListener(this::dataSetup);
 
-		CCStructureRepaletters.registerRepaletters();
-
 		if (CCConstants.farmersDelight())
 			bus.addListener(FDIntegration::addBlockEntityTypes);
 

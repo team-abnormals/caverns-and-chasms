@@ -1,19 +1,13 @@
 {
   "repaletter": [
     {
-      "type": "caverns_and_chasms:chance",
+      "type": "blueprint:chance",
       "chance": 0.2,
       "replaces_block": "minecraft:lantern",
-      "replaces_with": {
-        "Name": "caverns_and_chasms:lava_lamp",
-        "Properties": {
-          "facing": "up",
-          "waterlogged": "false"
-        }
-      }
+      "replaces_with": "caverns_and_chasms:lava_lamp"
     },
     {
-      "type": "caverns_and_chasms:chance",
+      "type": "blueprint:chance",
       "chance": 0.4,
       "replaces_block": "minecraft:gold_block",
       "replaces_with": {
