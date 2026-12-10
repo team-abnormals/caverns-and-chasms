@@ -35,6 +35,7 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.vehicle.AbstractMinecart;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.ArmorItem.Type;
 import net.minecraft.world.item.*;
@@ -255,7 +256,7 @@ public class CCItems {
 	public static final DeferredItem<Item> IMPACT_POTION = ITEMS.createItem("impact_potion", () -> new ImpactPotionItem(new Item.Properties().stacksTo(1)));
 	public static final DeferredItem<Item> TRAIL_POTION = ITEMS.createItem("trail_potion", () -> new TrailPotionItem(new Item.Properties().stacksTo(1)));
 	public static final DeferredItem<Item> BLUNT_ARROW = ITEMS.createItem("blunt_arrow", () -> new BluntArrowItem(new Item.Properties()));
-	public static final DeferredItem<Item> TMT_MINECART = ITEMS.createItem("tmt_minecart", () -> new TmtMinecartItem(new Item.Properties().stacksTo(1)));
+	public static final DeferredItem<Item> TMT_MINECART = ITEMS.createItem("tmt_minecart", () -> new MinecartItem(AbstractMinecart.Type.TNT, new Item.Properties().stacksTo(1)));
 
 	public static final DeferredItem<Item> ZIRCONIA = ITEMS.createItem("zirconia", () -> new Item(new Item.Properties()));
 	public static final DeferredItem<Item> MUSIC_DISC_COPY = ITEMS.createItem("music_disc_copy", () -> new Item(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
