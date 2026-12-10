@@ -33,8 +33,7 @@ public class CCBiomeTags {
 	public static final TagKey<Biome> HAS_LOST_GOAT = biomeTag("has_monster/lost_goat");
 	public static final TagKey<Biome> HAS_GLARE = biomeTag("has_animal/glare");
 
-	public static final TagKey<Biome> SEPARATE_DEEPER_HAT_POOL = biomeTag("separate_deeper_hat_pool");
-	public static final TagKey<Biome> SNOWY_DEEPER_HATS = biomeTag("snowy_deeper_hats");
+	public static final TagKey<Biome> HAS_ICE_DEEPER_HATS = biomeTag("has_ice_deeper_hats");
 
 	private static TagKey<Biome> biomeTag(String name) {
 		return TagUtil.biomeTag(CavernsAndChasms.MOD_ID, name);

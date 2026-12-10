@@ -69,7 +69,7 @@ public class DeeperHeadRenderer extends SkullBlockRenderer {
 		model.setupAnim(anim, rot, 0.0F);
 		model.renderToBuffer(poseStack, vertexconsumer, packedLight, OverlayTexture.NO_OVERLAY);
 		if (!hat.is(CCDeeperHats.NONE)) {
-			vertexconsumer = buffer.getBuffer(RenderType.entityTranslucent(skullblocktype == CCSkullTypes.EVENDEEPER ? hat.value().assets().evendeeperTexture() : hat.value().assets().deeperTexture()));
+			vertexconsumer = buffer.getBuffer(RenderType.entityTranslucent((skullblocktype == CCSkullTypes.EVENDEEPER ? hat.value().assets().evendeeperTexture() : hat.value().assets().deeperTexture()).withPath(path -> "textures/" + path + ".png")));
 			model.renderToBuffer(poseStack, vertexconsumer, packedLight, OverlayTexture.NO_OVERLAY);
 		}
 		poseStack.popPose();

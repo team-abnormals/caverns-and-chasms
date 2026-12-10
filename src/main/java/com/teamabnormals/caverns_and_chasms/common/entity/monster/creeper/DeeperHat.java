@@ -12,15 +12,20 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.RegistryFileCodec;
 import net.minecraft.resources.RegistryFixedCodec;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.RandomSource;
+import net.minecraft.util.random.Weight;
+import net.minecraft.util.random.WeightedEntry;
+import net.minecraft.util.random.WeightedRandomList;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.function.Predicate;
 
-public record DeeperHat(DeeperHatAssetGroup assets, Holder<Block> block, boolean spreadsBlockOnExplosion, DeeperHatSpawnConditions conditions) implements Predicate<ItemStack> {
+public record DeeperHat(DeeperHatAssetGroup assets, Holder<Block> block, boolean spreadsBlockOnExplosion, DeeperHatSpawnConditions conditions) implements WeightedEntry, Predicate<ItemStack> {
 	public static final Codec<DeeperHat> DIRECT_CODEC = RecordCodecBuilder.create(instance -> {
 		return instance.group(
 				DeeperHatAssetGroup.CODEC.fieldOf("assets").forGetter(entry -> entry.assets),
@@ -52,6 +57,16 @@ public record DeeperHat(DeeperHatAssetGroup assets, Holder<Block> block, boolean
 		return (Ingredient.of(this.block.value()).test(stack));
 	}
 
+	public static Holder<DeeperHat> getWeightedHat(Registry<DeeperHat> registry, List<Holder<DeeperHat>> hats, RandomSource random) {
+		WeightedRandomList<DeeperHat> weightedHats = WeightedRandomList.create(hats.stream().map(Holder::value).toList());
+		return registry.wrapAsHolder(weightedHats.getRandom(random).orElseThrow());
+	}
+
+	@Override
+	public Weight getWeight() {
+		return Weight.of(this.conditions.weight);
+	}
+
 	public record DeeperHatAssetGroup(ResourceLocation deeperTexture, ResourceLocation evendeeperTexture) {
 		public static final Codec<DeeperHatAssetGroup> CODEC = RecordCodecBuilder.create(instance -> instance.group(
 						ResourceLocation.CODEC.fieldOf("deeper").forGetter(entry -> entry.deeperTexture),
@@ -59,14 +74,15 @@ public record DeeperHat(DeeperHatAssetGroup assets, Holder<Block> block, boolean
 				.apply(instance, DeeperHatAssetGroup::new));
 	}
 
-	public record DeeperHatSpawnConditions(Optional<HolderSet<Biome>> biomes, float chance, int yLevel, boolean structure, boolean important) {
+	public record DeeperHatSpawnConditions(Optional<ResourceLocation> pool, Optional<HolderSet<Biome>> biomes, float chance, int yLevel, boolean structure, boolean important, int weight) {
 		public static final Codec<DeeperHatSpawnConditions> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+				ResourceLocation.CODEC.optionalFieldOf("pool").forGetter(DeeperHatSpawnConditions::pool),
 				RegistryCodecs.homogeneousList(Registries.BIOME).optionalFieldOf("biomes").forGetter(DeeperHatSpawnConditions::biomes),
 				Codec.FLOAT.optionalFieldOf("chance", 1.0F).forGetter(DeeperHatSpawnConditions::chance),
 				Codec.INT.optionalFieldOf("y_level", Integer.MAX_VALUE).forGetter(DeeperHatSpawnConditions::yLevel),
 				Codec.BOOL.optionalFieldOf("structure", false).forGetter(DeeperHatSpawnConditions::structure),
-				Codec.BOOL.optionalFieldOf("important", false).forGetter(DeeperHatSpawnConditions::important)
+				Codec.BOOL.optionalFieldOf("important", false).forGetter(DeeperHatSpawnConditions::important),
+				Codec.intRange(1, Integer.MAX_VALUE).optionalFieldOf("weight", 1).forGetter(DeeperHatSpawnConditions::weight)
 		).apply(instance, DeeperHatSpawnConditions::new));
-
 	}
 }

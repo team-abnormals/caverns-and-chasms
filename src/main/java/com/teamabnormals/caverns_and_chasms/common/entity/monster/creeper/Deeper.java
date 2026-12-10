@@ -2,7 +2,7 @@ package com.teamabnormals.caverns_and_chasms.common.entity.monster.creeper;
 
 import com.google.common.collect.Lists;
 import com.teamabnormals.caverns_and_chasms.common.entity.monster.creeper.DeeperHat.DeeperHatSpawnConditions;
-import com.teamabnormals.caverns_and_chasms.core.other.tags.CCBiomeTags;
+import com.teamabnormals.caverns_and_chasms.core.CavernsAndChasms;
 import com.teamabnormals.caverns_and_chasms.core.registry.CCDataSerializers;
 import com.teamabnormals.caverns_and_chasms.core.registry.CCItems;
 import com.teamabnormals.caverns_and_chasms.core.registry.CCRegistries;
@@ -192,33 +192,50 @@ public class Deeper extends CCCreeper implements Shearable, IShearable, VariantH
 	public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType spawnType, @Nullable SpawnGroupData groupData) {
 		BlockPos blockpos = this.blockPosition();
 		Holder<Biome> biome = level.getBiome(blockpos);
+		boolean hasStructure = level.getLevel().structureManager().hasAnyStructureAt(blockpos);
 
-		if (level.getRandom().nextFloat() < 0.05F + level.getMoonBrightness() * 0.05F || biome.is(CCBiomeTags.SEPARATE_DEEPER_HAT_POOL)) {
-			List<ResourceKey<DeeperHat>> possibleHats = Lists.newArrayList();
+		List<Holder<DeeperHat>> possibleHats = Lists.newArrayList();
+		List<Holder<DeeperHat>> poolHats = Lists.newArrayList();
+		boolean importantHat = false;
+		boolean defaultPoolChance = level.getRandom().nextFloat() < 0.05F + level.getMoonBrightness() * 0.05F;
 
-			Registry<DeeperHat> registry = level.registryAccess().registryOrThrow(CCRegistries.DEEPER_HAT);
-			for (Holder<DeeperHat> holder : registry.holders().toList().stream().sorted(Comparator.comparingDouble(holder -> holder.value().conditions().chance())).toList()) {
-				if (holder.is(CCDeeperHats.NONE))
-					continue;
+		Registry<DeeperHat> registry = level.registryAccess().registryOrThrow(CCRegistries.DEEPER_HAT);
+		for (Holder<DeeperHat> holder : registry.holders().toList().stream().sorted(Comparator.comparingDouble(holder -> holder.value().conditions().chance())).toList()) {
+			if (holder.is(CCDeeperHats.NONE))
+				continue;
 
-				DeeperHatSpawnConditions conditions = holder.value().conditions();
+			DeeperHatSpawnConditions conditions = holder.value().conditions();
+			if (conditions.pool().isEmpty() && !defaultPoolChance)
+				continue;
 
-				boolean useBiomeCheck = conditions.biomes().isPresent();
-				boolean chanceCheck = level.getRandom().nextFloat() < conditions.chance();
-				boolean useYCheck = conditions.yLevel() != Integer.MAX_VALUE;
-				boolean yCheck = blockpos.getY() < conditions.yLevel();
-				boolean hasStructure = level.getLevel().structureManager().hasAnyStructureAt(this.blockPosition());
+			boolean useBiomeCheck = conditions.biomes().isPresent();
+			boolean biomeCheck = useBiomeCheck && conditions.biomes().get().contains(biome);
+			boolean chanceCheck = level.getRandom().nextFloat() < conditions.chance();
+			boolean useYCheck = conditions.yLevel() != Integer.MAX_VALUE;
+			boolean yCheck = blockpos.getY() < conditions.yLevel();
 
-				if (conditions.important() && (!useYCheck || yCheck) && chanceCheck && (!useBiomeCheck || conditions.biomes().get().contains(biome)) && (!conditions.structure() || hasStructure)) {
-					this.setVariant(holder);
-					break;
-				} else {
-					if (((!useBiomeCheck || conditions.biomes().get().contains(biome)) || (!useYCheck || yCheck)) && chanceCheck && (!conditions.structure() || hasStructure)) {
-						if (!possibleHats.contains(holder.getKey())) {
-							possibleHats.add(holder.getKey());
-						}
-					}
-				}
+			if (conditions.important() && (!useYCheck || yCheck) && chanceCheck && (!useBiomeCheck || biomeCheck) && (!conditions.structure() || hasStructure)) {
+				this.setVariant(holder);
+				importantHat = true;
+				break;
+			}
+
+			if (conditions.pool().isPresent()) {
+				if (useBiomeCheck && biomeCheck && (!useYCheck || yCheck) && chanceCheck && (!conditions.structure() || hasStructure))
+					poolHats.add(holder);
+			} else {
+				if (((!useBiomeCheck || biomeCheck) || (useYCheck && yCheck)) && chanceCheck && (!conditions.structure() || hasStructure))
+					possibleHats.add(holder);
+			}
+		}
+
+		if (!importantHat) {
+			if (!poolHats.isEmpty()) {
+				ResourceLocation pool = poolHats.getFirst().value().conditions().pool().orElseThrow();
+				List<Holder<DeeperHat>> matchingPool = poolHats.stream().filter(holder -> holder.value().conditions().pool().orElseThrow().equals(pool)).toList();
+				this.setVariant(DeeperHat.getWeightedHat(registry, matchingPool, level.getRandom()));
+			} else if (!possibleHats.isEmpty()) {
+				this.setVariant(DeeperHat.getWeightedHat(registry, possibleHats, level.getRandom()));
 			}
 		}
 

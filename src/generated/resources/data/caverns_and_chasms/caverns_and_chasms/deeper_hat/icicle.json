@@ -1,0 +1,13 @@
+{
+  "assets": {
+    "deeper": "caverns_and_chasms:entity/deeper/hat/icicle",
+    "evendeeper": "caverns_and_chasms:entity/evendeeper/hat/icicle"
+  },
+  "block": "minecraft:packed_ice",
+  "conditions": {
+    "biomes": "#caverns_and_chasms:has_ice_deeper_hats",
+    "pool": "caverns_and_chasms:ice_caves",
+    "weight": 2
+  },
+  "spreads_block_on_explosion": false
+}

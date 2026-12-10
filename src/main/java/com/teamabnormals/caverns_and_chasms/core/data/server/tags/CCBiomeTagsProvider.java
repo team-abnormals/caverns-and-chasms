@@ -50,7 +50,6 @@ public class CCBiomeTagsProvider extends BiomeTagsProvider {
 		this.tag(HAS_GLARE).add(Biomes.LUSH_CAVES);
 		this.tag(HAS_LOST_GOAT).addTag(Tags.Biomes.IS_MOUNTAIN_PEAK).addTag(BiomeTags.IS_HILL).add(Biomes.SNOWY_SLOPES, Biomes.MEADOW, Biomes.GROVE);
 
-		this.tag(SEPARATE_DEEPER_HAT_POOL);
-		this.tag(SNOWY_DEEPER_HATS);
+		this.tag(HAS_ICE_DEEPER_HATS);
 	}
 }

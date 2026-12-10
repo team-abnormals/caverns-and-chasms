@@ -28,7 +28,7 @@ public class DeeperHatLayer<T extends Deeper, M extends DeeperModel<T>> extends 
 		if (hat.is(CCDeeperHats.NONE))
 			return;
 		DeeperHatAssetGroup assets = hat.value().assets();
-		VertexConsumer vertexconsumer = buffer.getBuffer(RenderType.entityTranslucent(deeper instanceof Evendeeper ? assets.evendeeperTexture() : assets.deeperTexture()));
+		VertexConsumer vertexconsumer = buffer.getBuffer(RenderType.entityTranslucent((deeper instanceof Evendeeper ? assets.evendeeperTexture() : assets.deeperTexture()).withPath(path -> "textures/" + path + ".png")));
 		this.getParentModel().renderToBuffer(stack, vertexconsumer, packedLight, LivingEntityRenderer.getOverlayCoords(deeper, deeper.isPowered() ? DeeperRenderer.getExplosionEmissionProgress(deeper, partialTick, true) : 0.0F));
 	}
 }
