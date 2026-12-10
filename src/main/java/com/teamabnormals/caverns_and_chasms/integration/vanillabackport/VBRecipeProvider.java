@@ -15,7 +15,8 @@ import net.minecraft.world.item.crafting.Ingredient;
 
 import java.util.concurrent.CompletableFuture;
 
-import static com.teamabnormals.caverns_and_chasms.core.registry.CCItems.*;
+import static com.teamabnormals.caverns_and_chasms.core.registry.CCItems.NECROMIUM_NAUTILUS_ARMOR;
+import static com.teamabnormals.caverns_and_chasms.core.registry.CCItems.NECROMIUM_SPEAR;
 
 public abstract class VBRecipeProvider extends CCRecipeProvider {
 

@@ -3,7 +3,6 @@ package com.teamabnormals.caverns_and_chasms.core.other.tags;
 import com.teamabnormals.blueprint.core.util.TagUtil;
 import com.teamabnormals.caverns_and_chasms.core.CavernsAndChasms;
 import net.minecraft.tags.TagKey;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 
 public class CCBlockTags {
@@ -71,8 +70,6 @@ public class CCBlockTags {
 	public static final TagKey<Block> STORAGE_BLOCKS_WAXED_EXPOSED_COPPER = TagUtil.blockTag("c", "storage_blocks/waxed_exposed_copper");
 	public static final TagKey<Block> STORAGE_BLOCKS_WAXED_WEATHERED_COPPER = TagUtil.blockTag("c", "storage_blocks/waxed_weathered_copper");
 	public static final TagKey<Block> STORAGE_BLOCKS_WAXED_OXIDIZED_COPPER = TagUtil.blockTag("c", "storage_blocks/waxed_oxidized_copper");
-
-	public static final TagKey<Block> WOODEN_SHELVES = TagUtil.blockTag("minecraft", "wooden_shelves");
 
 	private static TagKey<Block> blockTag(String name) {
 		return TagUtil.blockTag(CavernsAndChasms.MOD_ID, name);

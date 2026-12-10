@@ -20,10 +20,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.*;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
-import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.block.state.properties.RailShape;
 import net.neoforged.neoforge.client.model.generators.*;
 import net.neoforged.neoforge.client.model.generators.ModelFile.ExistingModelFile;
@@ -31,7 +29,6 @@ import net.neoforged.neoforge.client.model.generators.ModelFile.UncheckedModelFi
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.registries.DeferredBlock;
 
-import java.util.Arrays;
 import java.util.Map;
 
 import static com.teamabnormals.caverns_and_chasms.core.other.CCBlockFamilies.*;
@@ -203,7 +200,7 @@ public class CCBlockStateProvider extends BlueprintBlockStateProvider {
 
 		this.baseBlockVariants(Blocks.CALCITE, CALCITE_STAIRS, CALCITE_SLAB, CALCITE_WALL);
 		this.cubeColumnBlock(CHISELED_CALCITE_BRICKS);
-		this.blockFamily(POLISHED_CALCITE_FAMILY);
+		this.blockFamily(POLISHED_CALCITE_FAMILY, true);
 		this.blockFamily(CALCITE_BRICKS_FAMILY);
 		this.logBlock(CALCITE_PILLAR);
 		this.chiseledCalciteBlock(CHISELED_POLISHED_CALCITE);
@@ -212,7 +209,7 @@ public class CCBlockStateProvider extends BlueprintBlockStateProvider {
 		this.blockFamily(TUFF_BRICKS_FAMILY);
 		this.blockFamily(TUFF_TILES_FAMILY);
 		this.blockFamily(SMOOTH_TUFF_FAMILY);
-		this.blockFamily(POLISHED_TUFF_FAMILY);
+		this.blockFamily(POLISHED_TUFF_FAMILY, true);
 		this.logBlock(TUFF_PILLAR);
 
 		this.logBlock(SCHIST);
@@ -221,7 +218,7 @@ public class CCBlockStateProvider extends BlueprintBlockStateProvider {
 		this.logBlock(SCHIST_PILLAR);
 
 		this.blockFamily(SUGILITE_FAMILY);
-		this.blockFamily(POLISHED_SUGILITE_FAMILY);
+		this.blockFamily(POLISHED_SUGILITE_FAMILY, true);
 		this.blockFamilyWithChiseled(SUGILITE_BRICKS_FAMILY);
 		this.logBlock(SUGILITE_PILLAR);
 
@@ -229,20 +226,20 @@ public class CCBlockStateProvider extends BlueprintBlockStateProvider {
 		this.pillarBlockFamily(CYLINDRITE_FAMILY);
 		this.blockFamily(SMOOTH_CYLINDRITE_FAMILY);
 		this.blockFamilyWithChiseled(CYLINDRITE_BRICKS_FAMILY);
-		this.blockFamily(POLISHED_CYLINDRITE_FAMILY);
+		this.blockFamily(POLISHED_CYLINDRITE_FAMILY, true);
 		this.logBlock(CYLINDRITE_PILLAR);
 
 		this.blockFamily(CASSITERITE_FAMILY);
 		this.blockFamily(SMOOTH_CASSITERITE_FAMILY);
 		this.blockFamilyWithChiseled(CASSITERITE_BRICKS_FAMILY);
-		this.blockFamily(POLISHED_CASSITERITE_FAMILY);
+		this.blockFamily(POLISHED_CASSITERITE_FAMILY, true);
 		this.logBlock(CASSITERITE_PILLAR);
 
 		this.blockFamily(RHYOLITE_FAMILY);
-		this.blockFamily(POLISHED_RHYOLITE_FAMILY);
+		this.blockFamily(POLISHED_RHYOLITE_FAMILY, true);
 		this.blockFamilyWithChiseled(RHYOLITE_BRICKS_FAMILY);
 		this.blockFamily(MAGMATIC_RHYOLITE_FAMILY);
-		this.blockFamily(POLISHED_MAGMATIC_RHYOLITE_FAMILY);
+		this.blockFamily(POLISHED_MAGMATIC_RHYOLITE_FAMILY, true);
 		this.blockFamilyWithChiseled(MAGMATIC_RHYOLITE_BRICKS_FAMILY);
 
 		this.baseBlockVariants(Blocks.DRIPSTONE_BLOCK, DRIPSTONE_STAIRS, DRIPSTONE_SLAB, DRIPSTONE_WALL);
@@ -250,7 +247,7 @@ public class CCBlockStateProvider extends BlueprintBlockStateProvider {
 		this.block(CHISELED_DRIPSTONE_SHINGLES);
 		this.block(FLOODED_DRIPSTONE_SHINGLES);
 		this.blockFamily(SMOOTH_DRIPSTONE_FAMILY);
-		this.blockFamily(POLISHED_DRIPSTONE_FAMILY);
+		this.blockFamily(POLISHED_DRIPSTONE_FAMILY, true);
 		this.blockFamilyWithChiseled(DRIPSTONE_BRICKS_FAMILY);
 		this.block(CRACKED_DRIPSTONE_BRICKS);
 
@@ -376,9 +373,9 @@ public class CCBlockStateProvider extends BlueprintBlockStateProvider {
 
 		this.saddledEggBlock(SADDLED_EGG);
 
-		this.vanillaSlabBlock(Blocks.SANDSTONE, Blocks.SANDSTONE_SLAB, "_top", "_bottom");
+		this.vanillaSlabBlock(Blocks.SANDSTONE, Blocks.SANDSTONE_SLAB, "_bottom", "_top");
 		this.vanillaSlabBlock(Blocks.CUT_SANDSTONE_SLAB, "sandstone_top");
-		this.vanillaSlabBlock(Blocks.RED_SANDSTONE, Blocks.RED_SANDSTONE_SLAB, "_top", "_bottom");
+		this.vanillaSlabBlock(Blocks.RED_SANDSTONE, Blocks.RED_SANDSTONE_SLAB, "_bottom", "_top");
 		this.vanillaSlabBlock(Blocks.CUT_RED_SANDSTONE_SLAB, "red_sandstone_top");
 		this.vanillaSlabBlock(Blocks.QUARTZ_SLAB, "quartz_block_top");
 
@@ -388,7 +385,13 @@ public class CCBlockStateProvider extends BlueprintBlockStateProvider {
 		this.vanillaSlabBlock(Blocks.POLISHED_DIORITE, Blocks.POLISHED_DIORITE_SLAB);
 		this.vanillaSlabBlock(Blocks.POLISHED_GRANITE, Blocks.POLISHED_GRANITE_SLAB);
 		this.vanillaSlabBlock(Blocks.PRISMARINE_BRICKS, Blocks.PRISMARINE_BRICK_SLAB);
-		this.vanillaSlabBlock(Blocks.POLISHED_TUFF, Blocks.POLISHED_TUFF_SLAB, "polished_schist_slab");
+
+		ResourceLocation side = CavernsAndChasms.location("block/polished_schist_slab");
+		ResourceLocation full = blockTexture(Blocks.POLISHED_TUFF);
+		this.slabBlock((SlabBlock) Blocks.POLISHED_TUFF_SLAB,
+				models().slab(name(Blocks.POLISHED_TUFF_SLAB), side, full, full),
+				models().slabTop(name(Blocks.POLISHED_TUFF_SLAB) + "_top", side, full, full),
+				models().cubeColumn("polished_schist_slab_double", side, full));
 	}
 
 	public void sparklerBlock(Pair<DeferredBlock<SparklerBlock>, DeferredBlock<WallSparklerBlock>> pair) {
@@ -698,7 +701,7 @@ public class CCBlockStateProvider extends BlueprintBlockStateProvider {
 					return ConfiguredModel.builder().modelFile(this.models().cubeAll(name(block) + suffix, blockTexture(block).withSuffix(suffix))).build();
 				});
 
-		this.simpleBlockItem(block, this.existingModel(blockModel(block).withSuffix("_power_0")));
+		this.simpleBlockItem(block, this.existingModel(blockTexture(block).withSuffix("_power_0")));
 	}
 
 	public void copperLanternBlocks(Block lantern, Block waxedLantern, Block chain, Block waxedChain) {
@@ -1035,68 +1038,6 @@ public class CCBlockStateProvider extends BlueprintBlockStateProvider {
 		this.blockItem(block);
 	}
 
-	public static final DeferredBlock<Block>[] DOUBLE_SLABS = new DeferredBlock[]{
-			POLISHED_CALCITE_SLAB, POLISHED_TUFF_SLAB,
-			POLISHED_SUGILITE_SLAB, POLISHED_DRIPSTONE_SLAB,
-			POLISHED_CYLINDRITE_SLAB, POLISHED_CASSITERITE_SLAB,
-			POLISHED_RHYOLITE_SLAB, POLISHED_MAGMATIC_RHYOLITE_SLAB
-	};
-
-	@Override
-	public void slabBlock(Block block, Block slab) {
-		if (slab instanceof SlabBlock slabBlock && Arrays.stream(DOUBLE_SLABS).map(DeferredBlock::get).toList().contains(slabBlock)) {
-			ResourceLocation side = blockTexture(slab);
-			ResourceLocation full = blockTexture(block);
-			this.slabBlock(slabBlock, models().slab(name(slab), side, full, full), models().slabTop(name(slab) + "_top", side, full, full), models().cubeColumn(name(slab) + "_double", side, full));
-			this.blockItem(slab);
-		} else {
-			super.slabBlock(block, slab);
-		}
-	}
-
-	public void vanillaSlabBlock(Block block, Block slab) {
-		if (slab instanceof SlabBlock slabBlock) {
-			ResourceLocation name = BuiltInRegistries.BLOCK.getKey(slab);
-			ResourceLocation side = CavernsAndChasms.location(ModelProvider.BLOCK_FOLDER + "/" + name.getPath());
-			ResourceLocation full = blockTexture(block);
-			this.slabBlock(slabBlock,
-					models().slab(name.toString(), side, full, full),
-					models().slabTop(name + "_top", side, full, full),
-					models().cubeColumn(name(slab) + "_double", side, full));
-		}
-	}
-
-	public void vanillaSlabBlock(Block block, Block slab, String sideName) {
-		if (slab instanceof SlabBlock slabBlock) {
-			ResourceLocation name = BuiltInRegistries.BLOCK.getKey(slab);
-			ResourceLocation side = CavernsAndChasms.location(ModelProvider.BLOCK_FOLDER + "/" + sideName);
-			ResourceLocation full = blockTexture(block);
-			this.slabBlock(slabBlock,
-					models().slab(name.toString(), side, full, full),
-					models().slabTop(name + "_top", side, full, full),
-					models().cubeColumn(CavernsAndChasms.location(sideName) + "_double", side, full));
-		}
-	}
-
-	public void vanillaSlabBlock(Block block, Block slab, String topSuffix, String bottomSuffix) {
-		if (slab instanceof SlabBlock slabBlock) {
-			ResourceLocation name = BuiltInRegistries.BLOCK.getKey(slab);
-			ResourceLocation side = CavernsAndChasms.location(ModelProvider.BLOCK_FOLDER + "/" + name.getPath());
-			ResourceLocation top = blockTexture(block).withSuffix(topSuffix);
-			ResourceLocation bottom = blockTexture(block).withSuffix(bottomSuffix);
-			this.slabBlock(slabBlock, models().slab(name.toString(), side, bottom, top), models().slabTop(name + "_top", side, bottom, top), models().cubeBottomTop(name(slab) + "_double", side, bottom, top));
-		}
-	}
-
-	public void vanillaSlabBlock(Block slab, String topTexture) {
-		if (slab instanceof SlabBlock slabBlock) {
-			ResourceLocation name = BuiltInRegistries.BLOCK.getKey(slab);
-			ResourceLocation side = CavernsAndChasms.location(ModelProvider.BLOCK_FOLDER + "/" + name.getPath());
-			ResourceLocation top = ResourceLocation.withDefaultNamespace(ModelProvider.BLOCK_FOLDER + "/" + topTexture);
-			this.slabBlock(slabBlock, models().slab(name.toString(), side, top, top), models().slabTop(name + "_top", side, top, top), models().cubeColumn(name(slab) + "_double", side, top));
-		}
-	}
-
 	public void flintBlock(DeferredBlock<Block> block) {
 		ModelFile model = cubeAll(block.get());
 		ModelFile litModel = models().cubeAll("flint_block_lit", modLoc("block/flint_block_lit"));
@@ -1188,11 +1129,6 @@ public class CCBlockStateProvider extends BlueprintBlockStateProvider {
 		this.blockItem(block);
 	}
 
-	public void blockFamilyWithChiseled(BlockFamily family) {
-		this.blockFamily(family);
-		this.block(family.get(Variant.CHISELED));
-	}
-
 	public void block(Block base, Block block) {
 		this.simpleBlock(block, this.models().cubeAll(name(block), blockTexture(base)));
 		this.blockItem(block);
@@ -1231,46 +1167,5 @@ public class CCBlockStateProvider extends BlueprintBlockStateProvider {
 	public ResourceLocation blockModel(Block block) {
 		ResourceLocation name = BuiltInRegistries.BLOCK.getKey(block);
 		return ResourceLocation.fromNamespaceAndPath(name.getNamespace(), ModelProvider.BLOCK_FOLDER + "/" + name.getPath());
-	}
-
-	public final void shelfBlock(DeferredBlock<Block> shelf, DeferredBlock<Block> strippedLog) {
-		ResourceLocation texture = blockTexture(shelf.get());
-		ResourceLocation particle = blockTexture(strippedLog.get());
-
-		MultiPartBlockStateBuilder builder = getMultipartBuilder(shelf.get());
-
-		addShelfPart(builder, shelf, "template_shelf_body", texture, particle, null, null);
-		addShelfPart(builder, shelf, "template_shelf_unpowered", texture, particle, false, null);
-		addShelfPart(builder, shelf, "template_shelf_unconnected", texture, particle, true, "unconnected");
-		addShelfPart(builder, shelf, "template_shelf_left", texture, particle, true, "left");
-		addShelfPart(builder, shelf, "template_shelf_center", texture, particle, true, "center");
-		addShelfPart(builder, shelf, "template_shelf_right", texture, particle, true, "right");
-		ModelFile inventory = shelfModel(shelf, "template_shelf_inventory", texture, particle);
-
-		this.itemModels().withExistingParent(name(shelf.get()), inventory.getLocation());
-	}
-
-	private void addShelfPart(MultiPartBlockStateBuilder builder, DeferredBlock<Block> shelf, String template, ResourceLocation texture, ResourceLocation particle, Boolean powered, String sideChain) {
-		ModelFile model = shelfModel(shelf, template, texture, particle);
-		for (Direction direction : Direction.Plane.HORIZONTAL) {
-			MultiPartBlockStateBuilder.PartBuilder part = builder.part().modelFile(model).rotationY(((int) direction.toYRot() + 180) % 360).addModel();
-			part.condition(BlockStateProperties.HORIZONTAL_FACING, direction);
-			if (powered != null) {
-				part.condition(BlockStateProperties.POWERED, powered);
-			}
-
-			if (sideChain != null) {
-				Property<?> property = shelf.get().getStateDefinition().getProperty("side_chain");
-				addSideChainCondition(part, property, sideChain);
-			}
-		}
-	}
-
-	private static <T extends Comparable<T>> void addSideChainCondition(MultiPartBlockStateBuilder.PartBuilder part, Property<T> property, String value) {
-		part.condition(property, property.getValue(value).orElseThrow());
-	}
-
-	private ModelFile shelfModel(DeferredBlock<Block> shelf, String template, ResourceLocation texture, ResourceLocation particle) {
-		return models().withExistingParent(name(shelf.get()) + template.replace("template", ""), mcLoc("block/" + template)).texture("all", texture).texture("particle", particle);
 	}
 }

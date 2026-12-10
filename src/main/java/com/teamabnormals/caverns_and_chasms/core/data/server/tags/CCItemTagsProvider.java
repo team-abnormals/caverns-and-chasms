@@ -32,7 +32,7 @@ public class CCItemTagsProvider extends BlueprintItemTagsProvider {
 	public void addTags(Provider provider) {
 		this.copyWoodenTags();
 		this.copyWoodworksTags();
-		this.copy(CCBlockTags.WOODEN_SHELVES, CCItemTags.WOODEN_SHELVES);
+		this.copyIntegrationTags();
 
 		this.copy(BlockTags.SLABS, ItemTags.SLABS);
 		this.copy(BlockTags.STAIRS, ItemTags.STAIRS);

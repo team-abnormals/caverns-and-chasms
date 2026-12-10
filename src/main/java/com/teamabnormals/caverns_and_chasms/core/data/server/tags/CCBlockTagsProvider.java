@@ -276,7 +276,7 @@ public class CCBlockTagsProvider extends BlockTagsProvider {
 		this.tag(BlueprintBlockTags.WOODEN_BOOKSHELVES).add(AZALEA_BOOKSHELF.get());
 		this.tag(BlueprintBlockTags.WOODEN_CHISELED_BOOKSHELVES).add(CHISELED_AZALEA_BOOKSHELF.get());
 		this.tag(BlueprintBlockTags.WOODEN_CABINETS).add(AZALEA_CABINET.get());
-		this.tag(CCBlockTags.WOODEN_SHELVES).add(AZALEA_SHELF.get());
+		this.tag(BlueprintBlockTags.WOODEN_SHELVES).add(AZALEA_SHELF.get());
 		this.tag(BlueprintBlockTags.TRAY_HEAT_SOURCES).addTag(CCBlockTags.BRAZIERS).add(LAVA_LAMP.get());
 
 		this.tag(CCBlockTags.STORAGE_BLOCKS_SILVER).add(SILVER_BLOCK.get());

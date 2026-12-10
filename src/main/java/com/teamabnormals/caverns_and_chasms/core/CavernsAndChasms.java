@@ -1,8 +1,6 @@
 package com.teamabnormals.caverns_and_chasms.core;
 
 import com.teamabnormals.blueprint.core.util.registry.RegistryHelper;
-import com.teamabnormals.boatload.core.other.util.BoatloadUtil;
-import com.teamabnormals.boatload.integration.vanillabackport.VBBoatTypes;
 import com.teamabnormals.caverns_and_chasms.common.block.entity.StorageDuctBlockEntity;
 import com.teamabnormals.caverns_and_chasms.common.network.GrazerJumpPayload;
 import com.teamabnormals.caverns_and_chasms.common.network.OpenStorageDuctPayload;

@@ -6,7 +6,6 @@ import com.blackgear.vanillabackport.common.level.items.spear.SpearItem;
 import com.blackgear.vanillabackport.common.registries.blocks.ModBlockEntities;
 import com.blackgear.vanillabackport.common.registries.blocks.ModBlocks;
 import com.blackgear.vanillabackport.common.registries.items.ModItems;
-import com.teamabnormals.caverns_and_chasms.core.other.CCConstants;
 import com.teamabnormals.caverns_and_chasms.core.other.CCTiers.CCArmorMaterials;
 import com.teamabnormals.caverns_and_chasms.core.other.CCTiers.CCItemTiers;
 import com.teamabnormals.caverns_and_chasms.core.registry.CCBlocks;
@@ -16,12 +15,9 @@ import com.teamabnormals.caverns_and_chasms.integration.vanillabackport.item.Cop
 import com.teamabnormals.caverns_and_chasms.integration.vanillabackport.item.WeatheringNautilusArmorItem;
 import com.teamabnormals.caverns_and_chasms.integration.vanillabackport.item.WeatheringSpearItem;
 import net.minecraft.core.Holder;
-import net.minecraft.world.item.ArmorMaterial;
+import net.minecraft.world.item.*;
 import net.minecraft.world.item.CreativeModeTab.TabVisibility;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Item.Properties;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Tiers;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.WeatheringCopper.WeatherState;
@@ -32,8 +28,6 @@ import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 
 import java.util.Arrays;
 import java.util.function.Supplier;
-
-import static net.minecraft.world.item.CreativeModeTabs.*;
 
 public class VBIntegration {
 	public static final Supplier<Block> AZALEA_SHELF = () -> new ShelfBlock(CCProperties.AZALEA.chiseledBookshelf());
@@ -78,29 +72,25 @@ public class VBIntegration {
 
 	@SubscribeEvent
 	public static void addBlockEntityTypes(BlockEntityTypeAddBlocksEvent event) {
-		if (CCConstants.vanillaBackport()) {
-			event.modify(ModBlockEntities.SHELF.get(), CCBlocks.AZALEA_SHELF.get());
-		}
+		event.modify(ModBlockEntities.SHELF.get(), CCBlocks.AZALEA_SHELF.get());
 	}
 
 	@SubscribeEvent(priority = EventPriority.LOW)
 	public static void onBuildCreativeTab(BuildCreativeModeTabContentsEvent event) {
-		if (CCConstants.vanillaBackport()) {
-			if (event.getTabKey() == FUNCTIONAL_BLOCKS) {
-				addItemsBefore(event, ModBlocks.BAMBOO_SHELF.get().asItem(), CCBlocks.AZALEA_SHELF);
-			}
+		if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
+			addItemsBefore(event, ModBlocks.BAMBOO_SHELF.get().asItem(), CCBlocks.AZALEA_SHELF);
+		}
 
-			if (event.getTabKey() == COMBAT) {
-				addItemsAfter(event, ModItems.COPPER_NAUTILUS_ARMOR.get(), CCItems.COPPER_NAUTILUS_ARMOR);
-				addItemsAfter(event, ModItems.COPPER_SPEAR.get(), CCItems.COPPER_SPEAR);
-				removeItems(event, ModItems.COPPER_NAUTILUS_ARMOR.get(), ModItems.COPPER_SPEAR.get());
+		if (event.getTabKey() == CreativeModeTabs.COMBAT) {
+			addItemsAfter(event, ModItems.COPPER_NAUTILUS_ARMOR.get(), CCItems.COPPER_NAUTILUS_ARMOR);
+			addItemsAfter(event, ModItems.COPPER_SPEAR.get(), CCItems.COPPER_SPEAR);
+			removeItems(event, ModItems.COPPER_NAUTILUS_ARMOR.get(), ModItems.COPPER_SPEAR.get());
 
-				addItemsAfter(event, ModItems.GOLDEN_SPEAR.get(), CCItems.SILVER_SPEAR);
-				addItemsAfter(event, ModItems.NETHERITE_SPEAR.get(), CCItems.NECROMIUM_SPEAR);
+			addItemsAfter(event, ModItems.GOLDEN_SPEAR.get(), CCItems.SILVER_SPEAR);
+			addItemsAfter(event, ModItems.NETHERITE_SPEAR.get(), CCItems.NECROMIUM_SPEAR);
 
-				addItemsAfter(event, ModItems.GOLDEN_NAUTILUS_ARMOR.get(), CCItems.SILVER_NAUTILUS_ARMOR);
-				addItemsAfter(event, ModItems.NETHERITE_NAUTILUS_ARMOR.get(), CCItems.NECROMIUM_NAUTILUS_ARMOR);
-			}
+			addItemsAfter(event, ModItems.GOLDEN_NAUTILUS_ARMOR.get(), CCItems.SILVER_NAUTILUS_ARMOR);
+			addItemsAfter(event, ModItems.NETHERITE_NAUTILUS_ARMOR.get(), CCItems.NECROMIUM_NAUTILUS_ARMOR);
 		}
 	}
 

@@ -1,6 +1,5 @@
 package com.teamabnormals.caverns_and_chasms.core.data.server;
 
-import com.blackgear.vanillabackport.common.registries.items.ModItems;
 import com.google.common.collect.ImmutableList;
 import com.teamabnormals.blueprint.core.data.server.BlueprintRecipeProvider;
 import com.teamabnormals.boatload.core.data.server.BoatloadRecipeProvider;
@@ -12,7 +11,6 @@ import com.teamabnormals.caverns_and_chasms.common.recipe.MusicDiscCopying;
 import com.teamabnormals.caverns_and_chasms.common.recipe.NBTWaxing;
 import com.teamabnormals.caverns_and_chasms.common.recipe.SmithingModifierRecipeBuilder;
 import com.teamabnormals.caverns_and_chasms.core.CavernsAndChasms;
-import com.teamabnormals.caverns_and_chasms.core.other.CCConstants;
 import com.teamabnormals.caverns_and_chasms.core.other.tags.CCItemTags;
 import com.teamabnormals.caverns_and_chasms.core.registry.CCBlocks;
 import com.teamabnormals.caverns_and_chasms.core.registry.CCConditionSerializers.CCConditions;
@@ -58,9 +56,6 @@ import static net.minecraft.data.recipes.RecipeCategory.*;
 
 public class CCRecipeProvider extends BlueprintRecipeProvider {
 	public static final ModLoadedCondition ENDERGETIC_LOADED = new ModLoadedCondition("endergetic");
-	public static final ModLoadedCondition BOATLOADED = new ModLoadedCondition(CCConstants.BOATLOAD);
-	public static final ModLoadedCondition FARMERS_DELIGHT_LOADED = new ModLoadedCondition(CCConstants.FARMERS_DELIGHT);
-	public static final ModLoadedCondition VANILLA_BACKPORT_LOADED = new ModLoadedCondition(CCConstants.VANILLA_BACKPORT);
 
 	private static final ImmutableList<ItemLike> SILVER_SMELTABLES = ImmutableList.of(SILVER_ORE, DEEPSLATE_SILVER_ORE, SOUL_SILVER_ORE, RAW_SILVER);
 	private static final ImmutableList<ItemLike> TIN_SMELTABLES = ImmutableList.of(TIN_ORE, DEEPSLATE_TIN_ORE, CYLINDRITE_TIN_ORE, CASSITERITE_TIN_ORE, RAW_TIN, SADDLED_EGG);
@@ -635,6 +630,7 @@ public class CCRecipeProvider extends BlueprintRecipeProvider {
 		ShapedRecipeBuilder.shaped(COMBAT, sword).define('#', Tags.Items.RODS_WOODEN).define('X', block).pattern("X").pattern("X").pattern("#").group(getItemName(sword)).unlockedBy("has_copper_block", has(block)).save(consumer);
 		ShapedRecipeBuilder.shaped(COMBAT, knife).define('#', Tags.Items.RODS_WOODEN).define('X', block).pattern("X").pattern("#").unlockedBy("has_copper_block", has(block)).save(consumer.withConditions(FARMERS_DELIGHT_LOADED));
 		ShapedRecipeBuilder.shaped(COMBAT, spear).define('#', Tags.Items.RODS_WOODEN).define('X', block).pattern("  X").pattern(" # ").pattern("#  ").unlockedBy("has_copper_block", has(block)).save(consumer.withConditions(VANILLA_BACKPORT_LOADED));
+
 		SimpleCookingRecipeBuilder.smelting(Ingredient.of(smeltingTag), MISC, ingot, 0.1F, 200).unlockedBy("has_copper_gear", has(smeltingTag)).save(consumer, CavernsAndChasms.location(getSmeltingRecipeName(ingot)));
 		SimpleCookingRecipeBuilder.blasting(Ingredient.of(smeltingTag), MISC, ingot, 0.1F, 100).unlockedBy("has_copper_gear", has(smeltingTag)).save(consumer, CavernsAndChasms.location(getBlastingRecipeName(ingot)));
 	}
@@ -792,14 +788,6 @@ public class CCRecipeProvider extends BlueprintRecipeProvider {
 					.group(group)
 					.save(recipeOutput, ResourceLocation.fromNamespaceAndPath(this.getModID(), getItemName(output) + "_from_blasting_" + getItemName(item)));
 		}
-	}
-
-	public static void cabinet(RecipeOutput output, ItemLike block, ItemLike slab, ItemLike trapdoor) {
-		ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, block).pattern("___").pattern("D D").pattern("___").define('_', slab).define('D', trapdoor).unlockedBy(getHasName(trapdoor), has(trapdoor)).group("fd_cabinet").save(output.withConditions(FARMERS_DELIGHT_LOADED));
-	}
-
-	public static void shelf(RecipeOutput output, ItemLike shelf, ItemLike material) {
-		ShapedRecipeBuilder.shaped(DECORATIONS, shelf, 6).define('#', material).pattern("###").pattern("   ").pattern("###").group("shelf").unlockedBy(getHasName(material), has(material)).save(output.withConditions(VANILLA_BACKPORT_LOADED));
 	}
 
 	public static SingleItemRecipeBuilder mimingRecipeBuilder(RecipeCategory category, Ingredient input, ItemLike output, int count) {

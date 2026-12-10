@@ -53,9 +53,7 @@ public class FDIntegration {
 
 	@SubscribeEvent
 	public static void addBlockEntityTypes(BlockEntityTypeAddBlocksEvent event) {
-		if (CCConstants.farmersDelight()) {
-			event.modify(ModBlockEntityTypes.CABINET.get(), CCBlocks.AZALEA_CABINET.get());
-		}
+		event.modify(ModBlockEntityTypes.CABINET.get(), CCBlocks.AZALEA_CABINET.get());
 	}
 
 	public static void setupTabEditors() {

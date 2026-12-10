@@ -1,7 +1,5 @@
 package com.teamabnormals.caverns_and_chasms.core.registry;
 
-import com.blackgear.vanillabackport.common.level.items.NautilusArmorItem;
-import com.blackgear.vanillabackport.common.level.items.spear.SpearItem;
 import com.teamabnormals.blueprint.core.util.item.CreativeModeTabContentsPopulator;
 import com.teamabnormals.blueprint.core.util.registry.BlockSubRegistryHelper;
 import com.teamabnormals.caverns_and_chasms.common.block.holdable.MovingDoorType;
