@@ -49,7 +49,6 @@ public abstract class FDRecipeProvider extends CCRecipeProvider {
 		cuttingRecipe(output, FALSE_HOPE, Items.YELLOW_DYE, 2);
 		cuttingRecipe(output, MOSCHATEL, Items.GREEN_DYE, 2);
 
-		cabinetRecipe(output, AZALEA_CABINET, AZALEA_SLAB, AZALEA_TRAPDOOR);
 		salvagePlankFromFurniture(output, CCProperties.AZALEA_WOOD_TYPE, AZALEA_PLANKS, List.of(AZALEA_DOOR, AZALEA_TRAPDOOR, AZALEA_SIGNS.getFirst(), AZALEA_HANGING_SIGNS.getFirst(), AZALEA_FENCE, AZALEA_FENCE_GATE, AZALEA_PRESSURE_PLATE, AZALEA_BUTTON, AZALEA_BOAT, AZALEA_CABINET));
 		salvageBlockFromVehicle(output, CCBoatTypes.AZALEA);
 		stripLogForBark(output, AZALEA_LOG, STRIPPED_AZALEA_LOG);
@@ -58,10 +57,6 @@ public abstract class FDRecipeProvider extends CCRecipeProvider {
 
 	public static void cuttingRecipe(RecipeOutput output, ItemLike input, ItemLike cut, int count) {
 		CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(input), CuttingRecipes.KNIVES, cut, count).save(output.withConditions(FARMERS_DELIGHT_LOADED));
-	}
-
-	public static void cabinetRecipe(RecipeOutput output, ItemLike block, ItemLike slab, ItemLike trapdoor) {
-		ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, block).pattern("___").pattern("D D").pattern("___").define('_', slab).define('D', trapdoor).unlockedBy(getHasName(trapdoor), has(trapdoor)).group("fd_cabinet").save(output.withConditions(FARMERS_DELIGHT_LOADED));
 	}
 
 	public static void salvagePlankFromFurniture(RecipeOutput output, WoodType woodType, ItemLike plank, List<? extends ItemLike> furniture) {

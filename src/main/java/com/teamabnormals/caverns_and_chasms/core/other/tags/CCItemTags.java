@@ -114,6 +114,8 @@ public class CCItemTags {
 	public static final TagKey<Item> ENDER_FIRE_BASE_BLOCKS = TagUtil.itemTag("endergetic", "ender_fire_base_blocks");
 
 	public static final TagKey<Item> SPEARS = TagUtil.itemTag("minecraft", "spears");
+	public static final TagKey<Item> WOODEN_SHELVES = TagUtil.itemTag("minecraft", "wooden_shelves");
+	public static final TagKey<Item> ARMORS_NAUTILUS = TagUtil.itemTag("c", "armors/nautilus");
 
 	private static TagKey<Item> itemTag(String name) {
 		return TagUtil.itemTag(CavernsAndChasms.MOD_ID, name);

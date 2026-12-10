@@ -1,6 +1,8 @@
 package com.teamabnormals.caverns_and_chasms.core;
 
 import com.teamabnormals.blueprint.core.util.registry.RegistryHelper;
+import com.teamabnormals.boatload.core.other.util.BoatloadUtil;
+import com.teamabnormals.boatload.integration.vanillabackport.VBBoatTypes;
 import com.teamabnormals.caverns_and_chasms.common.block.entity.StorageDuctBlockEntity;
 import com.teamabnormals.caverns_and_chasms.common.network.GrazerJumpPayload;
 import com.teamabnormals.caverns_and_chasms.common.network.OpenStorageDuctPayload;
@@ -107,11 +109,12 @@ public class CavernsAndChasms {
 		bus.addListener(this::clientSetup);
 		bus.addListener(this::dataSetup);
 
-		if (CCConstants.farmersDelight()) bus.addListener(FDIntegration::addBlockEntityTypes);
-		if (CCConstants.vanillaBackport()) bus.addListener(VBIntegration::addBlockEntityTypes);
-
 		container.registerConfig(ModConfig.Type.COMMON, CCConfig.COMMON_SPEC);
 		container.registerConfig(ModConfig.Type.CLIENT, CCConfig.CLIENT_SPEC);
+
+
+		if (CCConstants.farmersDelight()) bus.register(FDIntegration.class);
+		if (CCConstants.vanillaBackport()) bus.register(VBIntegration.class);
 	}
 
 	private void commonSetup(FMLCommonSetupEvent event) {

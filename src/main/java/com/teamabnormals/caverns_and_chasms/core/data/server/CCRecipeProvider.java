@@ -1,5 +1,6 @@
 package com.teamabnormals.caverns_and_chasms.core.data.server;
 
+import com.blackgear.vanillabackport.common.registries.items.ModItems;
 import com.google.common.collect.ImmutableList;
 import com.teamabnormals.blueprint.core.data.server.BlueprintRecipeProvider;
 import com.teamabnormals.boatload.core.data.server.BoatloadRecipeProvider;
@@ -20,6 +21,7 @@ import com.teamabnormals.caverns_and_chasms.core.registry.CCInstruments;
 import com.teamabnormals.caverns_and_chasms.core.registry.CCItems;
 import com.teamabnormals.caverns_and_chasms.integration.boatload.CCBoatTypes;
 import com.teamabnormals.caverns_and_chasms.integration.farmersdelight.FDRecipeProvider;
+import com.teamabnormals.caverns_and_chasms.integration.vanillabackport.VBRecipeProvider;
 import com.teamabnormals.clayworks.core.data.server.ClayworksRecipeProvider;
 import com.teamabnormals.woodworks.core.data.server.WoodworksRecipeProvider;
 import net.minecraft.core.HolderLookup.Provider;
@@ -58,6 +60,7 @@ public class CCRecipeProvider extends BlueprintRecipeProvider {
 	public static final ModLoadedCondition ENDERGETIC_LOADED = new ModLoadedCondition("endergetic");
 	public static final ModLoadedCondition BOATLOADED = new ModLoadedCondition(CCConstants.BOATLOAD);
 	public static final ModLoadedCondition FARMERS_DELIGHT_LOADED = new ModLoadedCondition(CCConstants.FARMERS_DELIGHT);
+	public static final ModLoadedCondition VANILLA_BACKPORT_LOADED = new ModLoadedCondition(CCConstants.VANILLA_BACKPORT);
 
 	private static final ImmutableList<ItemLike> SILVER_SMELTABLES = ImmutableList.of(SILVER_ORE, DEEPSLATE_SILVER_ORE, SOUL_SILVER_ORE, RAW_SILVER);
 	private static final ImmutableList<ItemLike> TIN_SMELTABLES = ImmutableList.of(TIN_ORE, DEEPSLATE_TIN_ORE, CYLINDRITE_TIN_ORE, CASSITERITE_TIN_ORE, RAW_TIN, SADDLED_EGG);
@@ -125,14 +128,14 @@ public class CCRecipeProvider extends BlueprintRecipeProvider {
 
 		conversionRecipe(consumer, Items.CYAN_DYE, TURQUOISE, "cyan_dye", 16);
 
-		copperGearRecipes(consumer, Items.COPPER_INGOT, Blocks.COPPER_BLOCK, COPPER_HELMET, COPPER_CHESTPLATE, COPPER_LEGGINGS, COPPER_BOOTS, COPPER_SWORD, COPPER_PICKAXE, COPPER_AXE, COPPER_SHOVEL, COPPER_HOE, COPPER_KNIFE, CCItemTags.SMELTS_TO_COPPER_INGOT);
-		copperGearRecipes(consumer, CCItems.EXPOSED_COPPER_INGOT, Blocks.EXPOSED_COPPER, EXPOSED_COPPER_HELMET, EXPOSED_COPPER_CHESTPLATE, EXPOSED_COPPER_LEGGINGS, EXPOSED_COPPER_BOOTS, EXPOSED_COPPER_SWORD, EXPOSED_COPPER_PICKAXE, EXPOSED_COPPER_AXE, EXPOSED_COPPER_SHOVEL, EXPOSED_COPPER_HOE, EXPOSED_COPPER_KNIFE, CCItemTags.SMELTS_TO_EXPOSED_COPPER_INGOT);
-		copperGearRecipes(consumer, CCItems.WEATHERED_COPPER_INGOT, Blocks.WEATHERED_COPPER, WEATHERED_COPPER_HELMET, WEATHERED_COPPER_CHESTPLATE, WEATHERED_COPPER_LEGGINGS, WEATHERED_COPPER_BOOTS, WEATHERED_COPPER_SWORD, WEATHERED_COPPER_PICKAXE, WEATHERED_COPPER_AXE, WEATHERED_COPPER_SHOVEL, WEATHERED_COPPER_HOE, WEATHERED_COPPER_KNIFE, CCItemTags.SMELTS_TO_WEATHERED_COPPER_INGOT);
-		copperGearRecipes(consumer, CCItems.OXIDIZED_COPPER_INGOT, Blocks.OXIDIZED_COPPER, OXIDIZED_COPPER_HELMET, OXIDIZED_COPPER_CHESTPLATE, OXIDIZED_COPPER_LEGGINGS, OXIDIZED_COPPER_BOOTS, OXIDIZED_COPPER_SWORD, OXIDIZED_COPPER_PICKAXE, OXIDIZED_COPPER_AXE, OXIDIZED_COPPER_SHOVEL, OXIDIZED_COPPER_HOE, OXIDIZED_COPPER_KNIFE, CCItemTags.SMELTS_TO_OXIDIZED_COPPER_INGOT);
-		copperGearRecipes(consumer, CCItems.WAXED_COPPER_INGOT, Blocks.WAXED_COPPER_BLOCK, WAXED_COPPER_HELMET, WAXED_COPPER_CHESTPLATE, WAXED_COPPER_LEGGINGS, WAXED_COPPER_BOOTS, WAXED_COPPER_SWORD, WAXED_COPPER_PICKAXE, WAXED_COPPER_AXE, WAXED_COPPER_SHOVEL, WAXED_COPPER_HOE, WAXED_COPPER_KNIFE, CCItemTags.SMELTS_TO_WAXED_COPPER_INGOT);
-		copperGearRecipes(consumer, CCItems.WAXED_EXPOSED_COPPER_INGOT, Blocks.WAXED_EXPOSED_COPPER, WAXED_EXPOSED_COPPER_HELMET, WAXED_EXPOSED_COPPER_CHESTPLATE, WAXED_EXPOSED_COPPER_LEGGINGS, WAXED_EXPOSED_COPPER_BOOTS, WAXED_EXPOSED_COPPER_SWORD, WAXED_EXPOSED_COPPER_PICKAXE, WAXED_EXPOSED_COPPER_AXE, WAXED_EXPOSED_COPPER_SHOVEL, WAXED_EXPOSED_COPPER_HOE, WAXED_EXPOSED_COPPER_KNIFE, CCItemTags.SMELTS_TO_WAXED_EXPOSED_COPPER_INGOT);
-		copperGearRecipes(consumer, CCItems.WAXED_WEATHERED_COPPER_INGOT, Blocks.WAXED_WEATHERED_COPPER, WAXED_WEATHERED_COPPER_HELMET, WAXED_WEATHERED_COPPER_CHESTPLATE, WAXED_WEATHERED_COPPER_LEGGINGS, WAXED_WEATHERED_COPPER_BOOTS, WAXED_WEATHERED_COPPER_SWORD, WAXED_WEATHERED_COPPER_PICKAXE, WAXED_WEATHERED_COPPER_AXE, WAXED_WEATHERED_COPPER_SHOVEL, WAXED_WEATHERED_COPPER_HOE, WAXED_WEATHERED_COPPER_KNIFE, CCItemTags.SMELTS_TO_WAXED_WEATHERED_COPPER_INGOT);
-		copperGearRecipes(consumer, CCItems.WAXED_OXIDIZED_COPPER_INGOT, Blocks.WAXED_OXIDIZED_COPPER, WAXED_OXIDIZED_COPPER_HELMET, WAXED_OXIDIZED_COPPER_CHESTPLATE, WAXED_OXIDIZED_COPPER_LEGGINGS, WAXED_OXIDIZED_COPPER_BOOTS, WAXED_OXIDIZED_COPPER_SWORD, WAXED_OXIDIZED_COPPER_PICKAXE, WAXED_OXIDIZED_COPPER_AXE, WAXED_OXIDIZED_COPPER_SHOVEL, WAXED_OXIDIZED_COPPER_HOE, WAXED_OXIDIZED_COPPER_KNIFE, CCItemTags.SMELTS_TO_WAXED_OXIDIZED_COPPER_INGOT);
+		copperGearRecipes(consumer, Items.COPPER_INGOT, Blocks.COPPER_BLOCK, COPPER_HELMET, COPPER_CHESTPLATE, COPPER_LEGGINGS, COPPER_BOOTS, COPPER_SWORD, COPPER_PICKAXE, COPPER_AXE, COPPER_SHOVEL, COPPER_HOE, COPPER_KNIFE, COPPER_SPEAR, CCItemTags.SMELTS_TO_COPPER_INGOT);
+		copperGearRecipes(consumer, CCItems.EXPOSED_COPPER_INGOT, Blocks.EXPOSED_COPPER, EXPOSED_COPPER_HELMET, EXPOSED_COPPER_CHESTPLATE, EXPOSED_COPPER_LEGGINGS, EXPOSED_COPPER_BOOTS, EXPOSED_COPPER_SWORD, EXPOSED_COPPER_PICKAXE, EXPOSED_COPPER_AXE, EXPOSED_COPPER_SHOVEL, EXPOSED_COPPER_HOE, EXPOSED_COPPER_KNIFE, EXPOSED_COPPER_SPEAR, CCItemTags.SMELTS_TO_EXPOSED_COPPER_INGOT);
+		copperGearRecipes(consumer, CCItems.WEATHERED_COPPER_INGOT, Blocks.WEATHERED_COPPER, WEATHERED_COPPER_HELMET, WEATHERED_COPPER_CHESTPLATE, WEATHERED_COPPER_LEGGINGS, WEATHERED_COPPER_BOOTS, WEATHERED_COPPER_SWORD, WEATHERED_COPPER_PICKAXE, WEATHERED_COPPER_AXE, WEATHERED_COPPER_SHOVEL, WEATHERED_COPPER_HOE, WEATHERED_COPPER_KNIFE, WEATHERED_COPPER_SPEAR, CCItemTags.SMELTS_TO_WEATHERED_COPPER_INGOT);
+		copperGearRecipes(consumer, CCItems.OXIDIZED_COPPER_INGOT, Blocks.OXIDIZED_COPPER, OXIDIZED_COPPER_HELMET, OXIDIZED_COPPER_CHESTPLATE, OXIDIZED_COPPER_LEGGINGS, OXIDIZED_COPPER_BOOTS, OXIDIZED_COPPER_SWORD, OXIDIZED_COPPER_PICKAXE, OXIDIZED_COPPER_AXE, OXIDIZED_COPPER_SHOVEL, OXIDIZED_COPPER_HOE, OXIDIZED_COPPER_KNIFE, OXIDIZED_COPPER_SPEAR, CCItemTags.SMELTS_TO_OXIDIZED_COPPER_INGOT);
+		copperGearRecipes(consumer, CCItems.WAXED_COPPER_INGOT, Blocks.WAXED_COPPER_BLOCK, WAXED_COPPER_HELMET, WAXED_COPPER_CHESTPLATE, WAXED_COPPER_LEGGINGS, WAXED_COPPER_BOOTS, WAXED_COPPER_SWORD, WAXED_COPPER_PICKAXE, WAXED_COPPER_AXE, WAXED_COPPER_SHOVEL, WAXED_COPPER_HOE, WAXED_COPPER_KNIFE, WAXED_COPPER_SPEAR, CCItemTags.SMELTS_TO_WAXED_COPPER_INGOT);
+		copperGearRecipes(consumer, CCItems.WAXED_EXPOSED_COPPER_INGOT, Blocks.WAXED_EXPOSED_COPPER, WAXED_EXPOSED_COPPER_HELMET, WAXED_EXPOSED_COPPER_CHESTPLATE, WAXED_EXPOSED_COPPER_LEGGINGS, WAXED_EXPOSED_COPPER_BOOTS, WAXED_EXPOSED_COPPER_SWORD, WAXED_EXPOSED_COPPER_PICKAXE, WAXED_EXPOSED_COPPER_AXE, WAXED_EXPOSED_COPPER_SHOVEL, WAXED_EXPOSED_COPPER_HOE, WAXED_EXPOSED_COPPER_KNIFE, WAXED_EXPOSED_COPPER_SPEAR, CCItemTags.SMELTS_TO_WAXED_EXPOSED_COPPER_INGOT);
+		copperGearRecipes(consumer, CCItems.WAXED_WEATHERED_COPPER_INGOT, Blocks.WAXED_WEATHERED_COPPER, WAXED_WEATHERED_COPPER_HELMET, WAXED_WEATHERED_COPPER_CHESTPLATE, WAXED_WEATHERED_COPPER_LEGGINGS, WAXED_WEATHERED_COPPER_BOOTS, WAXED_WEATHERED_COPPER_SWORD, WAXED_WEATHERED_COPPER_PICKAXE, WAXED_WEATHERED_COPPER_AXE, WAXED_WEATHERED_COPPER_SHOVEL, WAXED_WEATHERED_COPPER_HOE, WAXED_WEATHERED_COPPER_KNIFE, WAXED_WEATHERED_COPPER_SPEAR, CCItemTags.SMELTS_TO_WAXED_WEATHERED_COPPER_INGOT);
+		copperGearRecipes(consumer, CCItems.WAXED_OXIDIZED_COPPER_INGOT, Blocks.WAXED_OXIDIZED_COPPER, WAXED_OXIDIZED_COPPER_HELMET, WAXED_OXIDIZED_COPPER_CHESTPLATE, WAXED_OXIDIZED_COPPER_LEGGINGS, WAXED_OXIDIZED_COPPER_BOOTS, WAXED_OXIDIZED_COPPER_SWORD, WAXED_OXIDIZED_COPPER_PICKAXE, WAXED_OXIDIZED_COPPER_AXE, WAXED_OXIDIZED_COPPER_SHOVEL, WAXED_OXIDIZED_COPPER_HOE, WAXED_OXIDIZED_COPPER_KNIFE, WAXED_OXIDIZED_COPPER_SPEAR, CCItemTags.SMELTS_TO_WAXED_OXIDIZED_COPPER_INGOT);
 
 		copperIngotRecipes(consumer, Items.COPPER_INGOT, Blocks.COPPER_BLOCK, Blocks.COPPER_DOOR, Blocks.COPPER_TRAPDOOR, COPPER_BARS, LIFT_PRESSURE_PLATE, LIFT_BUTTON, Blocks.LIGHTNING_ROD, FLOODLIGHT, TOOLBOX);
 		copperIngotRecipes(consumer, CCItems.EXPOSED_COPPER_INGOT, Blocks.EXPOSED_COPPER, Blocks.EXPOSED_COPPER_DOOR, Blocks.EXPOSED_COPPER_TRAPDOOR, EXPOSED_COPPER_BARS, EXPOSED_LIFT_PRESSURE_PLATE, EXPOSED_LIFT_BUTTON, EXPOSED_LIGHTNING_ROD, EXPOSED_FLOODLIGHT, EXPOSED_TOOLBOX);
@@ -215,6 +218,7 @@ public class CCRecipeProvider extends BlueprintRecipeProvider {
 		ShapedRecipeBuilder.shaped(TOOLS, SILVER_SHOVEL).define('#', Tags.Items.RODS_WOODEN).define('X', CCItemTags.INGOTS_SILVER).pattern("X").pattern("#").pattern("#").unlockedBy("has_silver_ingot", has(CCItemTags.INGOTS_SILVER)).save(consumer);
 		ShapedRecipeBuilder.shaped(COMBAT, SILVER_SWORD).define('#', Tags.Items.RODS_WOODEN).define('X', CCItemTags.INGOTS_SILVER).pattern("X").pattern("X").pattern("#").unlockedBy("has_silver_ingot", has(CCItemTags.INGOTS_SILVER)).save(consumer);
 		ShapedRecipeBuilder.shaped(COMBAT, SILVER_KNIFE).define('#', Tags.Items.RODS_WOODEN).define('X', CCItemTags.INGOTS_SILVER).pattern("X").pattern("#").unlockedBy("has_silver_ingot", has(CCItemTags.INGOTS_SILVER)).save(consumer.withConditions(FARMERS_DELIGHT_LOADED));
+		ShapedRecipeBuilder.shaped(COMBAT, SILVER_SPEAR).define('#', Tags.Items.RODS_WOODEN).define('X', CCItemTags.INGOTS_SILVER).pattern("  X").pattern(" # ").pattern("#  ").unlockedBy("has_silver_ingot", has(CCItemTags.INGOTS_SILVER)).save(consumer.withConditions(VANILLA_BACKPORT_LOADED));
 		pressurePlateBuilder(REDSTONE, MEDIUM_WEIGHTED_PRESSURE_PLATE, Ingredient.of(CCItemTags.INGOTS_SILVER)).unlockedBy("has_silver_ingot", has(CCItemTags.INGOTS_SILVER)).save(consumer);
 		ShapedRecipeBuilder.shaped(DECORATIONS, SILVER_BARS, 16).define('#', CCItemTags.INGOTS_SILVER).pattern("###").pattern("###").unlockedBy("has_silver_ingot", has(CCItemTags.INGOTS_SILVER)).save(consumer);
 		ShapedRecipeBuilder.shaped(DECORATIONS, SILVER_CHAIN).define('#', CCItemTags.NUGGETS_SILVER).pattern("#").pattern("#").pattern("#").unlockedBy("has_silver_nugget", has(CCItemTags.NUGGETS_SILVER)).save(consumer);
@@ -591,6 +595,8 @@ public class CCRecipeProvider extends BlueprintRecipeProvider {
 		woodFromLogs(consumer, AZALEA_WOOD, AZALEA_LOG);
 		woodFromLogs(consumer, STRIPPED_AZALEA_WOOD, STRIPPED_AZALEA_LOG);
 		hangingSign(consumer, AZALEA_HANGING_SIGNS.getFirst(), STRIPPED_AZALEA_LOG);
+		cabinet(consumer, AZALEA_CABINET, AZALEA_SLAB, AZALEA_TRAPDOOR);
+		shelf(consumer, AZALEA_SHELF, STRIPPED_AZALEA_LOG);
 		BoatloadRecipeProvider.boatRecipes(consumer, CCBoatTypes.AZALEA);
 		WoodworksRecipeProvider.baseRecipes(consumer, AZALEA_PLANKS, AZALEA_SLAB, AZALEA_BOARDS, AZALEA_BOOKSHELF, CHISELED_AZALEA_BOOKSHELF, AZALEA_LADDER, AZALEA_BEEHIVE, AZALEA_CHEST, TRAPPED_AZALEA_CHEST, CavernsAndChasms.MOD_ID);
 		WoodworksRecipeProvider.sawmillRecipes(consumer, AZALEA_PLANKS_FAMILY, CCItemTags.AZALEA_LOGS, AZALEA_BOARDS, AZALEA_LADDER, CavernsAndChasms.MOD_ID);
@@ -613,9 +619,10 @@ public class CCRecipeProvider extends BlueprintRecipeProvider {
 		ccWaxRecipes(consumer);
 
 		FDRecipeProvider.addRecipes(consumer, provider);
+		VBRecipeProvider.addRecipes(consumer, provider);
 	}
 
-	public static void copperGearRecipes(RecipeOutput consumer, ItemLike ingot, ItemLike block, ItemLike helmet, ItemLike chestplate, ItemLike leggings, ItemLike boots, ItemLike sword, ItemLike pickaxe, ItemLike axe, ItemLike shovel, ItemLike hoe, ItemLike knife, TagKey<Item> smeltingTag) {
+	public static void copperGearRecipes(RecipeOutput consumer, ItemLike ingot, ItemLike block, ItemLike helmet, ItemLike chestplate, ItemLike leggings, ItemLike boots, ItemLike sword, ItemLike pickaxe, ItemLike axe, ItemLike shovel, ItemLike hoe, ItemLike knife, ItemLike spear, TagKey<Item> smeltingTag) {
 		ShapedRecipeBuilder.shaped(COMBAT, boots).define('X', block).pattern("X X").pattern("X X").group(getItemName(boots)).unlockedBy("has_copper_block", has(block)).save(consumer);
 		ShapedRecipeBuilder.shaped(COMBAT, chestplate).define('X', block).pattern("X X").pattern("XXX").pattern("XXX").group(getItemName(chestplate)).unlockedBy("has_copper_block", has(block)).save(consumer);
 		ShapedRecipeBuilder.shaped(COMBAT, helmet).define('X', block).pattern("XXX").pattern("X X").group(getItemName(helmet)).unlockedBy("has_copper_block", has(block)).save(consumer);
@@ -627,7 +634,7 @@ public class CCRecipeProvider extends BlueprintRecipeProvider {
 		ShapedRecipeBuilder.shaped(TOOLS, shovel).define('#', Tags.Items.RODS_WOODEN).define('X', block).pattern("X").pattern("#").pattern("#").group(getItemName(shovel)).unlockedBy("has_copper_block", has(block)).save(consumer);
 		ShapedRecipeBuilder.shaped(COMBAT, sword).define('#', Tags.Items.RODS_WOODEN).define('X', block).pattern("X").pattern("X").pattern("#").group(getItemName(sword)).unlockedBy("has_copper_block", has(block)).save(consumer);
 		ShapedRecipeBuilder.shaped(COMBAT, knife).define('#', Tags.Items.RODS_WOODEN).define('X', block).pattern("X").pattern("#").unlockedBy("has_copper_block", has(block)).save(consumer.withConditions(FARMERS_DELIGHT_LOADED));
-
+		ShapedRecipeBuilder.shaped(COMBAT, spear).define('#', Tags.Items.RODS_WOODEN).define('X', block).pattern("  X").pattern(" # ").pattern("#  ").unlockedBy("has_copper_block", has(block)).save(consumer.withConditions(VANILLA_BACKPORT_LOADED));
 		SimpleCookingRecipeBuilder.smelting(Ingredient.of(smeltingTag), MISC, ingot, 0.1F, 200).unlockedBy("has_copper_gear", has(smeltingTag)).save(consumer, CavernsAndChasms.location(getSmeltingRecipeName(ingot)));
 		SimpleCookingRecipeBuilder.blasting(Ingredient.of(smeltingTag), MISC, ingot, 0.1F, 100).unlockedBy("has_copper_gear", has(smeltingTag)).save(consumer, CavernsAndChasms.location(getBlastingRecipeName(ingot)));
 	}
@@ -785,6 +792,14 @@ public class CCRecipeProvider extends BlueprintRecipeProvider {
 					.group(group)
 					.save(recipeOutput, ResourceLocation.fromNamespaceAndPath(this.getModID(), getItemName(output) + "_from_blasting_" + getItemName(item)));
 		}
+	}
+
+	public static void cabinet(RecipeOutput output, ItemLike block, ItemLike slab, ItemLike trapdoor) {
+		ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, block).pattern("___").pattern("D D").pattern("___").define('_', slab).define('D', trapdoor).unlockedBy(getHasName(trapdoor), has(trapdoor)).group("fd_cabinet").save(output.withConditions(FARMERS_DELIGHT_LOADED));
+	}
+
+	public static void shelf(RecipeOutput output, ItemLike shelf, ItemLike material) {
+		ShapedRecipeBuilder.shaped(DECORATIONS, shelf, 6).define('#', material).pattern("###").pattern("   ").pattern("###").group("shelf").unlockedBy(getHasName(material), has(material)).save(output.withConditions(VANILLA_BACKPORT_LOADED));
 	}
 
 	public static SingleItemRecipeBuilder mimingRecipeBuilder(RecipeCategory category, Ingredient input, ItemLike output, int count) {

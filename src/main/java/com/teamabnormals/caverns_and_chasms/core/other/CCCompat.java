@@ -84,6 +84,7 @@ public class CCCompat {
 		DataUtil.registerFlammable(CCBlocks.AZALEA_BOARDS.get(), 5, 20);
 		DataUtil.registerFlammable(CCBlocks.AZALEA_BOOKSHELF.get(), 30, 20);
 		DataUtil.registerFlammable(CCBlocks.AZALEA_BEEHIVE.get(), 5, 20);
+		DataUtil.registerFlammable(CCBlocks.AZALEA_SHELF.get(), 30, 20);
 
 		DataUtil.registerFlammable(CCBlocks.FALSE_HOPE.get(), 60, 100);
 

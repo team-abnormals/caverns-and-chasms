@@ -15,7 +15,6 @@ import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.data.BlockTagsProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.registries.DeferredHolder;
-import vectorwing.farmersdelight.common.tag.ModTags;
 
 import java.util.Arrays;
 import java.util.concurrent.CompletableFuture;
@@ -276,6 +275,9 @@ public class CCBlockTagsProvider extends BlockTagsProvider {
 		this.tag(BlueprintBlockTags.WOODEN_LADDERS).add(AZALEA_LADDER.get());
 		this.tag(BlueprintBlockTags.WOODEN_BOOKSHELVES).add(AZALEA_BOOKSHELF.get());
 		this.tag(BlueprintBlockTags.WOODEN_CHISELED_BOOKSHELVES).add(CHISELED_AZALEA_BOOKSHELF.get());
+		this.tag(BlueprintBlockTags.WOODEN_CABINETS).add(AZALEA_CABINET.get());
+		this.tag(CCBlockTags.WOODEN_SHELVES).add(AZALEA_SHELF.get());
+		this.tag(BlueprintBlockTags.TRAY_HEAT_SOURCES).addTag(CCBlockTags.BRAZIERS).add(LAVA_LAMP.get());
 
 		this.tag(CCBlockTags.STORAGE_BLOCKS_SILVER).add(SILVER_BLOCK.get());
 		this.tag(CCBlockTags.STORAGE_BLOCKS_TIN).add(TIN_BLOCK.get());
@@ -320,9 +322,6 @@ public class CCBlockTagsProvider extends BlockTagsProvider {
 		this.tag(Tags.Blocks.GLASS_PANES).add(FLOAT_GLASS_PANE.get(), FROSTED_GLASS_PANE.get(), ORNATE_GLASS_PANE.get());
 		this.tag(CCBlockTags.COPPER_CHAINS).add(COPPER_CHAIN.get(), EXPOSED_COPPER_CHAIN.get(), WEATHERED_COPPER_CHAIN.get(), OXIDIZED_COPPER_CHAIN.get(), WAXED_COPPER_CHAIN.get(), WAXED_EXPOSED_COPPER_CHAIN.get(), WAXED_WEATHERED_COPPER_CHAIN.get(), WAXED_OXIDIZED_COPPER_CHAIN.get());
 		this.tag(Tags.Blocks.CHAINS).addTag(CCBlockTags.COPPER_CHAINS).add(SILVER_CHAIN.get(), GOLDEN_CHAIN.get(), TIN_CHAIN.get());
-
-		this.tag(BlueprintBlockTags.WOODEN_CABINETS).add(AZALEA_CABINET.get());
-		this.tag(BlueprintBlockTags.TRAY_HEAT_SOURCES).addTag(CCBlockTags.BRAZIERS).add(LAVA_LAMP.get());
 	}
 
 	public IntrinsicHolderTagsProvider.IntrinsicTagAppender<Block> collect(TagKey<Block> tag, Predicate<? super Block> predicate, Block... exclude) {

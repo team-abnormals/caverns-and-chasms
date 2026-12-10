@@ -1,0 +1,22 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "vanillabackport"
+    }
+  ],
+  "type": "minecraft:smithing_transform",
+  "addition": {
+    "tag": "c:ingots/necromium"
+  },
+  "base": {
+    "item": "minecraft:diamond_nautilus_armor"
+  },
+  "result": {
+    "count": 1,
+    "id": "caverns_and_chasms:necromium_nautilus_armor"
+  },
+  "template": {
+    "item": "minecraft:netherite_upgrade_smithing_template"
+  }
+}

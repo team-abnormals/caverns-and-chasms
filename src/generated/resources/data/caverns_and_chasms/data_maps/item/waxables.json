@@ -24,11 +24,17 @@
     "caverns_and_chasms:copper_leggings": {
       "waxed": "caverns_and_chasms:waxed_copper_leggings"
     },
+    "caverns_and_chasms:copper_nautilus_armor": {
+      "waxed": "caverns_and_chasms:waxed_copper_nautilus_armor"
+    },
     "caverns_and_chasms:copper_pickaxe": {
       "waxed": "caverns_and_chasms:waxed_copper_pickaxe"
     },
     "caverns_and_chasms:copper_shovel": {
       "waxed": "caverns_and_chasms:waxed_copper_shovel"
+    },
+    "caverns_and_chasms:copper_spear": {
+      "waxed": "caverns_and_chasms:waxed_copper_spear"
     },
     "caverns_and_chasms:copper_sword": {
       "waxed": "caverns_and_chasms:waxed_copper_sword"
@@ -60,11 +66,17 @@
     "caverns_and_chasms:exposed_copper_leggings": {
       "waxed": "caverns_and_chasms:waxed_exposed_copper_leggings"
     },
+    "caverns_and_chasms:exposed_copper_nautilus_armor": {
+      "waxed": "caverns_and_chasms:waxed_exposed_copper_nautilus_armor"
+    },
     "caverns_and_chasms:exposed_copper_pickaxe": {
       "waxed": "caverns_and_chasms:waxed_exposed_copper_pickaxe"
     },
     "caverns_and_chasms:exposed_copper_shovel": {
       "waxed": "caverns_and_chasms:waxed_exposed_copper_shovel"
+    },
+    "caverns_and_chasms:exposed_copper_spear": {
+      "waxed": "caverns_and_chasms:waxed_exposed_copper_spear"
     },
     "caverns_and_chasms:exposed_copper_sword": {
       "waxed": "caverns_and_chasms:waxed_exposed_copper_sword"
@@ -96,11 +108,17 @@
     "caverns_and_chasms:oxidized_copper_leggings": {
       "waxed": "caverns_and_chasms:waxed_oxidized_copper_leggings"
     },
+    "caverns_and_chasms:oxidized_copper_nautilus_armor": {
+      "waxed": "caverns_and_chasms:waxed_oxidized_copper_nautilus_armor"
+    },
     "caverns_and_chasms:oxidized_copper_pickaxe": {
       "waxed": "caverns_and_chasms:waxed_oxidized_copper_pickaxe"
     },
     "caverns_and_chasms:oxidized_copper_shovel": {
       "waxed": "caverns_and_chasms:waxed_oxidized_copper_shovel"
+    },
+    "caverns_and_chasms:oxidized_copper_spear": {
+      "waxed": "caverns_and_chasms:waxed_oxidized_copper_spear"
     },
     "caverns_and_chasms:oxidized_copper_sword": {
       "waxed": "caverns_and_chasms:waxed_oxidized_copper_sword"
@@ -132,11 +150,17 @@
     "caverns_and_chasms:weathered_copper_leggings": {
       "waxed": "caverns_and_chasms:waxed_weathered_copper_leggings"
     },
+    "caverns_and_chasms:weathered_copper_nautilus_armor": {
+      "waxed": "caverns_and_chasms:waxed_weathered_copper_nautilus_armor"
+    },
     "caverns_and_chasms:weathered_copper_pickaxe": {
       "waxed": "caverns_and_chasms:waxed_weathered_copper_pickaxe"
     },
     "caverns_and_chasms:weathered_copper_shovel": {
       "waxed": "caverns_and_chasms:waxed_weathered_copper_shovel"
+    },
+    "caverns_and_chasms:weathered_copper_spear": {
+      "waxed": "caverns_and_chasms:waxed_weathered_copper_spear"
     },
     "caverns_and_chasms:weathered_copper_sword": {
       "waxed": "caverns_and_chasms:waxed_weathered_copper_sword"

@@ -4,7 +4,6 @@ import com.teamabnormals.blueprint.core.data.server.tags.BlueprintItemTagsProvid
 import com.teamabnormals.blueprint.core.other.tags.BlueprintBlockTags;
 import com.teamabnormals.blueprint.core.other.tags.BlueprintItemTags;
 import com.teamabnormals.caverns_and_chasms.core.CavernsAndChasms;
-import com.teamabnormals.caverns_and_chasms.core.other.CCTiers.CCItemTiers;
 import com.teamabnormals.caverns_and_chasms.core.other.tags.CCBlockTags;
 import com.teamabnormals.caverns_and_chasms.core.other.tags.CCItemTags;
 import com.teamabnormals.caverns_and_chasms.core.registry.CCBlocks;
@@ -18,8 +17,6 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
-import vectorwing.farmersdelight.common.tag.CommonTags;
-import vectorwing.farmersdelight.common.tag.ModTags;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -35,6 +32,7 @@ public class CCItemTagsProvider extends BlueprintItemTagsProvider {
 	public void addTags(Provider provider) {
 		this.copyWoodenTags();
 		this.copyWoodworksTags();
+		this.copy(CCBlockTags.WOODEN_SHELVES, CCItemTags.WOODEN_SHELVES);
 
 		this.copy(BlockTags.SLABS, ItemTags.SLABS);
 		this.copy(BlockTags.STAIRS, ItemTags.STAIRS);
@@ -196,6 +194,7 @@ public class CCItemTagsProvider extends BlueprintItemTagsProvider {
 		this.tag(ItemTags.HOES).addTag(CCItemTags.COPPER_HOES).add(SILVER_HOE.get(), NECROMIUM_HOE.get());
 		this.tag(ItemTags.SHOVELS).addTag(CCItemTags.COPPER_SHOVELS).add(SILVER_SHOVEL.get(), NECROMIUM_SHOVEL.get());
 		this.tag(CCItemTags.SPEARS).addTag(CCItemTags.COPPER_SPEARS).add(SILVER_SPEAR.get(), NECROMIUM_SPEAR.get());
+		this.tag(CCItemTags.ARMORS_NAUTILUS).addTag(CCItemTags.COPPER_NAUTILUS_ARMOR).add(SILVER_NAUTILUS_ARMOR.get(), NECROMIUM_NAUTILUS_ARMOR.get());
 		this.tag(Tags.Items.TOOLS_SHIELD).add(AEGIS.get());
 
 		this.tag(ItemTags.HEAD_ARMOR).addTag(CCItemTags.COPPER_HELMETS).add(SILVER_HELMET.get(), NECROMIUM_HELMET.get(), COWL.get(), SANGUINE_HELMET.get());

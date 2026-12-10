@@ -12,8 +12,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.WeatheringCopper.WeatherState;
+import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.BlockEntityTypeAddBlocksEvent;
 import vectorwing.farmersdelight.common.block.CabinetBlock;
 import vectorwing.farmersdelight.common.item.KnifeItem;
@@ -51,8 +51,11 @@ public class FDIntegration {
 		return () -> new WeatheringKnifeItem(state, CCItemTiers.COPPER, ModItems.knifeItem(CCItemTiers.COPPER));
 	}
 
+	@SubscribeEvent
 	public static void addBlockEntityTypes(BlockEntityTypeAddBlocksEvent event) {
-		event.modify(ModBlockEntityTypes.CABINET.get(), CCBlocks.AZALEA_CABINET.get());
+		if (CCConstants.farmersDelight()) {
+			event.modify(ModBlockEntityTypes.CABINET.get(), CCBlocks.AZALEA_CABINET.get());
+		}
 	}
 
 	public static void setupTabEditors() {

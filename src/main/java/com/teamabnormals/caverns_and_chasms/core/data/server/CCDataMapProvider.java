@@ -24,7 +24,6 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 import net.neoforged.neoforge.common.data.DataMapProvider;
 import net.neoforged.neoforge.registries.datamaps.builtin.*;
-import vectorwing.farmersdelight.common.tag.ModTags;
 
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
@@ -182,6 +181,8 @@ public class CCDataMapProvider extends DataMapProvider {
 			.put(COPPER_SHOVEL.get(), EXPOSED_COPPER_SHOVEL.get()).put(EXPOSED_COPPER_SHOVEL.get(), WEATHERED_COPPER_SHOVEL.get()).put(WEATHERED_COPPER_SHOVEL.get(), OXIDIZED_COPPER_SHOVEL.get())
 			.put(COPPER_HOE.get(), EXPOSED_COPPER_HOE.get()).put(EXPOSED_COPPER_HOE.get(), WEATHERED_COPPER_HOE.get()).put(WEATHERED_COPPER_HOE.get(), OXIDIZED_COPPER_HOE.get())
 			.put(COPPER_KNIFE.get(), EXPOSED_COPPER_KNIFE.get()).put(EXPOSED_COPPER_KNIFE.get(), WEATHERED_COPPER_KNIFE.get()).put(WEATHERED_COPPER_KNIFE.get(), OXIDIZED_COPPER_KNIFE.get())
+			.put(COPPER_SPEAR.get(), EXPOSED_COPPER_SPEAR.get()).put(EXPOSED_COPPER_SPEAR.get(), WEATHERED_COPPER_SPEAR.get()).put(WEATHERED_COPPER_SPEAR.get(), OXIDIZED_COPPER_SPEAR.get())
+			.put(COPPER_NAUTILUS_ARMOR.get(), EXPOSED_COPPER_NAUTILUS_ARMOR.get()).put(EXPOSED_COPPER_NAUTILUS_ARMOR.get(), WEATHERED_COPPER_NAUTILUS_ARMOR.get()).put(WEATHERED_COPPER_NAUTILUS_ARMOR.get(), OXIDIZED_COPPER_NAUTILUS_ARMOR.get())
 			.build());
 
 	public static final Supplier<BiMap<Block, Block>> WAXABLE_BLOCKS = Suppliers.memoize(() -> ImmutableBiMap.<Block, Block>builder()
@@ -215,5 +216,7 @@ public class CCDataMapProvider extends DataMapProvider {
 			.put(COPPER_SHOVEL.get(), WAXED_COPPER_SHOVEL.get()).put(EXPOSED_COPPER_SHOVEL.get(), WAXED_EXPOSED_COPPER_SHOVEL.get()).put(WEATHERED_COPPER_SHOVEL.get(), WAXED_WEATHERED_COPPER_SHOVEL.get()).put(OXIDIZED_COPPER_SHOVEL.get(), WAXED_OXIDIZED_COPPER_SHOVEL.get())
 			.put(COPPER_HOE.get(), WAXED_COPPER_HOE.get()).put(EXPOSED_COPPER_HOE.get(), WAXED_EXPOSED_COPPER_HOE.get()).put(WEATHERED_COPPER_HOE.get(), WAXED_WEATHERED_COPPER_HOE.get()).put(OXIDIZED_COPPER_HOE.get(), WAXED_OXIDIZED_COPPER_HOE.get())
 			.put(COPPER_KNIFE.get(), WAXED_COPPER_KNIFE.get()).put(EXPOSED_COPPER_KNIFE.get(), WAXED_EXPOSED_COPPER_KNIFE.get()).put(WEATHERED_COPPER_KNIFE.get(), WAXED_WEATHERED_COPPER_KNIFE.get()).put(OXIDIZED_COPPER_KNIFE.get(), WAXED_OXIDIZED_COPPER_KNIFE.get())
+			.put(COPPER_SPEAR.get(), WAXED_COPPER_SPEAR.get()).put(EXPOSED_COPPER_SPEAR.get(), WAXED_EXPOSED_COPPER_SPEAR.get()).put(WEATHERED_COPPER_SPEAR.get(), WAXED_WEATHERED_COPPER_SPEAR.get()).put(OXIDIZED_COPPER_SPEAR.get(), WAXED_OXIDIZED_COPPER_SPEAR.get())
+			.put(COPPER_NAUTILUS_ARMOR.get(), WAXED_COPPER_NAUTILUS_ARMOR.get()).put(EXPOSED_COPPER_NAUTILUS_ARMOR.get(), WAXED_EXPOSED_COPPER_NAUTILUS_ARMOR.get()).put(WEATHERED_COPPER_NAUTILUS_ARMOR.get(), WAXED_WEATHERED_COPPER_NAUTILUS_ARMOR.get()).put(OXIDIZED_COPPER_NAUTILUS_ARMOR.get(), WAXED_OXIDIZED_COPPER_NAUTILUS_ARMOR.get())
 			.build());
 }
