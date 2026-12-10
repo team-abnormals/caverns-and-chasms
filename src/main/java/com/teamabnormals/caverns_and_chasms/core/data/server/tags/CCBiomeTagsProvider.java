@@ -21,6 +21,7 @@ public class CCBiomeTagsProvider extends BiomeTagsProvider {
 	}
 
 	@Override
+	@SuppressWarnings("unchecked")
 	public void addTags(Provider provider) {
 		this.tag(HAS_SPINEL_ORE).add(Biomes.LUSH_CAVES);
 		this.tag(HAS_SILVER_ORE).addTag(Tags.Biomes.IS_COLD_OVERWORLD).add(Biomes.OLD_GROWTH_SPRUCE_TAIGA, Biomes.WINDSWEPT_HILLS, Biomes.WINDSWEPT_GRAVELLY_HILLS, Biomes.WINDSWEPT_FOREST);
@@ -30,15 +31,10 @@ public class CCBiomeTagsProvider extends BiomeTagsProvider {
 		this.tag(HAS_FRAGILE_STONE).addTag(BiomeTags.IS_OVERWORLD);
 		this.tag(HAS_RHYOLITE).addTag(BiomeTags.IS_OVERWORLD);
 		this.tag(HAS_SCHIST).addTag(BiomeTags.IS_OVERWORLD);
-
-		this.tag(HAS_LURID_CAVE_GROWTHS).addTag(Tags.Biomes.IS_COLD);
+		this.tag(HAS_LURID_CAVE_GROWTHS).addTag(Tags.Biomes.IS_COLD).remove(Tags.Biomes.IS_SNOWY, BiomeTags.IS_OCEAN);
 		this.tag(HAS_WISPY_CAVE_GROWTHS).addTag(Tags.Biomes.IS_SNOWY).addTag(BiomeTags.IS_OCEAN);
-		this.tag(HAS_ZESTY_CAVE_GROWTHS).addTag(Tags.Biomes.IS_HOT);
-		this.tag(HAS_GRAINY_CAVE_GROWTHS).addTag(Tags.Biomes.IS_DESERT);
-
-		this.tag(WITHOUT_LURID_CAVE_GROWTHS).addTag(Tags.Biomes.IS_SNOWY).addTag(BiomeTags.IS_OCEAN);
-		this.tag(WITHOUT_ZESTY_CAVE_GROWTHS).addTag(Tags.Biomes.IS_DESERT).addTag(BiomeTags.IS_OCEAN);
-		this.tag(WITHOUT_GRAINY_CAVE_GROWTHS).addTag(BiomeTags.IS_OCEAN);
+		this.tag(HAS_ZESTY_CAVE_GROWTHS).addTag(Tags.Biomes.IS_HOT).remove(Tags.Biomes.IS_DESERT).remove(BiomeTags.IS_OCEAN);
+		this.tag(HAS_GRAINY_CAVE_GROWTHS).addTag(Tags.Biomes.IS_DESERT).remove(BiomeTags.IS_OCEAN);
 
 		this.tag(HAS_FORGE).addTag(BiomeTags.IS_OVERWORLD);
 		this.tag(HAS_VAULT).addTag(BiomeTags.IS_OVERWORLD);
@@ -53,5 +49,8 @@ public class CCBiomeTagsProvider extends BiomeTagsProvider {
 		this.tag(HAS_CAVEFISH).addTag(BiomeTags.IS_OVERWORLD).remove(Biomes.DEEP_DARK);
 		this.tag(HAS_GLARE).add(Biomes.LUSH_CAVES);
 		this.tag(HAS_LOST_GOAT).addTag(Tags.Biomes.IS_MOUNTAIN_PEAK).addTag(BiomeTags.IS_HILL).add(Biomes.SNOWY_SLOPES, Biomes.MEADOW, Biomes.GROVE);
+
+		this.tag(SEPARATE_DEEPER_HAT_POOL);
+		this.tag(SNOWY_DEEPER_HATS);
 	}
 }

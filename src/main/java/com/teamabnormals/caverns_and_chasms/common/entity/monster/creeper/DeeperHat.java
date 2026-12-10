@@ -1,81 +1,72 @@
 package com.teamabnormals.caverns_and_chasms.common.entity.monster.creeper;
 
-import com.teamabnormals.caverns_and_chasms.core.CavernsAndChasms;
-import com.teamabnormals.caverns_and_chasms.core.registry.CCBlocks;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.teamabnormals.caverns_and_chasms.core.registry.CCRegistries;
+import com.teamabnormals.caverns_and_chasms.core.registry.datapack.CCDeeperHats;
+import net.minecraft.core.*;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.resources.RegistryFileCodec;
+import net.minecraft.resources.RegistryFixedCodec;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.ByIdMap;
-import net.minecraft.util.LazyLoadedValue;
-import net.minecraft.util.StringRepresentable;
-import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 
-import java.util.function.IntFunction;
+import java.util.Optional;
+import java.util.function.Predicate;
 
-public enum DeeperHat implements StringRepresentable {
-	NONE(0, "none", null),
-	MOSCHATEL(1, "moschatel", CCBlocks.MOSCHATEL.get()),
-	STANDARD(2, "standard", CCBlocks.CAVE_GROWTHS.get()),
-	LURID(3, "lurid", CCBlocks.LURID_CAVE_GROWTHS.get()),
-	WISPY(4, "wispy", CCBlocks.WISPY_CAVE_GROWTHS.get()),
-	WEIRD(5, "weird", CCBlocks.WEIRD_CAVE_GROWTHS.get()),
-	GRAINY(6, "grainy", CCBlocks.GRAINY_CAVE_GROWTHS.get()),
-	ZESTY(7, "zesty", CCBlocks.ZESTY_CAVE_GROWTHS.get());
+public record DeeperHat(DeeperHatAssetGroup assets, Holder<Block> block, boolean spreadsBlockOnExplosion, DeeperHatSpawnConditions conditions) implements Predicate<ItemStack> {
+	public static final Codec<DeeperHat> DIRECT_CODEC = RecordCodecBuilder.create(instance -> {
+		return instance.group(
+				DeeperHatAssetGroup.CODEC.fieldOf("assets").forGetter(entry -> entry.assets),
+				RegistryFixedCodec.create(Registries.BLOCK).fieldOf("block").forGetter(entry -> entry.block),
+				Codec.BOOL.fieldOf("spreads_block_on_explosion").forGetter(entry -> entry.spreadsBlockOnExplosion),
+				DeeperHatSpawnConditions.CODEC.fieldOf("conditions").forGetter(entry -> entry.conditions)
+		).apply(instance, DeeperHat::new);
+	});
 
-	public static final StringRepresentable.EnumCodec<DeeperHat> CODEC = StringRepresentable.fromEnum(DeeperHat::values);
-	private static final IntFunction<DeeperHat> BY_ID = ByIdMap.continuous(DeeperHat::getId, values(), ByIdMap.OutOfBoundsStrategy.ZERO);
-	private final int id;
-	private final String name;
-	private final Block block;
-	private final LazyLoadedValue<ResourceLocation> deeperTexture = new LazyLoadedValue<>(() -> CavernsAndChasms.location("textures/entity/deeper/hat/" + this.getSerializedName() + ".png"));
-	private final LazyLoadedValue<ResourceLocation> evendeeperTexture = new LazyLoadedValue<>(() -> CavernsAndChasms.location("textures/entity/evendeeper/hat/" + this.getSerializedName() + ".png"));
+	public static final Codec<Holder<DeeperHat>> CODEC = RegistryFileCodec.create(CCRegistries.DEEPER_HAT, DIRECT_CODEC);
+	public static final StreamCodec<RegistryFriendlyByteBuf, Holder<DeeperHat>> STREAM_CODEC = ByteBufCodecs.holderRegistry(CCRegistries.DEEPER_HAT);
 
-	DeeperHat(int id, String name, Block block) {
-		this.id = id;
-		this.name = name;
-		this.block = block;
+	public static Holder<DeeperHat> getHatForItem(RegistryAccess registryAccess, ItemStack item) {
+		Registry<DeeperHat> registry = registryAccess.registryOrThrow(CCRegistries.DEEPER_HAT);
+		for (Holder<DeeperHat> holder : registry.holders().toList()) {
+			if (holder.value().test(item)) {
+				return holder;
+			}
+		}
+		return null;
+	}
+
+	public static boolean canApplyTo(Holder<DeeperHat> old, Holder<DeeperHat> existing) {
+		return old != null && !old.is(CCDeeperHats.NONE) && old != existing && existing.value().block().value().defaultBlockState().canBeReplaced();
 	}
 
 	@Override
-	public String getSerializedName() {
-		return this.name;
+	public boolean test(ItemStack stack) {
+		return (Ingredient.of(this.block.value()).test(stack));
 	}
 
-	public int getId() {
-		return this.id;
+	public record DeeperHatAssetGroup(ResourceLocation deeperTexture, ResourceLocation evendeeperTexture) {
+		public static final Codec<DeeperHatAssetGroup> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+						ResourceLocation.CODEC.fieldOf("deeper").forGetter(entry -> entry.deeperTexture),
+						ResourceLocation.CODEC.fieldOf("evendeeper").forGetter(entry -> entry.evendeeperTexture))
+				.apply(instance, DeeperHatAssetGroup::new));
 	}
 
-	public Block getBlock() {
-		return this.block;
-	}
+	public record DeeperHatSpawnConditions(Optional<HolderSet<Biome>> biomes, float chance, int yLevel, boolean structure, boolean important) {
+		public static final Codec<DeeperHatSpawnConditions> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+				RegistryCodecs.homogeneousList(Registries.BIOME).optionalFieldOf("biomes").forGetter(DeeperHatSpawnConditions::biomes),
+				Codec.FLOAT.optionalFieldOf("chance", 1.0F).forGetter(DeeperHatSpawnConditions::chance),
+				Codec.INT.optionalFieldOf("y_level", Integer.MAX_VALUE).forGetter(DeeperHatSpawnConditions::yLevel),
+				Codec.BOOL.optionalFieldOf("structure", false).forGetter(DeeperHatSpawnConditions::structure),
+				Codec.BOOL.optionalFieldOf("important", false).forGetter(DeeperHatSpawnConditions::important)
+		).apply(instance, DeeperHatSpawnConditions::new));
 
-	public Item getItem() {
-		return this.block == null ? null : this.block.asItem();
-	}
-
-	public boolean canApplyTo(DeeperHat hat) {
-		return this != DeeperHat.NONE && this != hat && (hat.getBlock() == null || hat.getBlock().defaultBlockState().canBeReplaced());
-	}
-
-	public ResourceLocation getDeeperTexture() {
-		return this.deeperTexture.get();
-	}
-
-	public ResourceLocation getEvendeeperTexture() {
-		return this.evendeeperTexture.get();
-	}
-
-	public static DeeperHat byName(String name) {
-		return CODEC.byName(name, NONE);
-	}
-
-	public static DeeperHat byId(int id) {
-		return BY_ID.apply(id);
-	}
-
-	public static DeeperHat byItem(Item item) {
-		for (DeeperHat hat : DeeperHat.values())
-			if (hat.getItem() == item)
-				return hat;
-		return DeeperHat.NONE;
 	}
 }

@@ -1,0 +1,11 @@
+{
+  "assets": {
+    "deeper": "caverns_and_chasms:entity/deeper/hat/lurid",
+    "evendeeper": "caverns_and_chasms:entity/evendeeper/hat/lurid"
+  },
+  "block": "caverns_and_chasms:lurid_cave_growths",
+  "conditions": {
+    "biomes": "#caverns_and_chasms:has_feature/lurid_cave_growths"
+  },
+  "spreads_block_on_explosion": true
+}

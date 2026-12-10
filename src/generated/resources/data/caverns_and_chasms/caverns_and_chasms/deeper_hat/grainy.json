@@ -1,0 +1,12 @@
+{
+  "assets": {
+    "deeper": "caverns_and_chasms:entity/deeper/hat/grainy",
+    "evendeeper": "caverns_and_chasms:entity/evendeeper/hat/grainy"
+  },
+  "block": "caverns_and_chasms:grainy_cave_growths",
+  "conditions": {
+    "biomes": "#caverns_and_chasms:has_feature/grainy_cave_growths",
+    "y_level": 0
+  },
+  "spreads_block_on_explosion": true
+}

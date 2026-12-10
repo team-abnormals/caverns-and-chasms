@@ -389,8 +389,8 @@ public class CCBlockStateProvider extends BlueprintBlockStateProvider {
 		ResourceLocation side = CavernsAndChasms.location("block/polished_schist_slab");
 		ResourceLocation full = blockTexture(Blocks.POLISHED_TUFF);
 		this.slabBlock((SlabBlock) Blocks.POLISHED_TUFF_SLAB,
-				models().slab(name(Blocks.POLISHED_TUFF_SLAB), side, full, full),
-				models().slabTop(name(Blocks.POLISHED_TUFF_SLAB) + "_top", side, full, full),
+				models().slab(fullName(Blocks.POLISHED_TUFF_SLAB), side, full, full),
+				models().slabTop(fullName(Blocks.POLISHED_TUFF_SLAB) + "_top", side, full, full),
 				models().cubeColumn("polished_schist_slab_double", side, full));
 	}
 

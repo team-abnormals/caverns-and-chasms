@@ -9,12 +9,14 @@ import com.teamabnormals.caverns_and_chasms.common.entity.monster.creeper.Deeper
 import com.teamabnormals.caverns_and_chasms.core.CavernsAndChasms;
 import com.teamabnormals.caverns_and_chasms.core.other.CCModelLayers;
 import com.teamabnormals.caverns_and_chasms.core.registry.CCBlocks.CCSkullTypes;
+import com.teamabnormals.caverns_and_chasms.core.registry.datapack.CCDeeperHats;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider.Context;
 import net.minecraft.client.renderer.blockentity.SkullBlockRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.Direction;
+import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.AbstractSkullBlock;
 import net.minecraft.world.level.block.SkullBlock;
@@ -52,7 +54,7 @@ public class DeeperHeadRenderer extends SkullBlockRenderer {
 		renderDeeperSkull(direction, f1, f, poseStack, buffer, packedLight, skullblocktype, ((DeeperSkullBlockEntity) blockEntity).getHat());
 	}
 
-	private void renderDeeperSkull(@Nullable Direction direction, float rot, float anim, PoseStack poseStack, MultiBufferSource buffer, int packedLight, SkullBlock.Type skullblocktype, DeeperHat hat) {
+	private void renderDeeperSkull(@Nullable Direction direction, float rot, float anim, PoseStack poseStack, MultiBufferSource buffer, int packedLight, SkullBlock.Type skullblocktype, Holder<DeeperHat> hat) {
 		poseStack.pushPose();
 		if (direction == null) {
 			poseStack.translate(0.5F, 0.0F, 0.5F);
@@ -63,11 +65,11 @@ public class DeeperHeadRenderer extends SkullBlockRenderer {
 		poseStack.scale(-1.0F, -1.0F, 1.0F);
 		VertexConsumer vertexconsumer = buffer.getBuffer(RenderType.entityCutoutNoCull(skullblocktype == CCSkullTypes.EVENDEEPER ? EVENDEEPER_TEXTURE : DEEPER_TEXTURE));
 		DeeperHeadModel model = skullblocktype == CCSkullTypes.EVENDEEPER ? this.evendeeperModel : this.deeperModel;
-		model.setHatVisibility(hat != DeeperHat.NONE);
+		model.setHatVisibility(!hat.is(CCDeeperHats.NONE));
 		model.setupAnim(anim, rot, 0.0F);
 		model.renderToBuffer(poseStack, vertexconsumer, packedLight, OverlayTexture.NO_OVERLAY);
-		if (hat != DeeperHat.NONE) {
-			vertexconsumer = buffer.getBuffer(RenderType.entityTranslucent(skullblocktype == CCSkullTypes.EVENDEEPER ? hat.getEvendeeperTexture() : hat.getDeeperTexture()));
+		if (!hat.is(CCDeeperHats.NONE)) {
+			vertexconsumer = buffer.getBuffer(RenderType.entityTranslucent(skullblocktype == CCSkullTypes.EVENDEEPER ? hat.value().assets().evendeeperTexture() : hat.value().assets().deeperTexture()));
 			model.renderToBuffer(poseStack, vertexconsumer, packedLight, OverlayTexture.NO_OVERLAY);
 		}
 		poseStack.popPose();

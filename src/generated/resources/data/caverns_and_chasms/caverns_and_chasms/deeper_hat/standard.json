@@ -1,0 +1,12 @@
+{
+  "assets": {
+    "deeper": "caverns_and_chasms:entity/deeper/hat/standard",
+    "evendeeper": "caverns_and_chasms:entity/evendeeper/hat/standard"
+  },
+  "block": "caverns_and_chasms:cave_growths",
+  "conditions": {
+    "chance": 0.7,
+    "important": true
+  },
+  "spreads_block_on_explosion": true
+}

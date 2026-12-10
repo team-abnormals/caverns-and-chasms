@@ -1,4 +1,8 @@
 {
+  "remove": [
+    "#c:is_desert",
+    "#minecraft:is_ocean"
+  ],
   "values": [
     "#c:is_hot"
   ]

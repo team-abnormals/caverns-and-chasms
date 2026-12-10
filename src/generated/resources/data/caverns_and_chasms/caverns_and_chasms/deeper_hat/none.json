@@ -1,0 +1,9 @@
+{
+  "assets": {
+    "deeper": "caverns_and_chasms:entity/deeper/hat/none",
+    "evendeeper": "caverns_and_chasms:entity/evendeeper/hat/none"
+  },
+  "block": "minecraft:air",
+  "conditions": {},
+  "spreads_block_on_explosion": false
+}

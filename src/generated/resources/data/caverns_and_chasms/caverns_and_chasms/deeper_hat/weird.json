@@ -1,0 +1,11 @@
+{
+  "assets": {
+    "deeper": "caverns_and_chasms:entity/deeper/hat/weird",
+    "evendeeper": "caverns_and_chasms:entity/evendeeper/hat/weird"
+  },
+  "block": "caverns_and_chasms:weird_cave_growths",
+  "conditions": {
+    "structure": true
+  },
+  "spreads_block_on_explosion": true
+}

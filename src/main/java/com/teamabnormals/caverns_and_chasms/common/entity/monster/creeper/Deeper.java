@@ -1,15 +1,21 @@
 package com.teamabnormals.caverns_and_chasms.common.entity.monster.creeper;
 
 import com.google.common.collect.Lists;
+import com.teamabnormals.caverns_and_chasms.common.entity.monster.creeper.DeeperHat.DeeperHatSpawnConditions;
 import com.teamabnormals.caverns_and_chasms.core.other.tags.CCBiomeTags;
+import com.teamabnormals.caverns_and_chasms.core.registry.CCDataSerializers;
 import com.teamabnormals.caverns_and_chasms.core.registry.CCItems;
+import com.teamabnormals.caverns_and_chasms.core.registry.CCRegistries;
 import com.teamabnormals.caverns_and_chasms.core.registry.CCSoundEvents;
+import com.teamabnormals.caverns_and_chasms.core.registry.datapack.CCDeeperHats;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
+import net.minecraft.core.Registry;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -27,16 +33,19 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.neoforged.neoforge.common.IShearable;
 import net.neoforged.neoforge.common.ItemAbilities;
 
 import javax.annotation.Nullable;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.List;
+import java.util.Optional;
 
-public class Deeper extends CCCreeper implements Shearable, IShearable {
-	private static final EntityDataAccessor<Integer> HAT = SynchedEntityData.defineId(Deeper.class, EntityDataSerializers.INT);
+public class Deeper extends CCCreeper implements Shearable, IShearable, VariantHolder<Holder<DeeperHat>> {
+	private static final EntityDataAccessor<Holder<DeeperHat>> HAT = SynchedEntityData.defineId(Deeper.class, CCDataSerializers.DEEPER_HAT.get());
 
 	public Deeper(EntityType<? extends Deeper> type, Level level) {
 		super(type, level);
@@ -46,7 +55,8 @@ public class Deeper extends CCCreeper implements Shearable, IShearable {
 	@Override
 	protected void defineSynchedData(SynchedEntityData.Builder builder) {
 		super.defineSynchedData(builder);
-		builder.define(HAT, 0);
+		Registry<DeeperHat> registry = this.registryAccess().registryOrThrow(CCRegistries.DEEPER_HAT);
+		builder.define(HAT, registry.getHolder(CCDeeperHats.NONE).or(registry::getAny).orElseThrow());
 	}
 
 	public static AttributeSupplier.Builder createAttributes() {
@@ -74,34 +84,41 @@ public class Deeper extends CCCreeper implements Shearable, IShearable {
 	}
 
 	@Override
-	public void addAdditionalSaveData(CompoundTag compound) {
-		super.addAdditionalSaveData(compound);
-		compound.putString("Hat", this.getHat().getSerializedName());
+	public void addAdditionalSaveData(CompoundTag tag) {
+		super.addAdditionalSaveData(tag);
+		this.getVariant().unwrapKey().ifPresent(variant -> tag.putString("hat", variant.location().toString()));
 	}
 
 	@Override
-	public void readAdditionalSaveData(CompoundTag compound) {
-		super.readAdditionalSaveData(compound);
-		this.setHat(DeeperHat.byName(compound.getString("Hat")));
+	public void readAdditionalSaveData(CompoundTag tag) {
+		super.readAdditionalSaveData(tag);
+		Optional.ofNullable(ResourceLocation.tryParse(tag.getString("hat")))
+				.map(loc -> ResourceKey.create(CCRegistries.DEEPER_HAT, loc))
+				.flatMap(key -> this.registryAccess().registryOrThrow(CCRegistries.DEEPER_HAT).getHolder(key))
+				.ifPresent(this::setVariant);
 	}
 
-	public DeeperHat getHat() {
-		return DeeperHat.byId(this.entityData.get(HAT));
+	public Holder<DeeperHat> getHat() {
+		return this.getVariant();
 	}
 
-	public void setHat(DeeperHat hat) {
-		this.entityData.set(HAT, hat.getId());
+	public Block getHatBlock() {
+		return this.getHat().value().block().value();
+	}
+
+	public void setHat(ResourceKey<DeeperHat> hat) {
+		this.setVariant(this.registryAccess().lookupOrThrow(CCRegistries.DEEPER_HAT).getOrThrow(hat));
 	}
 
 	@Override
 	protected InteractionResult mobInteract(Player player, InteractionHand hand) {
 		ItemStack itemstack = player.getItemInHand(hand);
-		DeeperHat hat = DeeperHat.byItem(itemstack.getItem());
+		Holder<DeeperHat> hat = DeeperHat.getHatForItem(this.level().registryAccess(), itemstack);
 
-		if (hat.canApplyTo(this.getHat())) {
+		if (DeeperHat.canApplyTo(hat, this.getHat())) {
 			this.level().playSound(null, this, CCSoundEvents.CAVE_GROWTHS_PLACE.get(), SoundSource.PLAYERS, 1.0F, 1.0F);
 			if (!this.level().isClientSide)
-				this.setHat(hat);
+				this.setVariant(hat);
 			if (!player.getAbilities().instabuild)
 				itemstack.shrink(1);
 			return InteractionResult.sidedSuccess(this.level().isClientSide);
@@ -115,8 +132,8 @@ public class Deeper extends CCCreeper implements Shearable, IShearable {
 		// TODO: Replace SoundEvent
 		this.level().playSound(null, this, SoundEvents.SNOW_GOLEM_SHEAR, soundSource, 1.0F, 1.0F);
 		if (!this.level().isClientSide()) {
-			this.spawnAtLocation(new ItemStack(this.getHat().getItem()), 1.7F);
-			this.setHat(DeeperHat.NONE);
+			this.spawnAtLocation(new ItemStack(this.getHatBlock()), 1.7F);
+			this.setHat(CCDeeperHats.NONE);
 		}
 	}
 
@@ -125,8 +142,8 @@ public class Deeper extends CCCreeper implements Shearable, IShearable {
 		level.playSound(null, this, SoundEvents.SNOW_GOLEM_SHEAR, player == null ? SoundSource.BLOCKS : SoundSource.PLAYERS, 1.0F, 1.0F);
 		this.gameEvent(GameEvent.SHEAR, player);
 		if (!level.isClientSide()) {
-			ItemStack itemstack = new ItemStack(this.getHat().getItem());
-			this.setHat(DeeperHat.NONE);
+			ItemStack itemstack = new ItemStack(this.getHatBlock());
+			this.setHat(CCDeeperHats.NONE);
 			return Collections.singletonList(itemstack);
 		}
 		return Collections.emptyList();
@@ -134,7 +151,7 @@ public class Deeper extends CCCreeper implements Shearable, IShearable {
 
 	@Override
 	public boolean readyForShearing() {
-		return this.isAlive() && this.getHat() != DeeperHat.NONE;
+		return this.isAlive() && this.getHat().is(CCDeeperHats.NONE);
 	}
 
 	@Override
@@ -156,42 +173,52 @@ public class Deeper extends CCCreeper implements Shearable, IShearable {
 	@Override
 	protected void dropCustomDeathLoot(ServerLevel level, DamageSource source, boolean recentlyHit) {
 		super.dropCustomDeathLoot(level, source, recentlyHit);
-		if (this.getHat() != DeeperHat.NONE && random.nextBoolean()) {
-			this.spawnAtLocation(this.getHat().getItem());
+		if (!this.getHat().is(CCDeeperHats.NONE) && random.nextBoolean()) {
+			this.spawnAtLocation(this.getHatBlock());
 		}
 	}
 
 	@Override
+	public void setVariant(Holder<DeeperHat> hat) {
+		this.entityData.set(HAT, hat);
+	}
+
+	@Override
+	public Holder<DeeperHat> getVariant() {
+		return this.entityData.get(HAT);
+	}
+
+	@Override
 	public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType spawnType, @Nullable SpawnGroupData groupData) {
-		if (level.getRandom().nextFloat() < 0.05F + level.getMoonBrightness() * 0.05F) {
-			if (level.getRandom().nextFloat() < 0.1F) {
-				this.setHat(DeeperHat.MOSCHATEL);
-			} else if (level.getRandom().nextFloat() < 0.7F) {
-				this.setHat(DeeperHat.STANDARD);
-			} else {
-				List<DeeperHat> possibleHats = Lists.newArrayList();
-				BlockPos blockpos = this.blockPosition();
-				Holder<Biome> biome = level.getBiome(blockpos);
+		BlockPos blockpos = this.blockPosition();
+		Holder<Biome> biome = level.getBiome(blockpos);
 
-				if (blockpos.getY() < 0 || (biome.is(CCBiomeTags.HAS_GRAINY_CAVE_GROWTHS) && !biome.is(CCBiomeTags.WITHOUT_GRAINY_CAVE_GROWTHS)))
-					possibleHats.add(DeeperHat.GRAINY);
+		if (level.getRandom().nextFloat() < 0.05F + level.getMoonBrightness() * 0.05F || biome.is(CCBiomeTags.SEPARATE_DEEPER_HAT_POOL)) {
+			List<ResourceKey<DeeperHat>> possibleHats = Lists.newArrayList();
 
-				if (biome.is(CCBiomeTags.HAS_ZESTY_CAVE_GROWTHS) && !biome.is(CCBiomeTags.WITHOUT_ZESTY_CAVE_GROWTHS))
-					possibleHats.add(DeeperHat.ZESTY);
+			Registry<DeeperHat> registry = level.registryAccess().registryOrThrow(CCRegistries.DEEPER_HAT);
+			for (Holder<DeeperHat> holder : registry.holders().toList().stream().sorted(Comparator.comparingDouble(holder -> holder.value().conditions().chance())).toList()) {
+				if (holder.is(CCDeeperHats.NONE))
+					continue;
 
-				if (biome.is(CCBiomeTags.HAS_WISPY_CAVE_GROWTHS) && !biome.is(CCBiomeTags.WITHOUT_WISPY_CAVE_GROWTHS))
-					possibleHats.add(DeeperHat.WISPY);
+				DeeperHatSpawnConditions conditions = holder.value().conditions();
 
-				if (biome.is(CCBiomeTags.HAS_LURID_CAVE_GROWTHS) && !biome.is(CCBiomeTags.WITHOUT_LURID_CAVE_GROWTHS))
-					possibleHats.add(DeeperHat.LURID);
+				boolean useBiomeCheck = conditions.biomes().isPresent();
+				boolean chanceCheck = level.getRandom().nextFloat() < conditions.chance();
+				boolean useYCheck = conditions.yLevel() != Integer.MAX_VALUE;
+				boolean yCheck = blockpos.getY() < conditions.yLevel();
+				boolean hasStructure = level.getLevel().structureManager().hasAnyStructureAt(this.blockPosition());
 
-				if (level.getLevel().structureManager().hasAnyStructureAt(this.blockPosition()))
-					possibleHats.add(DeeperHat.WEIRD);
-
-				if (!possibleHats.isEmpty())
-					this.setHat(possibleHats.get(level.getRandom().nextInt(possibleHats.size())));
-				else
-					this.setHat(DeeperHat.STANDARD);
+				if (conditions.important() && (!useYCheck || yCheck) && chanceCheck && (!useBiomeCheck || conditions.biomes().get().contains(biome)) && (!conditions.structure() || hasStructure)) {
+					this.setVariant(holder);
+					break;
+				} else {
+					if (((!useBiomeCheck || conditions.biomes().get().contains(biome)) || (!useYCheck || yCheck)) && chanceCheck && (!conditions.structure() || hasStructure)) {
+						if (!possibleHats.contains(holder.getKey())) {
+							possibleHats.add(holder.getKey());
+						}
+					}
+				}
 			}
 		}
 

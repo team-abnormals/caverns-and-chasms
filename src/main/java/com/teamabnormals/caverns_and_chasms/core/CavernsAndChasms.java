@@ -89,6 +89,7 @@ public class CavernsAndChasms {
 		CCCriteriaTriggers.TRIGGERS.register(bus);
 		CCCriteriaTriggers.ENTITY_SUB_PREDICATE_TYPES.register(bus);
 		CCConditionSerializers.CONDITION_SERIALIZERS.register(bus);
+		CCDataSerializers.DATA_SERIALIZERS.register(bus);
 
 		NeoForgeMod.enableMergedAttributeTooltips();
 

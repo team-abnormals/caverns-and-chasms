@@ -46,16 +46,16 @@ public class CaveGrowthsFeature extends Feature<NoneFeatureConfiguration> {
 			List<BlockState> possibleVariants = Lists.newArrayList();
 			Holder<Biome> biome = level.getBiome(origin);
 
-			if (origin.getY() < 0 || (biome.is(CCBiomeTags.HAS_GRAINY_CAVE_GROWTHS) && !biome.is(CCBiomeTags.WITHOUT_GRAINY_CAVE_GROWTHS)))
+			if (origin.getY() < 0 || (biome.is(CCBiomeTags.HAS_GRAINY_CAVE_GROWTHS)))
 				possibleVariants.add(CCBlocks.GRAINY_CAVE_GROWTHS.get().defaultBlockState());
 
-			if (biome.is(CCBiomeTags.HAS_ZESTY_CAVE_GROWTHS) && !biome.is(CCBiomeTags.WITHOUT_ZESTY_CAVE_GROWTHS))
+			if (biome.is(CCBiomeTags.HAS_ZESTY_CAVE_GROWTHS))
 				possibleVariants.add(CCBlocks.ZESTY_CAVE_GROWTHS.get().defaultBlockState());
 
-			if (biome.is(CCBiomeTags.HAS_WISPY_CAVE_GROWTHS) && !biome.is(CCBiomeTags.WITHOUT_WISPY_CAVE_GROWTHS))
+			if (biome.is(CCBiomeTags.HAS_WISPY_CAVE_GROWTHS))
 				possibleVariants.add(CCBlocks.WISPY_CAVE_GROWTHS.get().defaultBlockState());
 
-			if (biome.is(CCBiomeTags.HAS_LURID_CAVE_GROWTHS) && !biome.is(CCBiomeTags.WITHOUT_LURID_CAVE_GROWTHS))
+			if (biome.is(CCBiomeTags.HAS_LURID_CAVE_GROWTHS))
 				possibleVariants.add(CCBlocks.LURID_CAVE_GROWTHS.get().defaultBlockState());
 
 			if (level.getLevel().structureManager().hasAnyStructureAt(origin))

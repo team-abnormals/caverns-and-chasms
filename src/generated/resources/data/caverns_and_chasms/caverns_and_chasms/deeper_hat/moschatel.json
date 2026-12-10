@@ -1,0 +1,12 @@
+{
+  "assets": {
+    "deeper": "caverns_and_chasms:entity/deeper/hat/moschatel",
+    "evendeeper": "caverns_and_chasms:entity/evendeeper/hat/moschatel"
+  },
+  "block": "caverns_and_chasms:moschatel",
+  "conditions": {
+    "chance": 0.1,
+    "important": true
+  },
+  "spreads_block_on_explosion": true
+}

@@ -2,8 +2,11 @@ package com.teamabnormals.caverns_and_chasms.common.block;
 
 import com.teamabnormals.caverns_and_chasms.common.block.entity.DeeperSkullBlockEntity;
 import com.teamabnormals.caverns_and_chasms.common.entity.monster.creeper.DeeperHat;
+import com.teamabnormals.caverns_and_chasms.core.registry.CCRegistries;
 import com.teamabnormals.caverns_and_chasms.core.registry.CCSoundEvents;
+import com.teamabnormals.caverns_and_chasms.core.registry.datapack.CCDeeperHats;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
@@ -57,12 +60,12 @@ public class DeeperSkullBlock extends SkullBlock {
 	public static ItemInteractionResult tryToAddHat(ItemStack itemstack, Level level, BlockPos pos, Player player, InteractionHand hand) {
 		if (player.getAbilities().mayBuild && level.getBlockEntity(pos) instanceof DeeperSkullBlockEntity blockentity) {
 			if (itemstack.canPerformAction(ItemAbilities.SHEARS_CARVE)) {
-				DeeperHat hat = blockentity.getHat();
-				if (hat != DeeperHat.NONE) {
+				Holder<DeeperHat> hat = blockentity.getHat();
+				if (!hat.is(CCDeeperHats.NONE)) {
 					if (!level.isClientSide) {
 						level.playSound(null, pos, SoundEvents.SNOW_GOLEM_SHEAR, SoundSource.BLOCKS, 1.0F, 1.0F);
-						blockentity.setHat(DeeperHat.NONE);
-						popResource(level, pos, new ItemStack(hat.getItem()));
+						blockentity.setHat(level.registryAccess().lookupOrThrow(CCRegistries.DEEPER_HAT).getOrThrow(CCDeeperHats.NONE));
+						popResource(level, pos, new ItemStack(hat.value().block().value()));
 						itemstack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
 						level.gameEvent(player, GameEvent.SHEAR, pos);
 						player.awardStat(Stats.ITEM_USED.get(Items.SHEARS));
@@ -70,8 +73,8 @@ public class DeeperSkullBlock extends SkullBlock {
 					return ItemInteractionResult.sidedSuccess(level.isClientSide);
 				}
 			} else {
-				DeeperHat hat = DeeperHat.byItem(itemstack.getItem());
-				if (hat.canApplyTo(blockentity.getHat())) {
+				Holder<DeeperHat> hat = DeeperHat.getHatForItem(level.registryAccess(), itemstack);
+				if (hat != null && DeeperHat.canApplyTo(hat, blockentity.getHat())) {
 					if (!level.isClientSide) {
 						level.playSound(null, pos, CCSoundEvents.CAVE_GROWTHS_PLACE.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
 						blockentity.setHat(hat);
@@ -88,9 +91,9 @@ public class DeeperSkullBlock extends SkullBlock {
 
 	public static List<ItemStack> addHatToDrops(List<ItemStack> drops, BlockState state, LootParams.Builder builder) {
 		BlockEntity blockEntity = builder.getOptionalParameter(LootContextParams.BLOCK_ENTITY);
-		if (blockEntity instanceof DeeperSkullBlockEntity blockentity) {
-			Item item = blockentity.getHat().getItem();
-			if (item != null)
+		if (blockEntity instanceof DeeperSkullBlockEntity deeperSkull) {
+			Item item = deeperSkull.getHat().value().block().value().asItem();
+			if (!deeperSkull.getHat().is(CCDeeperHats.NONE))
 				drops.add(new ItemStack(item));
 		}
 		return drops;
