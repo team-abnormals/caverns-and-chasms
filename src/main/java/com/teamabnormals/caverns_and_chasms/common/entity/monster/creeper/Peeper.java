@@ -91,7 +91,7 @@ public class Peeper extends CCCreeper {
 	}
 
 	public static boolean checkPeeperSpawnRules(EntityType<? extends Monster> type, ServerLevelAccessor level, MobSpawnType reason, BlockPos pos, RandomSource random) {
-		return pos.getY() < CCConfig.COMMON.peeperMaxSpawnHeight.get() && Mime.checkUndergroundMonsterSpawnRules(type, level, reason, pos, random);
+		return pos.getY() <= CCConfig.COMMON.peeperMaxSpawnHeight.get() && Mime.checkUndergroundMonsterSpawnRules(type, level, reason, pos, random);
 	}
 
 	@Override

@@ -19,6 +19,7 @@ public class CCConfig {
 		public final IntValue peeperMaxSpawnHeight;
 
 		public final DoubleValue ratPackSpawnChance;
+		public final IntValue ratMaxSpawnHeight;
 		public final IntValue minimumRatPackSize;
 		public final IntValue maximumRatPackSize;
 
@@ -60,6 +61,7 @@ public class CCConfig {
 			peeperMaxSpawnHeight = builder.defineInRange("Peeper max spawn height", -4, -64, 320);
 			builder.pop();
 			builder.push("rat");
+			ratMaxSpawnHeight = builder.defineInRange("Rat max spawn height", 320, -64, 320);
 			ratPackSpawnChance = builder.comment("The chance a pack of Rats has to spawn with a regular Rat spawn").defineInRange("Rat pack spawn chance", 0.2D, 0, Double.MAX_VALUE);
 			minimumRatPackSize = builder.defineInRange("Minimum rat pack size", 6, 0, Integer.MAX_VALUE);
 			maximumRatPackSize = builder.defineInRange("Maximum rat pack size", 10, 0, Integer.MAX_VALUE);

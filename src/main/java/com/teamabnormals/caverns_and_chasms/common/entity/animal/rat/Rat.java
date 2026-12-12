@@ -192,7 +192,7 @@ public class Rat extends ShoulderRidingEntity implements VariantHolder<RatVarian
 	}
 
 	public static boolean checkRatSpawnRules(EntityType<? extends Mob> type, ServerLevelAccessor level, MobSpawnType reason, BlockPos pos, RandomSource random) {
-		return Mime.isDarkEnoughToSpawnNoSkylight(level, pos, random) && checkMobSpawnRules(type, level, reason, pos, random);
+		return Mime.isDarkEnoughToSpawnNoSkylight(level, pos, random) && checkMobSpawnRules(type, level, reason, pos, random) && pos.getY() <= CCConfig.COMMON.ratMaxSpawnHeight.get();
 	}
 
 	@Override

@@ -166,9 +166,9 @@ public class CCEvents {
 		boolean validSpawn = event.getSpawnType() == MobSpawnType.NATURAL || event.getSpawnType() == MobSpawnType.CHUNK_GENERATION;
 		if (!event.isCanceled()) {
 			if (validSpawn && entity.getType() == EntityType.CREEPER) {
-				if (event.getY() < CCConfig.COMMON.evendeeperMaxSpawnHeight.get()) {
+				if (event.getY() <= CCConfig.COMMON.evendeeperMaxSpawnHeight.get()) {
 					replaceCreeperSpawn((Creeper) entity, CCEntityTypes.EVENDEEPER.get(), level, event);
-				} else if (event.getY() < CCConfig.COMMON.deeperMaxSpawnHeight.get()) {
+				} else if (event.getY() <= CCConfig.COMMON.deeperMaxSpawnHeight.get()) {
 					replaceCreeperSpawn((Creeper) entity, CCEntityTypes.DEEPER.get(), level, event);
 				}
 			}
