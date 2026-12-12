@@ -26,10 +26,7 @@ import com.teamabnormals.caverns_and_chasms.core.CavernsAndChasms;
 import com.teamabnormals.caverns_and_chasms.core.interfaces.ControllableGolem;
 import com.teamabnormals.caverns_and_chasms.core.interfaces.RatHolder;
 import com.teamabnormals.caverns_and_chasms.core.other.CCDataMaps.TinDeflection;
-import com.teamabnormals.caverns_and_chasms.core.other.tags.CCBlockTags;
-import com.teamabnormals.caverns_and_chasms.core.other.tags.CCDamageTypeTags;
-import com.teamabnormals.caverns_and_chasms.core.other.tags.CCEntityTypeTags;
-import com.teamabnormals.caverns_and_chasms.core.other.tags.CCItemTags;
+import com.teamabnormals.caverns_and_chasms.core.other.tags.*;
 import com.teamabnormals.caverns_and_chasms.core.registry.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.BlockPos.MutableBlockPos;
@@ -49,6 +46,7 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
+import net.minecraft.tags.BiomeTags;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
@@ -1015,7 +1013,7 @@ public class CCEvents {
 
 	private static void replaceCreeperSpawn(Creeper creeper, EntityType entityType, ServerLevelAccessor level, FinalizeSpawnEvent event) {
 		BlockPos pos = creeper.blockPosition();
-		if (level.getBlockState(pos.below()).is(CCBlockTags.DEEPER_SPAWNABLE_ON)) {
+		if (level.getBiome(pos).is(CCBiomeTags.HAS_DEEPER) && level.getBlockState(pos.below()).is(CCBlockTags.DEEPER_SPAWNABLE_ON)) {
 			Entity entity = entityType.create((Level) level);
 			EventHooks.finalizeMobSpawn((Mob) entity, level, level.getCurrentDifficultyAt(pos), event.getSpawnType(), null);
 			if (entity != null) {
