@@ -1,5 +1,6 @@
 package com.teamabnormals.caverns_and_chasms.core;
 
+import com.teamabnormals.blueprint.core.util.CompatUtil;
 import com.teamabnormals.blueprint.core.util.registry.RegistryHelper;
 import com.teamabnormals.caverns_and_chasms.common.block.entity.StorageDuctBlockEntity;
 import com.teamabnormals.caverns_and_chasms.common.network.GrazerJumpPayload;
@@ -112,8 +113,8 @@ public class CavernsAndChasms {
 		container.registerConfig(ModConfig.Type.CLIENT, CCConfig.CLIENT_SPEC);
 
 
-		if (CCConstants.farmersDelight()) bus.register(FDIntegration.class);
-		if (CCConstants.vanillaBackport()) bus.register(VBIntegration.class);
+		if (CompatUtil.farmersDelight()) bus.register(FDIntegration.class);
+		if (CompatUtil.vanillaBackport()) bus.register(VBIntegration.class);
 	}
 
 	private void commonSetup(FMLCommonSetupEvent event) {

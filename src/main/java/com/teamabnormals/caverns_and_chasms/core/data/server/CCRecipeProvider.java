@@ -2,6 +2,7 @@ package com.teamabnormals.caverns_and_chasms.core.data.server;
 
 import com.google.common.collect.ImmutableList;
 import com.teamabnormals.blueprint.core.data.server.BlueprintRecipeProvider;
+import com.teamabnormals.blueprint.core.util.CompatUtil;
 import com.teamabnormals.boatload.core.data.server.BoatloadRecipeProvider;
 import com.teamabnormals.caverns_and_chasms.common.block.FloodlightBlock;
 import com.teamabnormals.caverns_and_chasms.common.block.IngotBlock;
@@ -613,8 +614,8 @@ public class CCRecipeProvider extends BlueprintRecipeProvider {
 
 		ccWaxRecipes(consumer);
 
-		FDRecipeProvider.addRecipes(consumer, provider);
-		VBRecipeProvider.addRecipes(consumer, provider);
+		if (CompatUtil.farmersDelight()) FDRecipeProvider.addRecipes(consumer, provider);
+		if (CompatUtil.vanillaBackport()) VBRecipeProvider.addRecipes(consumer, provider);
 	}
 
 	public static void copperGearRecipes(RecipeOutput consumer, ItemLike ingot, ItemLike block, ItemLike helmet, ItemLike chestplate, ItemLike leggings, ItemLike boots, ItemLike sword, ItemLike pickaxe, ItemLike axe, ItemLike shovel, ItemLike hoe, ItemLike knife, ItemLike spear, TagKey<Item> smeltingTag) {

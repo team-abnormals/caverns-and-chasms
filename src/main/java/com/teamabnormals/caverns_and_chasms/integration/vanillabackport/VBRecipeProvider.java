@@ -25,9 +25,6 @@ public abstract class VBRecipeProvider extends CCRecipeProvider {
 	}
 
 	public static void addRecipes(RecipeOutput output, Provider provider) {
-		if (!CCConstants.vanillaBackport())
-			return;
-
 		SmithingTransformRecipeBuilder.smithing(Ingredient.of(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE), Ingredient.of(ModItems.DIAMOND_SPEAR.get()), Ingredient.of(CCItemTags.INGOTS_NECROMIUM), RecipeCategory.COMBAT, NECROMIUM_SPEAR.get()).unlocks("has_necromium_ingot", has(CCItemTags.INGOTS_NECROMIUM)).save(output.withConditions(VANILLA_BACKPORT_LOADED), CavernsAndChasms.location("necromium_spear_smithing"));
 		SmithingTransformRecipeBuilder.smithing(Ingredient.of(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE), Ingredient.of(ModItems.DIAMOND_NAUTILUS_ARMOR.get()), Ingredient.of(CCItemTags.INGOTS_NECROMIUM), RecipeCategory.COMBAT, NECROMIUM_NAUTILUS_ARMOR.get()).unlocks("has_necromium_ingot", has(CCItemTags.INGOTS_NECROMIUM)).save(output.withConditions(VANILLA_BACKPORT_LOADED), CavernsAndChasms.location("necromium_nautilus_armor_smithing"));
 	}

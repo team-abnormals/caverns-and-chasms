@@ -36,9 +36,6 @@ public abstract class FDRecipeProvider extends CCRecipeProvider {
 	}
 
 	public static void addRecipes(RecipeOutput output, Provider provider) {
-		if (!CCConstants.farmersDelight())
-			return;
-
 		SmithingTransformRecipeBuilder.smithing(Ingredient.of(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE), Ingredient.of(ModItems.DIAMOND_KNIFE.get()), Ingredient.of(CCItemTags.INGOTS_NECROMIUM), RecipeCategory.COMBAT, NECROMIUM_KNIFE.get()).unlocks("has_necromium_ingot", has(CCItemTags.INGOTS_NECROMIUM)).save(output.withConditions(FARMERS_DELIGHT_LOADED), CavernsAndChasms.location("necromium_knife_smithing"));
 
 		CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(TMT_MINECART), CuttingRecipes.HOES, Items.MINECART).addResult(TMT).addSound(SoundEvents.METAL_BREAK).salvaging().save(output.withConditions(FARMERS_DELIGHT_LOADED));

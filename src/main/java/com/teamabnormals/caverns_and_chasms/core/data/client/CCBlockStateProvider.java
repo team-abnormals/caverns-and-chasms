@@ -373,10 +373,6 @@ public class CCBlockStateProvider extends BlueprintBlockStateProvider {
 
 		this.saddledEggBlock(SADDLED_EGG);
 
-		this.vanillaSlabBlock(Blocks.SANDSTONE, Blocks.SANDSTONE_SLAB, "_bottom", "_top");
-		this.vanillaSlabBlock(Blocks.CUT_SANDSTONE_SLAB, "sandstone_top");
-		this.vanillaSlabBlock(Blocks.RED_SANDSTONE, Blocks.RED_SANDSTONE_SLAB, "_bottom", "_top");
-		this.vanillaSlabBlock(Blocks.CUT_RED_SANDSTONE_SLAB, "red_sandstone_top");
 		this.vanillaSlabBlock(Blocks.QUARTZ_SLAB, "quartz_block_top");
 
 		this.vanillaSlabBlock(Blocks.POLISHED_ANDESITE, Blocks.POLISHED_ANDESITE_SLAB);

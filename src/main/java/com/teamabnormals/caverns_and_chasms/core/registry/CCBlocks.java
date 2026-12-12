@@ -9,6 +9,7 @@ import com.teamabnormals.blueprint.common.block.sign.BlueprintStandingSignBlock;
 import com.teamabnormals.blueprint.common.block.sign.BlueprintWallHangingSignBlock;
 import com.teamabnormals.blueprint.common.block.sign.BlueprintWallSignBlock;
 import com.teamabnormals.blueprint.core.api.WoodTypeRegistryHelper;
+import com.teamabnormals.blueprint.core.util.CompatUtil;
 import com.teamabnormals.blueprint.core.util.PropertyUtil;
 import com.teamabnormals.blueprint.core.util.PropertyUtil.WoodSetProperties;
 import com.teamabnormals.blueprint.core.util.item.CreativeModeTabContentsPopulator;
@@ -36,6 +37,7 @@ import com.teamabnormals.caverns_and_chasms.core.registry.CCSoundEvents.CCSoundT
 import com.teamabnormals.caverns_and_chasms.core.registry.helper.CCBlockSubRegistryHelper;
 import com.teamabnormals.caverns_and_chasms.integration.farmersdelight.FDIntegration;
 import com.teamabnormals.caverns_and_chasms.integration.vanillabackport.VBIntegration;
+import com.teamabnormals.woodworks.core.Woodworks;
 import net.minecraft.client.renderer.blockentity.SkullBlockRenderer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -73,6 +75,7 @@ import java.util.function.Predicate;
 import java.util.function.Supplier;
 import java.util.function.ToIntFunction;
 
+import static com.teamabnormals.blueprint.core.util.item.CreativeModeTabContentsPopulator.Entry.ofID;
 import static net.minecraft.world.item.CreativeModeTabs.*;
 import static net.minecraft.world.item.crafting.Ingredient.of;
 
@@ -650,8 +653,8 @@ public class CCBlocks {
 	public static final DeferredBlock<Block> AZALEA_BEEHIVE = BLOCKS.createBlock("azalea_beehive", () -> new BlueprintBeehiveBlock(CCProperties.AZALEA.beehive()));
 	public static final DeferredBlock<BlueprintChestBlock> AZALEA_CHEST = BLOCKS.createChestBlock("azalea", CCProperties.AZALEA.chest());
 	public static final DeferredBlock<BlueprintTrappedChestBlock> TRAPPED_AZALEA_CHEST = BLOCKS.createTrappedChestBlock("azalea", CCProperties.AZALEA.chest());
-	public static final DeferredBlock<Block> AZALEA_CABINET = BLOCKS.createBlock("azalea_cabinet", CCConstants.farmersDelight() ? FDIntegration.AZALEA_CABINET : BlueprintCabinetBlock::new);
-	public static final DeferredBlock<Block> AZALEA_SHELF = BLOCKS.createBlock("azalea_shelf", CCConstants.vanillaBackport() ? VBIntegration.AZALEA_SHELF : BlueprintShelfBlock::new);
+	public static final DeferredBlock<Block> AZALEA_CABINET = BLOCKS.createBlock("azalea_cabinet", CompatUtil.farmersDelight() ? FDIntegration.AZALEA_CABINET : BlueprintCabinetBlock::new);
+	public static final DeferredBlock<Block> AZALEA_SHELF = BLOCKS.createBlock("azalea_shelf", CompatUtil.vanillaBackport() ? VBIntegration.AZALEA_SHELF : BlueprintShelfBlock::new);
 
 	public static final DeferredBlock<Block> FALSE_HOPE = BLOCKS.createBlock("false_hope", () -> new FalseHopeBlock(MobEffects.BLINDNESS, 8, CCProperties.FALSE_HOPE));
 
@@ -705,7 +708,7 @@ public class CCBlocks {
 		CreativeModeTabContentsPopulator.mod(CavernsAndChasms.MOD_ID)
 				.tab(BUILDING_BLOCKS)
 				.addItemsBefore(of(Blocks.BAMBOO_BLOCK), AZALEA_LOG, AZALEA_WOOD, STRIPPED_AZALEA_LOG, STRIPPED_AZALEA_WOOD, AZALEA_PLANKS)
-				.addItemsBefore(modLoaded(Blocks.BAMBOO_BLOCK, "woodworks"), AZALEA_BOARDS)
+				.addItemsBefore(modLoaded(Blocks.BAMBOO_BLOCK, Woodworks.MOD_ID), AZALEA_BOARDS)
 				.addItemsBefore(of(Blocks.BAMBOO_BLOCK), AZALEA_STAIRS, AZALEA_SLAB, AZALEA_FENCE, AZALEA_FENCE_GATE, AZALEA_DOOR, AZALEA_TRAPDOOR, AZALEA_PRESSURE_PLATE, AZALEA_BUTTON)
 				.addItemsBefore(of(Blocks.MOSSY_COBBLESTONE),
 						COBBLESTONE_BRICKS, COBBLESTONE_BRICK_STAIRS, COBBLESTONE_BRICK_SLAB, COBBLESTONE_BRICK_WALL,
@@ -839,7 +842,7 @@ public class CCBlocks {
 						COPPER_LANTERN, EXPOSED_COPPER_LANTERN, WEATHERED_COPPER_LANTERN, OXIDIZED_COPPER_LANTERN, WAXED_COPPER_LANTERN, WAXED_EXPOSED_COPPER_LANTERN, WAXED_WEATHERED_COPPER_LANTERN, WAXED_OXIDIZED_COPPER_LANTERN,
 						BRAZIER, SOUL_BRAZIER
 				)
-				.addItemsBefore(modLoaded(Blocks.CHAIN, "endergetic"), ENDER_BRAZIER)
+				.addItemsBefore(modLoaded(Blocks.CHAIN, CCConstants.ENDERGETIC), ENDER_BRAZIER)
 				.addItemsBefore(of(Blocks.CHAIN), CUPRIC_BRAZIER)
 				.addItemsAfter(of(Blocks.CHAIN),
 						COPPER_CHAIN, EXPOSED_COPPER_CHAIN, WEATHERED_COPPER_CHAIN, OXIDIZED_COPPER_CHAIN, WAXED_COPPER_CHAIN, WAXED_EXPOSED_COPPER_CHAIN, WAXED_WEATHERED_COPPER_CHAIN, WAXED_OXIDIZED_COPPER_CHAIN, TIN_CHAIN, GOLDEN_CHAIN, SILVER_CHAIN,
@@ -873,14 +876,17 @@ public class CCBlocks {
 				.tab(COMBAT)
 				.addItemsAfter(of(Blocks.TNT), TMT);
 
-		CreativeModeTabContentsPopulator.mod("woodworks_" + CavernsAndChasms.MOD_ID)
+		CreativeModeTabContentsPopulator.mod(Woodworks.MOD_ID + CavernsAndChasms.MOD_ID)
 				.tab(FUNCTIONAL_BLOCKS)
-				.addItemsBefore(ofID(CCConstants.BAMBOO_LADDER), AZALEA_LADDER)
-				.addItemsBefore(ofID(CCConstants.BAMBOO_BEEHIVE), AZALEA_BEEHIVE)
-				.addItemsBefore(ofID(CCConstants.BAMBOO_BOOKSHELF), AZALEA_BOOKSHELF, CHISELED_AZALEA_BOOKSHELF)
-				.addItemsBefore(ofID(CCConstants.BAMBOO_CLOSET), AZALEA_CHEST)
+				.addItemsBefore(ofID(CompatUtil.BAMBOO_LADDER), AZALEA_LADDER)
+				.addItemsBefore(ofID(CompatUtil.BAMBOO_BEEHIVE), AZALEA_BEEHIVE)
+				.addItemsBefore(ofID(CompatUtil.BAMBOO_BOOKSHELF), AZALEA_BOOKSHELF, CHISELED_AZALEA_BOOKSHELF)
+				.addItemsBefore(ofID(CompatUtil.BAMBOO_CLOSET), AZALEA_CHEST)
+				.addItemsBefore(ofID(CompatUtil.BAMBOO_SHELF), AZALEA_SHELF)
 				.tab(REDSTONE_BLOCKS)
-				.addItemsBefore(ofID(CCConstants.TRAPPED_BAMBOO_CLOSET), TRAPPED_AZALEA_CHEST);
+				.addItemsBefore(ofID(CompatUtil.TRAPPED_BAMBOO_CLOSET), TRAPPED_AZALEA_CHEST)
+				.tab(CompatUtil.FARMERS_DELIGHT_TAB)
+				.addItemsBefore(ofID(CompatUtil.BAMBOO_CABINET), AZALEA_CABINET);
 	}
 
 	public static void removeTuff(BuildCreativeModeTabContentsEvent event) {
