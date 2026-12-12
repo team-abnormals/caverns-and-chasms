@@ -31,10 +31,12 @@ public class CCEntityTypeTagsProvider extends EntityTypeTagsProvider {
 		this.tag(Tags.EntityTypes.MINECARTS).add(TMT_MINECART.get());
 		this.tag(BlueprintEntityTypeTags.FISHES).add(CAVEFISH.get());
 
+		this.tag(CREEPERS).add(EntityType.CREEPER, DEEPER.get(), EVENDEEPER.get());
 		this.tag(SENSITIVE_TO_EFFICIENCY).add(DEEPER.get(), EVENDEEPER.get());
 		this.tag(SPAWNS_FROM_CAVE_GROWTHS).add(EntityType.BAT, EntityType.SILVERFISH);
 		this.tag(NOT_DEFLECTED_BY_TIN).add(EntityType.WITHER_SKULL);
 		this.tag(SILVER_HURTS_EXTRA_TYPES).add(EntityType.WITHER);
+		this.tag(RATS_CANNOT_ATTACK).addTag(CREEPERS).add(EntityType.GHAST, EntityType.ARMOR_STAND);
 		this.tag(RATS_CANNOT_ATTACH_EXTRA_TYPES).add(EntityType.BAT, EntityType.PARROT, EntityType.VEX, EntityType.ARMOR_STAND);
 		this.tag(MUDDY_PROJECTILES).addOptional(CCConstants.MUD_BALL);
 		this.tag(UNAFFECTED_BY_VAMPIRISM).add(EntityType.ARMOR_STAND);

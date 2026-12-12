@@ -9,6 +9,7 @@ import com.teamabnormals.caverns_and_chasms.core.CavernsAndChasms;
 import com.teamabnormals.caverns_and_chasms.core.interfaces.RatHolder;
 import com.teamabnormals.caverns_and_chasms.core.other.CCCriteriaTriggers;
 import com.teamabnormals.caverns_and_chasms.core.other.CCLootTables;
+import com.teamabnormals.caverns_and_chasms.core.other.tags.CCEntityTypeTags;
 import com.teamabnormals.caverns_and_chasms.core.other.tags.CCItemTags;
 import com.teamabnormals.caverns_and_chasms.core.registry.CCEntityTypes;
 import com.teamabnormals.caverns_and_chasms.core.registry.CCRegistries;
@@ -888,7 +889,7 @@ public class Rat extends ShoulderRidingEntity implements VariantHolder<RatVarian
 
 	// TODO: Look at the canAttack method
 	public static boolean canRatsAttack(LivingEntity target, LivingEntity owner) {
-		if (target instanceof Creeper || target instanceof Ghast || target instanceof ArmorStand) {
+		if (target.getType().is(CCEntityTypeTags.RATS_CANNOT_ATTACK)) {
 			return false;
 		} else if (target instanceof Wolf wolf) {
 			return !wolf.isTame() || wolf.getOwner() != owner;
