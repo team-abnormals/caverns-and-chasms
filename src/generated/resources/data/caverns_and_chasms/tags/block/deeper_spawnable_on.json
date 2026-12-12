@@ -2,6 +2,7 @@
   "values": [
     "minecraft:gravel",
     "#minecraft:base_stone_overworld",
-    "#c:ores"
+    "#c:ores",
+    "minecraft:packed_ice"
   ]
 }

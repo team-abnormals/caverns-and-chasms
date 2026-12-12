@@ -43,10 +43,10 @@ public class CCDeeperHats {
 		register(context, GRAINY, CCBlocks.GRAINY_CAVE_GROWTHS.get(), true, createConditions(context, CCBiomeTags.HAS_GRAINY_CAVE_GROWTHS, 1.0F, 0, false, false));
 		register(context, ZESTY, CCBlocks.ZESTY_CAVE_GROWTHS.get(), true, createConditions(context, CCBiomeTags.HAS_ZESTY_CAVE_GROWTHS, 1.0F, Integer.MAX_VALUE, false, false));
 
-		ResourceLocation iceCavesPool = CavernsAndChasms.location("ice_caves");
-		register(context, SNOW, Blocks.SNOW, true, createConditions(context, CCBiomeTags.HAS_ICE_DEEPER_HATS, iceCavesPool, 1.0F, Integer.MAX_VALUE, false, false, 5));
-		register(context, ICE_CRYSTAL, Blocks.ICE, false, createConditions(context, CCBiomeTags.HAS_ICE_DEEPER_HATS, iceCavesPool, 1.0F, Integer.MAX_VALUE, false, false, 3));
-		register(context, ICICLE, Blocks.PACKED_ICE, false, createConditions(context, CCBiomeTags.HAS_ICE_DEEPER_HATS, iceCavesPool, 1.0F, Integer.MAX_VALUE, false, false, 2));
+		// ResourceLocation iceCavesPool = CavernsAndChasms.location("ice_caves");
+		// register(context, SNOW, Blocks.SNOW, true, createConditions(context, CCBiomeTags.HAS_ICE_DEEPER_HATS, iceCavesPool, 1.0F, Integer.MAX_VALUE, false, false, 5));
+		// register(context, ICE_CRYSTAL, Blocks.ICE, false, createConditions(context, CCBiomeTags.HAS_ICE_DEEPER_HATS, iceCavesPool, 1.0F, Integer.MAX_VALUE, false, false, 3));
+		// register(context, ICICLE, Blocks.PACKED_ICE, false, createConditions(context, CCBiomeTags.HAS_ICE_DEEPER_HATS, iceCavesPool, 1.0F, Integer.MAX_VALUE, false, false, 2));
 	}
 
 	public static void register(BootstrapContext<DeeperHat> context, ResourceKey<DeeperHat> key, Block block, boolean spreadBlockOnExplosion, DeeperHatSpawnConditions conditions) {

@@ -181,7 +181,7 @@ public class CCBlockTagsProvider extends BlockTagsProvider {
 
 		this.tag(CCBlockTags.BRAZIERS).add(BRAZIER.get(), SOUL_BRAZIER.get(), ENDER_BRAZIER.get(), CUPRIC_BRAZIER.get());
 		this.tag(CCBlockTags.CUPRIC_FIRE_BASE_BLOCKS).addTag(Tags.Blocks.ORES_COPPER).addTag(Tags.Blocks.STORAGE_BLOCKS_RAW_COPPER).addTag(CCBlockTags.WAXABLE_COPPER_BLOCKS).addTag(CCBlockTags.WAXED_COPPER_BLOCKS);
-		this.tag(CCBlockTags.DEEPER_SPAWNABLE_ON).add(Blocks.GRAVEL).addTag(BlockTags.BASE_STONE_OVERWORLD).addTag(Tags.Blocks.ORES);
+		this.tag(CCBlockTags.DEEPER_SPAWNABLE_ON).add(Blocks.GRAVEL).addTag(BlockTags.BASE_STONE_OVERWORLD).addTag(Tags.Blocks.ORES).add(Blocks.PACKED_ICE);
 		this.tag(CCBlockTags.IGNORE_RAIL_PLACEMENT);
 		this.tag(CCBlockTags.SILVER_ORES).add(SILVER_ORE.get(), DEEPSLATE_SILVER_ORE.get(), SOUL_SILVER_ORE.get());
 		this.tag(CCBlockTags.TIN_ORES).add(TIN_ORE.get(), DEEPSLATE_TIN_ORE.get(), CYLINDRITE_TIN_ORE.get(), CASSITERITE_TIN_ORE.get());
