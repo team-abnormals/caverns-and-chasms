@@ -75,7 +75,6 @@ import java.util.function.Predicate;
 import java.util.function.Supplier;
 import java.util.function.ToIntFunction;
 
-import static com.teamabnormals.blueprint.core.util.item.CreativeModeTabContentsPopulator.Entry.ofID;
 import static net.minecraft.world.item.CreativeModeTabs.*;
 import static net.minecraft.world.item.crafting.Ingredient.of;
 

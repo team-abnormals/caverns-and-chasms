@@ -3,7 +3,6 @@ package com.teamabnormals.caverns_and_chasms.integration.vanillabackport;
 import com.blackgear.vanillabackport.common.registries.items.ModItems;
 import com.teamabnormals.caverns_and_chasms.core.CavernsAndChasms;
 import com.teamabnormals.caverns_and_chasms.core.data.server.CCRecipeProvider;
-import com.teamabnormals.caverns_and_chasms.core.other.CCConstants;
 import com.teamabnormals.caverns_and_chasms.core.other.tags.CCItemTags;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.data.PackOutput;
