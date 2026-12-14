@@ -10,6 +10,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
@@ -22,6 +23,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.portal.DimensionTransition;
 import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
 
 import javax.annotation.Nullable;
 
@@ -85,15 +87,13 @@ public class ThrownBejeweledPearl extends ThrowableItemProjectile {
 			this.level().addParticle(ParticleTypes.PORTAL, this.getX(), this.getY() + this.random.nextDouble() * 2.0D, this.getZ(), this.random.nextGaussian(), 0.0D, this.random.nextGaussian());
 		}
 
-		if (!this.level().isClientSide && !this.isRemoved()) {
+		if (this.level() instanceof ServerLevel serverLevel && !this.isRemoved()) {
 			Entity entity = this.getOwner();
 			if (entity != null) {
-				double d0 = entity.getX();
-				double d1 = entity.getY();
-				double d2 = entity.getZ();
+				;
+				this.playSound(serverLevel, entity.position());
 
-				if (entity instanceof ServerPlayer) {
-					ServerPlayer player = (ServerPlayer) entity;
+				if (entity instanceof ServerPlayer player) {
 					if (player.connection.getConnection().isConnected() && player.level() == this.level() && !player.isSleeping()) {
 						if (entity.isPassenger()) {
 							player.dismountTo(this.getX(), this.getY(), this.getZ());
@@ -110,8 +110,7 @@ public class ThrownBejeweledPearl extends ThrowableItemProjectile {
 					entity.fallDistance = 0.0F;
 				}
 
-				this.level().playSound(null, d0, d1, d2, CCSoundEvents.BEJEWELED_PEARL_TELEPORT.get(), SoundSource.PLAYERS, 1.0F, 1.0F);
-				entity.playSound(CCSoundEvents.BEJEWELED_PEARL_TELEPORT.get(), 1.0F, 1.0F);
+				this.playSound(serverLevel, this.position());
 			}
 
 			this.discard();
@@ -134,6 +133,10 @@ public class ThrownBejeweledPearl extends ThrowableItemProjectile {
 			}
 			super.tick();
 		}
+	}
+
+	private void playSound(Level level, Vec3 pos) {
+		level.playSound(null, pos.x, pos.y, pos.z, CCSoundEvents.BEJEWELED_PEARL_TELEPORT.get(), SoundSource.PLAYERS);
 	}
 
 	@Nullable
