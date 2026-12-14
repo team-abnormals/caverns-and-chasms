@@ -52,6 +52,10 @@ public interface WeatheringCopperItem {
 		entity.setItemSlot(slot, newItem);
 	}
 
+	static boolean isSameCopperItem(ItemStack first, ItemStack second) {
+		return first.getItem() instanceof WeatheringCopperItem && second.getItem() instanceof WeatheringCopperItem && ItemStack.isSameItemSameComponents(getFirst(first), getFirst(second));
+	}
+
 	default Optional<ItemStack> getNext(ItemStack stack) {
 		return getNext(stack.getItem()).map((nextItem) -> new ItemStack(Holder.direct(nextItem), stack.getCount(), stack.getComponentsPatch()));
 	}

@@ -8,6 +8,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.teamabnormals.caverns_and_chasms.common.entity.animal.rat.Rat;
+import com.teamabnormals.caverns_and_chasms.common.item.copper.WeatheringCopperItem;
 import com.teamabnormals.caverns_and_chasms.core.interfaces.RatHolder;
 import com.teamabnormals.caverns_and_chasms.core.other.CCCriteriaTriggers;
 import com.teamabnormals.caverns_and_chasms.core.other.tags.CCEntityTypeTags;
@@ -120,6 +121,11 @@ public abstract class LivingEntityMixin extends Entity implements RatHolder {
 		if (player.is(entity)) {
 			CCCriteriaTriggers.PLAYER_HURT_SELF.get().trigger(player, entity, source, f, f1, flag);
 		}
+	}
+
+	@WrapOperation(method = "onEquipItem", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;isSameItemSameComponents(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemStack;)Z"))
+	private boolean treatOxidationAsSameEquipment(ItemStack first, ItemStack second, Operation<Boolean> original) {
+		return original.call(first, second) || WeatheringCopperItem.isSameCopperItem(first, second);
 	}
 
 	@WrapOperation(method = "hurt", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;broadcastEntityEvent(Lnet/minecraft/world/entity/Entity;B)V"))

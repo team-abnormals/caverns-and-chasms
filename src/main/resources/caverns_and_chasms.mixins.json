@@ -12,6 +12,7 @@
     "DamageSourceMixin",
     "ExplosionMixin",
     "FurnaceFuelSlotMixin",
+    "LightningBoltMixin",
     "PlayerListMixin",
     "ServerGamePacketListenerImplMixin",
     "ServerLevelMixin",
@@ -70,6 +71,7 @@
     "client.HumanoidArmorLayerMixin",
     "client.ItemInHandRendererMixin",
     "client.LevelRendererMixin",
+    "client.MultiPlayerGameModeMixin",
     "client.SkullBlockRendererMixin"
   ],
   "injectors": {
