@@ -30,14 +30,21 @@ public class HoldPlateBlockEntity extends BlockEntity {
 				if (level.getGameTime() % 2 == 0) {
 					level.playSound(null, pos, CCSoundEvents.TIN_PRESSURE_PLATE_HOLD.get(), SoundSource.BLOCKS);
 				}
-			} else if (blockEntity.signal > 0) {
-				blockEntity.signalTimer = 0;
-				blockEntity.signal = 0;
 			}
 		}
 	}
 
 	public int getSignal() {
 		return this.signal;
+	}
+
+	public boolean resetSignal() {
+		if (this.signal == 0) {
+			return false;
+		}
+
+		this.signal = 0;
+		this.signalTimer = 0;
+		return true;
 	}
 }

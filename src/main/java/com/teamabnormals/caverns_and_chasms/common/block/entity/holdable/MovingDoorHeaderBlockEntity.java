@@ -129,8 +129,6 @@ public class MovingDoorHeaderBlockEntity extends MovingDoorBlockEntity implement
 	}
 
 	public static void tick(Level level, BlockPos thisPos, BlockState thisState, MovingDoorHeaderBlockEntity thisHeader) {
-		thisHeader.forceSyncVisuals = false;
-
 		if (level.isClientSide) {
 			thisHeader.setOldVisuals();
 			thisHeader.syncVisuals();
@@ -175,6 +173,24 @@ public class MovingDoorHeaderBlockEntity extends MovingDoorBlockEntity implement
 				}
 			}
 		}
+	}
+
+	public boolean shouldContinueTicking() {
+		List<MovingDoorHeaderBlockEntity> headers = this.getConnectedHeaders();
+		boolean shouldOpen = headers.stream().anyMatch(MovingDoorHeaderBlockEntity::shouldOpen);
+		return headers.stream().anyMatch(header -> header.holdTime > 0 || header.moveState != MoveState.NONE || (shouldOpen ? header.openness < 1.0D : header.openness > 0.0D));
+	}
+
+	public void scheduleTick() {
+		if (this.level != null && !this.level.isClientSide) {
+			MovingDoorHeaderBlockEntity firstHeader = this.getConnectedHeaders().get(0);
+			this.level.scheduleTick(firstHeader.worldPosition, firstHeader.getBlockState().getBlock(), 1);
+		}
+	}
+
+	@Override
+	public BlockPos getScheduledTickPos(Level level) {
+		return this.getConnectedHeaders().get(0).getBlockPos();
 	}
 
 	protected MoveState move(Level level, BlockPos thisPos, BlockState thisState, int doorsBelowCount, boolean shouldOpen) {
@@ -238,7 +254,6 @@ public class MovingDoorHeaderBlockEntity extends MovingDoorBlockEntity implement
 			mutable.move(belowDir);
 		}
 
-		level.sendBlockUpdated(thisPos, thisState, thisState, 3);
 	}
 
 	private void extend(Level level, BlockPos thisPos, BlockState thisState, int doorsBelowCount) {

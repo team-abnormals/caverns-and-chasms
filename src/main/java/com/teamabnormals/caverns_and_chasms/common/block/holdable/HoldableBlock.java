@@ -7,7 +7,7 @@ import net.minecraft.world.level.Level;
 public interface HoldableBlock {
 	default void setHeld(Level level, HoldableBlockEntity blockEntity) {
 		if (!level.isClientSide) {
-			blockEntity.setHeld();
+			blockEntity.setHeld(level);
 		} else if (this.shouldResetRightClickDelay()) {
 			Minecraft.getInstance().rightClickDelay = 0;
 		}

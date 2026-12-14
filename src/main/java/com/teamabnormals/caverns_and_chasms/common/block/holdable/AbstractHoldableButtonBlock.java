@@ -25,9 +25,10 @@ public abstract class AbstractHoldableButtonBlock extends ButtonBlock implements
 	public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
 		BlockEntity blockEntity = level.getBlockEntity(pos);
 		if (blockEntity instanceof AbstractHoldableBlockEntity holdable) {
-			this.setHeld(level, holdable);
 			if (!state.getValue(POWERED)) {
 				this.press(state, level, pos, player);
+			} else {
+				this.setHeld(level, holdable);
 			}
 			return InteractionResult.sidedSuccess(level.isClientSide);
 		}

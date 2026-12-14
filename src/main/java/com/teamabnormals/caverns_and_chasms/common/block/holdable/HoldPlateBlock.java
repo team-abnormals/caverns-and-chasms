@@ -2,16 +2,16 @@ package com.teamabnormals.caverns_and_chasms.common.block.holdable;
 
 import com.teamabnormals.caverns_and_chasms.common.block.entity.holdable.HoldPlateBlockEntity;
 import com.teamabnormals.caverns_and_chasms.core.other.tags.CCBlockTags;
-import com.teamabnormals.caverns_and_chasms.core.registry.CCBlockEntityTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.PressurePlateBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.entity.BlockEntityTicker;
-import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 
@@ -29,10 +29,24 @@ public class HoldPlateBlock extends PressurePlateBlock implements EntityBlock {
 		return new HoldPlateBlockEntity(pos, state);
 	}
 
-	@Nullable
 	@Override
-	public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> entityType) {
-		return HoldButtonBlock.createTickerHelper(entityType, CCBlockEntityTypes.HOLD_PRESSURE_PLATE.get(), HoldPlateBlockEntity::tick);
+	public void checkPressed(@Nullable Entity entity, Level level, BlockPos pos, BlockState state, int signalStrength) {
+		super.checkPressed(entity, level, pos, state, signalStrength);
+		if (!level.isClientSide && !state.getValue(POWERED) && level.getBlockState(pos).getValue(POWERED)) {
+			level.scheduleTick(pos, this, 1);
+		}
+	}
+
+	@Override
+	protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+		super.tick(state, level, pos, random);
+		BlockState currentState = level.getBlockState(pos);
+		if (currentState.getValue(POWERED) && level.getBlockEntity(pos) instanceof HoldPlateBlockEntity blockEntity) {
+			HoldPlateBlockEntity.tick(level, pos, currentState, blockEntity);
+			level.scheduleTick(pos, this, 1);
+		} else if (level.getBlockEntity(pos) instanceof HoldPlateBlockEntity blockEntity && blockEntity.resetSignal()) {
+			this.updateNeighbours(level, pos);
+		}
 	}
 
 	public static int getOutputSpeed(BlockState state) {

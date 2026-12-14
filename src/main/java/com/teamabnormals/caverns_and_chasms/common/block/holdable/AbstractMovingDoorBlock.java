@@ -11,6 +11,8 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.Direction.Axis;
 import net.minecraft.core.Direction.AxisDirection;
 import net.minecraft.core.Vec3i;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -106,6 +108,32 @@ public abstract class AbstractMovingDoorBlock extends BaseEntityBlock implements
 		}
 
 		return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+	}
+
+	@Override
+	public void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
+		super.onPlace(state, level, pos, oldState, movedByPiston);
+		if (this.isHeader && !level.isClientSide && !oldState.is(state.getBlock()) && level.hasNeighborSignal(pos) && level.getBlockEntity(pos) instanceof MovingDoorHeaderBlockEntity header) {
+			header.scheduleTick();
+		}
+	}
+
+	@Override
+	public void neighborChanged(BlockState state, Level level, BlockPos pos, Block neighborBlock, BlockPos neighborPos, boolean movedByPiston) {
+		super.neighborChanged(state, level, pos, neighborBlock, neighborPos, movedByPiston);
+		if (this.isHeader && !level.isClientSide && level.getBlockEntity(pos) instanceof MovingDoorHeaderBlockEntity header) {
+			header.scheduleTick();
+		}
+	}
+
+	@Override
+	public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+		if (this.isHeader && level.getBlockEntity(pos) instanceof MovingDoorHeaderBlockEntity header) {
+			MovingDoorHeaderBlockEntity.tick(level, pos, state, header);
+			if (header.shouldContinueTicking()) {
+				header.scheduleTick();
+			}
+		}
 	}
 
 	@Override

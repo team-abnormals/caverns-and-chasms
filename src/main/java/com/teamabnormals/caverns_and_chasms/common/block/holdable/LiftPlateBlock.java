@@ -1,7 +1,6 @@
 package com.teamabnormals.caverns_and_chasms.common.block.holdable;
 
 import com.teamabnormals.caverns_and_chasms.common.block.entity.holdable.LiftPlateBlockEntity;
-import com.teamabnormals.caverns_and_chasms.core.registry.CCBlockEntityTypes;
 import com.teamabnormals.caverns_and_chasms.core.registry.CCBlocks.CCProperties;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -15,8 +14,6 @@ import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.PressurePlateBlock;
 import net.minecraft.world.level.block.WeatheringCopper.WeatherState;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.entity.BlockEntityTicker;
-import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -45,12 +42,6 @@ public class LiftPlateBlock extends PressurePlateBlock implements EntityBlock {
 		return new LiftPlateBlockEntity(pos, state);
 	}
 
-	@Nullable
-	@Override
-	public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> entityType) {
-		return HoldButtonBlock.createTickerHelper(entityType, CCBlockEntityTypes.LIFT_PLATE.get(), LiftPlateBlockEntity::tick);
-	}
-
 	@Override
 	protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
 		return state.getValue(POWERED) ? PRESSED_AABB : AABB;
@@ -58,7 +49,12 @@ public class LiftPlateBlock extends PressurePlateBlock implements EntityBlock {
 
 	@Override
 	protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-		if (state.getValue(SIGNAL)) {
+		if (state.getValue(POWERED) && level.getBlockEntity(pos) instanceof LiftPlateBlockEntity blockEntity) {
+			LiftPlateBlockEntity.tick(level, pos, state, blockEntity);
+			if (level.getBlockState(pos).getValue(POWERED)) {
+				level.scheduleTick(pos, this, 1);
+			}
+		} else if (state.getValue(SIGNAL)) {
 			level.setBlock(pos, state.setValue(SIGNAL, false), 2);
 			this.updateNeighbours(level, pos);
 		}
@@ -83,6 +79,7 @@ public class LiftPlateBlock extends PressurePlateBlock implements EntityBlock {
 			level.setBlocksDirty(pos, state, newState);
 			level.playSound(null, pos, this.type.pressurePlateClickOn(), SoundSource.BLOCKS);
 			level.gameEvent(entity, GameEvent.BLOCK_ACTIVATE, pos);
+			level.scheduleTick(pos, this, 1);
 		}
 	}
 
@@ -95,7 +92,7 @@ public class LiftPlateBlock extends PressurePlateBlock implements EntityBlock {
 			level.setBlock(pos, newState, 2);
 			this.updateNeighbours(level, pos);
 			level.setBlocksDirty(pos, state, newState);
-			level.scheduleTick(new BlockPos(pos), this, this.ticksToStayPressed);
+			level.scheduleTick(pos, this, this.ticksToStayPressed);
 			level.playSound(null, pos, this.type.pressurePlateClickOff(), SoundSource.BLOCKS);
 			level.gameEvent(entity, GameEvent.BLOCK_DEACTIVATE, pos);
 		}

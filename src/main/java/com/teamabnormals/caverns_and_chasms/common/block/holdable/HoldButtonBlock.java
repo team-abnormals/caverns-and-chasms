@@ -1,15 +1,14 @@
 package com.teamabnormals.caverns_and_chasms.common.block.holdable;
 
 import com.teamabnormals.caverns_and_chasms.common.block.entity.holdable.HoldButtonBlockEntity;
-import com.teamabnormals.caverns_and_chasms.core.registry.CCBlockEntityTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.entity.BlockEntityTicker;
-import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 
@@ -27,15 +26,14 @@ public class HoldButtonBlock extends AbstractHoldableButtonBlock implements Enti
 		return new HoldButtonBlockEntity(pos, state);
 	}
 
-	@Nullable
 	@Override
-	public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> entityType) {
-		return createTickerHelper(entityType, CCBlockEntityTypes.HOLD_BUTTON.get(), HoldButtonBlockEntity::tick);
-	}
-
-	@Nullable
-	protected static <E extends BlockEntity, A extends BlockEntity> BlockEntityTicker<A> createTickerHelper(BlockEntityType<A> serverType, BlockEntityType<E> clientType, BlockEntityTicker<? super E> ticker) {
-		return clientType == serverType ? (BlockEntityTicker<A>) ticker : null;
+	public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+		if (state.getValue(POWERED) && level.getBlockEntity(pos) instanceof HoldButtonBlockEntity blockEntity) {
+			HoldButtonBlockEntity.tick(level, pos, state, blockEntity);
+			if (level.getBlockState(pos).getValue(POWERED)) {
+				level.scheduleTick(pos, this, 1);
+			}
+		}
 	}
 
 	@Override

@@ -5,6 +5,8 @@ import com.teamabnormals.caverns_and_chasms.common.block.entity.holdable.WinchBl
 import com.teamabnormals.caverns_and_chasms.core.registry.CCBlockEntityTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -56,7 +58,17 @@ public class WinchBlock extends BaseEntityBlock implements HoldableBlock {
 	@javax.annotation.Nullable
 	@Override
 	public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> entityType) {
-		return createTickerHelper(entityType, CCBlockEntityTypes.WINCH.get(), WinchBlockEntity::tick);
+		return level.isClientSide ? createTickerHelper(entityType, CCBlockEntityTypes.WINCH.get(), WinchBlockEntity::tick) : null;
+	}
+
+	@Override
+	public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+		if (level.getBlockEntity(pos) instanceof WinchBlockEntity winch) {
+			WinchBlockEntity.tick(level, pos, state, winch);
+			if (winch.shouldContinueTicking()) {
+				level.scheduleTick(pos, this, 1);
+			}
+		}
 	}
 
 	@Override
@@ -98,6 +110,14 @@ public class WinchBlock extends BaseEntityBlock implements HoldableBlock {
 		if (!isMoving && !state.is(newState.getBlock())) {
 			this.updateNeighbours(state, level, pos);
 			super.onRemove(state, level, pos, newState, isMoving);
+		}
+	}
+
+	@Override
+	public void neighborChanged(BlockState state, Level level, BlockPos pos, Block neighborBlock, BlockPos neighborPos, boolean movedByPiston) {
+		super.neighborChanged(state, level, pos, neighborBlock, neighborPos, movedByPiston);
+		if (!level.isClientSide && level.getBlockEntity(pos) instanceof WinchBlockEntity winch && winch.shouldContinueTicking()) {
+			level.scheduleTick(pos, this, 1);
 		}
 	}
 

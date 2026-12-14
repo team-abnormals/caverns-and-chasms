@@ -20,6 +20,7 @@ public class WinchBlockEntity extends AbstractHoldableBlockEntity {
 	private float visualRotationOld;
 	private float rewindSpeed;
 	private boolean forceRollBack;
+	private long lastHeldGameTime = Long.MIN_VALUE;
 
 	public WinchBlockEntity(BlockPos pos, BlockState state) {
 		super(CCBlockEntityTypes.WINCH.get(), pos, state);
@@ -66,10 +67,18 @@ public class WinchBlockEntity extends AbstractHoldableBlockEntity {
 
 	@Override
 	public void setHeld() {
-		if (this.holdTime <= 0) {
-			this.forceRollBack = this.isFullyPowered();
+		if (this.level != null && !this.level.isClientSide) {
+			long gameTime = this.level.getGameTime();
+			if (this.lastHeldGameTime == Long.MIN_VALUE || gameTime - this.lastHeldGameTime > 5L) {
+				this.forceRollBack = this.isFullyPowered();
+			}
+			this.lastHeldGameTime = gameTime;
 		}
 		super.setHeld();
+	}
+
+	public boolean shouldContinueTicking() {
+		return this.holdTime > 0 || this.rotation > 0.0F && (this.forceRollBack || shouldUnwind(this.level, this.worldPosition, this.getBlockState(), this));
 	}
 
 	public float getVisualRotation(float partialTick) {

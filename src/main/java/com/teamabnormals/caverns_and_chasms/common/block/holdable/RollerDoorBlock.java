@@ -68,6 +68,10 @@ public class RollerDoorBlock extends AbstractMovingDoorBlock {
 	@Nullable
 	@Override
 	public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> entityType) {
+		if (!level.isClientSide) {
+			return null;
+		}
+
 		if (this.isHeader()) {
 			return createTickerHelper(entityType, CCBlockEntityTypes.MOVING_DOOR_HEADER.get(), MovingDoorHeaderBlockEntity::tick);
 		} else {

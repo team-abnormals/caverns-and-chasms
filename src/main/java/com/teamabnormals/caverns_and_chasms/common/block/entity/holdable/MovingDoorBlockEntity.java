@@ -211,12 +211,11 @@ public class MovingDoorBlockEntity extends BlockEntity {
 		CompoundTag compound = this.saveWithoutMetadata(registries);
 		compound.putBoolean("UpdateTag", true);
 		compound.putBoolean("ForceSyncVisuals", this.forceSyncVisuals);
+		this.forceSyncVisuals = false;
 		return compound;
 	}
 
 	public static void tick(Level level, BlockPos pos, BlockState state, MovingDoorBlockEntity thisEntity) {
-		thisEntity.forceSyncVisuals = false;
-
 		if (level.isClientSide) {
 			thisEntity.setOldVisuals();
 			thisEntity.syncVisuals();
