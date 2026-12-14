@@ -52,6 +52,8 @@ public class CCBlockTagsProvider extends BlockTagsProvider {
 		this.tag(BlockTags.WALL_POST_OVERRIDE).add(CUPRIC_TORCH.get()).addTag(CCBlockTags.STANDING_SPARKLERS);
 		this.tag(BlockTags.PLANKS).add(AZALEA_PLANKS.get());
 		this.tag(BlockTags.LOGS_THAT_BURN).addTag(CCBlockTags.AZALEA_LOGS);
+		this.tag(Tags.Blocks.STRIPPED_LOGS).add(STRIPPED_AZALEA_LOG.get());
+		this.tag(Tags.Blocks.STRIPPED_WOODS).add(STRIPPED_AZALEA_WOOD.get());
 		this.tag(BlockTags.WOODEN_SLABS).add(AZALEA_SLAB.get());
 		this.tag(BlockTags.WOODEN_STAIRS).add(AZALEA_STAIRS.get());
 		this.tag(BlockTags.WOODEN_FENCES).add(AZALEA_FENCE.get());
@@ -60,6 +62,7 @@ public class CCBlockTagsProvider extends BlockTagsProvider {
 		this.tag(BlockTags.WOODEN_BUTTONS).add(AZALEA_BUTTON.get());
 		this.tag(BlockTags.WOODEN_PRESSURE_PLATES).add(AZALEA_PRESSURE_PLATE.get());
 		this.tag(BlockTags.FENCE_GATES).add(AZALEA_FENCE_GATE.get());
+		this.tag(Tags.Blocks.FENCE_GATES_WOODEN).add(AZALEA_FENCE_GATE.get());
 		this.tag(BlockTags.OVERWORLD_NATURAL_LOGS).add(AZALEA_LOG.get());
 		this.tag(BlockTags.STANDING_SIGNS).add(AZALEA_SIGNS.getFirst().get());
 		this.tag(BlockTags.WALL_SIGNS).add(AZALEA_SIGNS.getSecond().get());
@@ -312,11 +315,6 @@ public class CCBlockTagsProvider extends BlockTagsProvider {
 		this.tag(Tags.Blocks.ORE_RATES_SPARSE).add(SOUL_SILVER_ORE.get());
 		this.tag(Tags.Blocks.ORES_IN_GROUND_STONE).add(SILVER_ORE.get(), TIN_ORE.get(), SPINEL_ORE.get());
 		this.tag(Tags.Blocks.ORES_IN_GROUND_DEEPSLATE).add(DEEPSLATE_SILVER_ORE.get(), DEEPSLATE_TIN_ORE.get(), DEEPSLATE_SPINEL_ORE.get());
-		this.tag(Tags.Blocks.CHESTS_WOODEN).add(AZALEA_CHEST.get(), TRAPPED_AZALEA_CHEST.get());
-		this.tag(Tags.Blocks.CHESTS_TRAPPED).add(TRAPPED_AZALEA_CHEST.get());
-		this.tag(Tags.Blocks.FENCES_WOODEN).add(AZALEA_FENCE.get());
-		this.tag(Tags.Blocks.FENCE_GATES_WOODEN).add(AZALEA_FENCE_GATE.get());
-		this.tag(Tags.Blocks.BOOKSHELVES).add(AZALEA_BOOKSHELF.get());
 		this.tag(Tags.Blocks.STONES).add(SUGILITE.get(), CYLINDRITE.get(), CASSITERITE.get(), RHYOLITE.get(), SCHIST.get(), FRAGILE_STONE.get(), FRAGILE_DEEPSLATE.get());
 		this.tag(Tags.Blocks.GLASS_BLOCKS).add(FLOAT_GLASS.get(), FROSTED_GLASS.get(), ORNATE_GLASS.get());
 		this.tag(Tags.Blocks.GLASS_PANES).add(FLOAT_GLASS_PANE.get(), FROSTED_GLASS_PANE.get(), ORNATE_GLASS_PANE.get());

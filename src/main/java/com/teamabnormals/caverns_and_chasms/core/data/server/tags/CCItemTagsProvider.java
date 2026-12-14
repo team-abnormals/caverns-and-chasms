@@ -116,11 +116,6 @@ public class CCItemTagsProvider extends BlueprintItemTagsProvider {
 		this.copy(CCBlockTags.STORAGE_BLOCKS_WAXED_WEATHERED_COPPER, CCItemTags.STORAGE_BLOCKS_WAXED_WEATHERED_COPPER);
 		this.copy(CCBlockTags.STORAGE_BLOCKS_WAXED_OXIDIZED_COPPER, CCItemTags.STORAGE_BLOCKS_WAXED_OXIDIZED_COPPER);
 		this.copy(CCBlockTags.STORAGE_BLOCKS_ALL_COPPER, CCItemTags.STORAGE_BLOCKS_ALL_COPPER);
-		this.copy(Tags.Blocks.CHESTS_WOODEN, Tags.Items.CHESTS_WOODEN);
-		this.copy(Tags.Blocks.CHESTS_TRAPPED, Tags.Items.CHESTS_TRAPPED);
-		this.copy(Tags.Blocks.FENCES_WOODEN, Tags.Items.FENCES_WOODEN);
-		this.copy(Tags.Blocks.FENCE_GATES_WOODEN, Tags.Items.FENCE_GATES_WOODEN);
-		this.copy(Tags.Blocks.BOOKSHELVES, Tags.Items.BOOKSHELVES);
 		this.copy(Tags.Blocks.STONES, Tags.Items.STONES);
 		this.copy(Tags.Blocks.GLASS_BLOCKS, Tags.Items.GLASS_BLOCKS);
 		this.copy(Tags.Blocks.GLASS_PANES, Tags.Items.GLASS_PANES);
