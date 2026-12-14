@@ -25,6 +25,7 @@ public class CCBiomeTagsProvider extends BiomeTagsProvider {
 	public void addTags(Provider provider) {
 		this.tag(HAS_SPINEL_ORE).add(Biomes.LUSH_CAVES);
 		this.tag(HAS_SILVER_ORE).addTag(Tags.Biomes.IS_COLD_OVERWORLD).add(Biomes.OLD_GROWTH_SPRUCE_TAIGA, Biomes.WINDSWEPT_HILLS, Biomes.WINDSWEPT_GRAVELLY_HILLS, Biomes.WINDSWEPT_FOREST);
+		this.tag(HAS_GOLD_ORE).addTag(BiomeTags.IS_OVERWORLD).remove(HAS_SILVER_ORE);
 		this.tag(HAS_EXTRA_SILVER_ORE).add(Biomes.ICE_SPIKES);
 		this.tag(HAS_SOUL_SILVER_ORE).add(Biomes.SOUL_SAND_VALLEY);
 		this.tag(HAS_ROCKY_DIRT).addTag(BiomeTags.IS_OVERWORLD);

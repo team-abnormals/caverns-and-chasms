@@ -80,7 +80,6 @@ public class CavernsAndChasms {
 		CCRecipeSerializers.RECIPE_SERIALIZERS.register(bus);
 		CCRecipeTypes.RECIPE_TYPES.register(bus);
 		CCPlacementModifierTypes.PLACEMENT_MODIFIER_TYPES.register(bus);
-		CCBiomeModifierTypes.BIOME_MODIFIER_SERIALIZERS.register(bus);
 		CCMenuTypes.MENUS.register(bus);
 		CCInstruments.INSTRUMENTS.register(bus);
 		CCGameEvents.GAME_EVENTS.register(bus);

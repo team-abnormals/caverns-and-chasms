@@ -1,0 +1,8 @@
+{
+  "remove": [
+    "#caverns_and_chasms:has_feature/silver_ore"
+  ],
+  "values": [
+    "#minecraft:is_overworld"
+  ]
+}

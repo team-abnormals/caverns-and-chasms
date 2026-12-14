@@ -7,6 +7,7 @@ import net.minecraft.world.level.biome.Biome;
 
 public class CCBiomeTags {
 	public static final TagKey<Biome> HAS_SPINEL_ORE = biomeTag("has_feature/spinel_ore");
+	public static final TagKey<Biome> HAS_GOLD_ORE = biomeTag("has_feature/gold_ore");
 	public static final TagKey<Biome> HAS_SILVER_ORE = biomeTag("has_feature/silver_ore");
 	public static final TagKey<Biome> HAS_EXTRA_SILVER_ORE = biomeTag("has_feature/extra_silver_ore");
 	public static final TagKey<Biome> HAS_SOUL_SILVER_ORE = biomeTag("has_feature/soul_silver_ore");
