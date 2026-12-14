@@ -75,7 +75,7 @@ dependencies {
     implementation "com.teamabnormals:blueprint:${mc_version}-${blueprint}"
 
     implementation "com.teamabnormals:boatload:${mc_version}-${boatload}"
-    implementation "com.teamabnormals:clayworks:${mc_version}-${clayworks}"
+    datagenCompile "com.teamabnormals:clayworks:${mc_version}-${clayworks}"
     implementation "com.teamabnormals:gallery:${mc_version}-${gallery}"
     implementation "com.teamabnormals:woodworks:${mc_version}-${woodworks}"
 

@@ -1,3 +1,20 @@
-* Lots of bug fixes
-* More bug fixes
-* Fixed a bug
+- Added Azalea Shelf when Vanilla Backport is present
+- Added Copper, Silver, and Necromium Spears when Vanilla Backport is present
+- Added Copper, Silver, and Necromium Nautilus Armor when Vanilla Backport is present
+- Added Azalea Cabinet when Farmer's Delight is present
+- Made Deeper Hats data-driven
+  - This system is kind of janky and will be improved in the future
+- Added a tag for biomes Deepers can spawn in
+- Added a tag entity types that Rats can not attack
+- Added a config for Rat's max spawn height
+- Fixed some issues with TMT Minecarts
+- Fixed Tether Potions from other mods having broken names
+- Fixed a crash relating to Golden Milk Buckets
+- Fixed an issue when emptying a Golden Water Bucket into a waterlogged block
+- Fixed inaccurate loot pool injection for Cowls
+- Fixed armor trim advancement being broken
+- Fixed Forges generating a bit of Smooth Tuff
+- Fixed Endermen not being able to hold TMT
+- Fixed Aegis render type being inaccurate
+- Fixed Aegis allowing infinite pickup of deflected arrows
+- Updated Boatload, Gallery, and Woodworks support
