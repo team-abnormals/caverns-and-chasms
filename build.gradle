@@ -154,7 +154,7 @@ publishMods {
         announcementTitle = "<:curseforge:1428950488358850581> Download from CurseForge!"
         accessToken = providers.gradleProperty("CURSEFORGE_API_KEY")
         projectId = curseforge_id
-        projectSlug = mod_id
+        projectSlug = mod_id.replace('_', '-')
         minecraftVersions.add(mc_version)
         client = true
         server = true
