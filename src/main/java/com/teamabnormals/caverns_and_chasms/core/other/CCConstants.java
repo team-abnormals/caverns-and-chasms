@@ -9,10 +9,10 @@ public class CCConstants {
 
 	public static final ResourceLocation EUMUS_BRICK = ResourceLocation.fromNamespaceAndPath(ENDERGETIC, "eumus_brick");
 
-	public static final ResourceLocation COPPER_SPEAR = ResourceLocation.withDefaultNamespace("copper_spear");
+	public static final ResourceLocation STONE_SPEAR = ResourceLocation.withDefaultNamespace("stone_spear");
 	public static final ResourceLocation GOLDEN_SPEAR = ResourceLocation.withDefaultNamespace("golden_spear");
 	public static final ResourceLocation NETHERITE_SPEAR = ResourceLocation.withDefaultNamespace("netherite_spear");
-	public static final ResourceLocation COPPER_NAUTILUS_ARMOR = ResourceLocation.withDefaultNamespace("copper_nautilus_armor");
+	public static final ResourceLocation IRON_NAUTILUS_ARMOR = ResourceLocation.withDefaultNamespace("iron_nautilus_armor");
 	public static final ResourceLocation GOLDEN_NAUTILUS_ARMOR = ResourceLocation.withDefaultNamespace("golden_nautilus_armor");
 	public static final ResourceLocation NETHERITE_NAUTILUS_ARMOR = ResourceLocation.withDefaultNamespace("netherite_nautilus_armor");
 }
