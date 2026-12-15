@@ -8,6 +8,10 @@
     {
       "id": "farmersdelight:golden_knife",
       "required": false
+    },
+    {
+      "id": "minecraft:golden_spear",
+      "required": false
     }
   ]
 }

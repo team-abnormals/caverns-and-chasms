@@ -4,14 +4,10 @@ import com.teamabnormals.blueprint.core.util.TagUtil;
 import com.teamabnormals.caverns_and_chasms.core.CavernsAndChasms;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.level.block.Block;
 
 public class CCItemTags {
 	public static final TagKey<Item> IGNORE_RAIL_PLACEMENT = itemTag("ignore_rail_placement");
 	public static final TagKey<Item> CUPRIC_FIRE_BASE_BLOCKS = itemTag("cupric_fire_base_blocks");
-	public static final TagKey<Item> MAGIC_DAMAGE_ITEMS = itemTag("magic_damage_items");
-	public static final TagKey<Item> EXPERIENCE_BOOST_ITEMS = itemTag("experience_boost_items");
-	public static final TagKey<Item> SLOWNESS_INFLICTING_ITEMS = itemTag("slowness_inflicting_items");
 	public static final TagKey<Item> SILVER_ORES = itemTag("silver_ores");
 	public static final TagKey<Item> TIN_ORES = itemTag("tin_ores");
 	public static final TagKey<Item> SPINEL_ORES = itemTag("spinel_ores");
@@ -27,6 +23,12 @@ public class CCItemTags {
 	public static final TagKey<Item> TRIM_MODIFIERS = itemTag("trim_modifiers");
 	public static final TagKey<Item> SPARKLERS = itemTag("sparklers");
 	public static final TagKey<Item> CAVE_GROWTHS = itemTag("cave_growths");
+
+	public static final TagKey<Item> BOOSTS_MOVEMENT_SPEED = itemTag("boosts_movement_speed");
+	public static final TagKey<Item> BOOSTS_DAMAGE = itemTag("boosts_damage");
+	public static final TagKey<Item> BOOSTS_MAGIC_DAMAGE = itemTag("boosts_magic_damage");
+	public static final TagKey<Item> BOOSTS_EXPERIENCE_GAIN = itemTag("boosts_experience_gain");
+	public static final TagKey<Item> INFLICTS_SLOWNESS = itemTag("inflicts_slowness");
 
 	public static final TagKey<Item> GLARE_FOOD = itemTag("glare_food");
 	public static final TagKey<Item> RAT_FOOD = itemTag("rat_food");

@@ -33,7 +33,7 @@ public class CCTiers {
 		public static final DeferredHolder<ArmorMaterial, ArmorMaterial> OXIDIZED_COPPER = registerCopper("oxidized_copper", CCItemTags.STORAGE_BLOCKS_ALL_COPPER);
 
 		public static final DeferredHolder<ArmorMaterial, ArmorMaterial> SILVER = register("silver", defense(2, 4, 6, 2, 9), 17, CCSoundEvents.ARMOR_EQUIP_SILVER, 0.0F, 0.0F, () -> Ingredient.of(CCItemTags.INGOTS_SILVER));
-		public static final DeferredHolder<ArmorMaterial, ArmorMaterial> NECROMIUM = register("necromium", defense(3, 6, 8, 3, 12), 15, CCSoundEvents.ARMOR_EQUIP_NECROMIUM, 2.0F, 0.0F, () -> Ingredient.of(CCItemTags.INGOTS_NECROMIUM));
+		public static final DeferredHolder<ArmorMaterial, ArmorMaterial> NECROMIUM = register("necromium", defense(3, 6, 8, 3, 19), 15, CCSoundEvents.ARMOR_EQUIP_NECROMIUM, 2.0F, 0.0F, () -> Ingredient.of(CCItemTags.INGOTS_NECROMIUM));
 		public static final DeferredHolder<ArmorMaterial, ArmorMaterial> SANGUINE = register("sanguine", defense(2, 5, 7, 3, 7), 17, CCSoundEvents.ARMOR_EQUIP_SANGUINE, 1.0F, 0.0F, () -> Ingredient.of(CCItems.LIVING_FLESH.get()));
 
 		public static final DeferredHolder<ArmorMaterial, ArmorMaterial> COWL = register("cowl", defense(1, 2, 3, 1, 3), 15, CCSoundEvents.ARMOR_EQUIP_COWL, 0.0F, 0.0F, () -> Ingredient.of(Items.LEATHER), true);

@@ -1,0 +1,13 @@
+{
+  "values": [
+    "minecraft:golden_helmet",
+    "minecraft:golden_chestplate",
+    "minecraft:golden_leggings",
+    "minecraft:golden_boots",
+    "minecraft:golden_horse_armor",
+    {
+      "id": "minecraft:golden_nautilus_armor",
+      "required": false
+    }
+  ]
+}

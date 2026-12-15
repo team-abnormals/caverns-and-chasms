@@ -1,16 +1,13 @@
 package com.teamabnormals.caverns_and_chasms.integration.vanillabackport;
 
 import com.blackgear.vanillabackport.common.level.blocks.ShelfBlock;
-import com.blackgear.vanillabackport.common.level.items.NautilusArmorItem;
 import com.blackgear.vanillabackport.common.level.items.spear.SpearItem;
 import com.blackgear.vanillabackport.common.registries.blocks.ModBlockEntities;
 import com.teamabnormals.caverns_and_chasms.core.other.CCTiers.CCArmorMaterials;
 import com.teamabnormals.caverns_and_chasms.core.other.CCTiers.CCItemTiers;
 import com.teamabnormals.caverns_and_chasms.core.registry.CCBlocks;
 import com.teamabnormals.caverns_and_chasms.core.registry.CCBlocks.CCProperties;
-import com.teamabnormals.caverns_and_chasms.integration.vanillabackport.item.CopperSpearItem;
-import com.teamabnormals.caverns_and_chasms.integration.vanillabackport.item.WeatheringNautilusArmorItem;
-import com.teamabnormals.caverns_and_chasms.integration.vanillabackport.item.WeatheringSpearItem;
+import com.teamabnormals.caverns_and_chasms.integration.vanillabackport.item.*;
 import net.minecraft.core.Holder;
 import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.Item;
@@ -37,7 +34,7 @@ public class VBIntegration {
 	public static final Supplier<Item> SILVER_SPEAR = () -> new SpearItem(CCItemTiers.SILVER, 0.95F, 0.95F, 0.65F, 7.0F, 9.0F, 6.5F, 5.1F, 12.0F, 4.6F, new Item.Properties());
 	public static final Supplier<Item> NECROMIUM_SPEAR = () -> new SpearItem(Tiers.NETHERITE, 1.15F, 1.2F, 0.4F, 2.5F, 7.0F, 5.5F, 5.1F, 8.75F, 4.6F, new Item.Properties().fireResistant());
 
-	public static final Supplier<Item> COPPER_NAUTILUS_ARMOR = createCopperNautilusArmor(CCArmorMaterials.COPPER);
+	public static final Supplier<Item> COPPER_NAUTILUS_ARMOR = createCopperNautilusArmor(CCArmorMaterials.COPPER, WeatherState.UNAFFECTED);
 	public static final Supplier<Item> EXPOSED_COPPER_NAUTILUS_ARMOR = createCopperNautilusArmor(CCArmorMaterials.EXPOSED_COPPER, WeatherState.EXPOSED);
 	public static final Supplier<Item> WEATHERED_COPPER_NAUTILUS_ARMOR = createCopperNautilusArmor(CCArmorMaterials.WEATHERED_COPPER, WeatherState.WEATHERED);
 	public static final Supplier<Item> OXIDIZED_COPPER_NAUTILUS_ARMOR = createCopperNautilusArmor(CCArmorMaterials.OXIDIZED_COPPER, WeatherState.OXIDIZED);
@@ -45,8 +42,8 @@ public class VBIntegration {
 	public static final Supplier<Item> WAXED_EXPOSED_COPPER_NAUTILUS_ARMOR = createCopperNautilusArmor(CCArmorMaterials.EXPOSED_COPPER);
 	public static final Supplier<Item> WAXED_WEATHERED_COPPER_NAUTILUS_ARMOR = createCopperNautilusArmor(CCArmorMaterials.WEATHERED_COPPER);
 	public static final Supplier<Item> WAXED_OXIDIZED_COPPER_NAUTILUS_ARMOR = createCopperNautilusArmor(CCArmorMaterials.OXIDIZED_COPPER);
-	public static final Supplier<Item> SILVER_NAUTILUS_ARMOR = () -> new NautilusArmorItem(CCArmorMaterials.SILVER, new Properties().stacksTo(1));
-	public static final Supplier<Item> NECROMIUM_NAUTILUS_ARMOR = () -> new NautilusArmorItem(CCArmorMaterials.NECROMIUM, new Properties().stacksTo(1).fireResistant());
+	public static final Supplier<Item> SILVER_NAUTILUS_ARMOR = () -> new SilverNautilusArmorItem(CCArmorMaterials.SILVER, new Properties().stacksTo(1));
+	public static final Supplier<Item> NECROMIUM_NAUTILUS_ARMOR = () -> new NecromiumNautilusArmorItem(CCArmorMaterials.NECROMIUM, new Properties().stacksTo(1).fireResistant());
 
 	public static Supplier<Item> createCopperSpear() {
 		return () -> new CopperSpearItem(CCItemTiers.COPPER, new Item.Properties());
@@ -57,7 +54,7 @@ public class VBIntegration {
 	}
 
 	public static Supplier<Item> createCopperNautilusArmor(Holder<ArmorMaterial> material) {
-		return () -> new NautilusArmorItem(material, new Item.Properties().stacksTo(1));
+		return () -> new CopperNautilusArmorItem(material, new Item.Properties().stacksTo(1));
 	}
 
 	public static Supplier<Item> createCopperNautilusArmor(Holder<ArmorMaterial> material, WeatherState state) {

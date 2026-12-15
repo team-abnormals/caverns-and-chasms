@@ -372,6 +372,8 @@ public class CCItems {
 				.tab(COMBAT)
 				.addItemsAfter(of(Items.STONE_SWORD), COPPER_SWORD)
 				.addItemsAfter(of(Items.STONE_AXE), COPPER_AXE)
+				.addItemsAfter(ofID(CCConstants.COPPER_NAUTILUS_ARMOR), COPPER_NAUTILUS_ARMOR)
+				.addItemsAfter(ofID(CCConstants.COPPER_SPEAR), COPPER_SPEAR)
 				.addItemsAfter(of(Items.LEATHER_BOOTS), COPPER_HELMET, COPPER_CHESTPLATE, COPPER_LEGGINGS, COPPER_BOOTS)
 				.addItemsAfter(of(Items.LEATHER_HORSE_ARMOR), COPPER_HORSE_ARMOR)
 				.addItemsAfter(of(Items.GOLDEN_SWORD), SILVER_SWORD)

@@ -4,9 +4,11 @@
 - Added Azalea Cabinet when Farmer's Delight is present
 - Made Deeper Hats data-driven
   - This system is kind of janky and will be improved in the future
+- Reworked holdable code and improved performance on them (most notable on Dimmers)
 - Added a tag for biomes Deepers can spawn in
 - Added a tag entity types that Rats can not attack
 - Added a config for Rat's max spawn height
+- Fixed experience boost attribute not working properly
 - Fixed some issues with TMT Minecarts
 - Fixed Tether Potions from other mods having broken names
 - Fixed a crash relating to Golden Milk Buckets
@@ -17,4 +19,7 @@
 - Fixed Endermen not being able to hold TMT
 - Fixed Aegis render type being inaccurate
 - Fixed Aegis allowing infinite pickup of deflected arrows
+- Fixed oxidized Lightning Rods not being cleaned properly when struck by Lightning
+- Fixed breaking progress resetting when Copper tools oxidize
+- Fixed Copper armor playing the equip sound again when oxidizing
 - Updated Boatload, Gallery, and Woodworks support

@@ -5,9 +5,7 @@
     "caverns_and_chasms:silver_axe",
     "caverns_and_chasms:silver_shovel",
     "caverns_and_chasms:silver_hoe",
-    {
-      "id": "abnormals_delight:silver_knife",
-      "required": false
-    }
+    "caverns_and_chasms:silver_knife",
+    "caverns_and_chasms:silver_spear"
   ]
 }

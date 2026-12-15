@@ -24,6 +24,8 @@ public class NetheriteHorseArmorItem extends AnimalArmorItem {
 		ItemAttributeModifiers modifiers = super.getDefaultAttributeModifiers(stack);
 		EquipmentSlotGroup slot = EquipmentSlotGroup.bySlot(type.getSlot());
 		ResourceLocation name = ResourceLocation.withDefaultNamespace("armor." + type.getName());
+		modifiers = modifiers.withModifierAdded(Attributes.ARMOR, new AttributeModifier(name, 19, AttributeModifier.Operation.ADD_VALUE), slot);
+		modifiers = modifiers.withModifierAdded(Attributes.ARMOR_TOUGHNESS, new AttributeModifier(name, this.material.value().toughness(), AttributeModifier.Operation.ADD_VALUE), slot);
 		modifiers = modifiers.withModifierAdded(Attributes.KNOCKBACK_RESISTANCE, new AttributeModifier(name, 0.4F, Operation.ADD_VALUE), slot);
 		return modifiers;
 	}

@@ -766,24 +766,24 @@ public class CCEvents {
 			EquipmentSlotGroup group = EquipmentSlotGroup.bySlot(slot);
 			ResourceLocation name = CavernsAndChasms.location("armor." + group.name().toLowerCase(Locale.ROOT));
 
-			if (CCConfig.COMMON.chainmailArmorIncreasesDamage.get() && (stack.is(Items.CHAINMAIL_HELMET) || stack.is(Items.CHAINMAIL_BOOTS) || stack.is(Items.CHAINMAIL_CHESTPLATE) || stack.is(Items.CHAINMAIL_LEGGINGS))) {
+			if (CCConfig.COMMON.chainmailArmorIncreasesDamage.get() && stack.is(CCItemTags.BOOSTS_DAMAGE)) {
 				event.addModifier(Attributes.ATTACK_DAMAGE, new AttributeModifier(name, 1.0D, Operation.ADD_VALUE), group);
 			}
 
-			if (CCConfig.COMMON.goldenArmorIncreasesSpeed.get() && (stack.is(Items.GOLDEN_HELMET) || stack.is(Items.GOLDEN_BOOTS) || (stack.is(Items.GOLDEN_CHESTPLATE) || stack.is(Items.GOLDEN_HORSE_ARMOR)) || stack.is(Items.GOLDEN_LEGGINGS))) {
+			if (CCConfig.COMMON.goldenArmorIncreasesSpeed.get() && stack.is(CCItemTags.BOOSTS_MOVEMENT_SPEED)) {
 				event.addModifier(Attributes.MOVEMENT_SPEED, new AttributeModifier(name, 0.1D, Operation.ADD_MULTIPLIED_BASE), group);
 			}
 
-			if (stack.is(CCItemTags.EXPERIENCE_BOOST_ITEMS)) {
-				event.addModifier(CCAttributes.EXPERIENCE_BOOST, new AttributeModifier(name, 0.75D, Operation.ADD_MULTIPLIED_BASE), group);
+			if (stack.is(CCItemTags.BOOSTS_EXPERIENCE_GAIN)) {
+				event.addModifier(CCAttributes.EXPERIENCE_BOOST, new AttributeModifier(name, 0.75D, Operation.ADD_VALUE), group);
 			}
 
-			if (stack.is(CCItemTags.MAGIC_DAMAGE_ITEMS)) {
+			if (stack.is(CCItemTags.BOOSTS_MAGIC_DAMAGE)) {
 				float damage = stack.getItem() instanceof AxeItem || stack.getItem() instanceof SwordItem ? 4.0F : 2.0F;
 				event.addModifier(CCAttributes.MAGIC_DAMAGE, new AttributeModifier(name, damage, Operation.ADD_VALUE), group);
 			}
 
-			if (stack.is(CCItemTags.SLOWNESS_INFLICTING_ITEMS)) {
+			if (stack.is(CCItemTags.INFLICTS_SLOWNESS)) {
 				event.addModifier(CCAttributes.SLOWNESS_INFLICTION, new AttributeModifier(name, 1.0F, Operation.ADD_VALUE), group);
 			}
 		}

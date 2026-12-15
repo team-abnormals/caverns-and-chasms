@@ -4,7 +4,6 @@ import com.teamabnormals.blueprint.core.data.server.tags.BlueprintItemTagsProvid
 import com.teamabnormals.blueprint.core.other.tags.BlueprintBlockTags;
 import com.teamabnormals.blueprint.core.other.tags.BlueprintItemTags;
 import com.teamabnormals.caverns_and_chasms.core.CavernsAndChasms;
-import com.teamabnormals.caverns_and_chasms.core.other.tags.CCBiomeTags;
 import com.teamabnormals.caverns_and_chasms.core.other.tags.CCBlockTags;
 import com.teamabnormals.caverns_and_chasms.core.other.tags.CCItemTags;
 import com.teamabnormals.caverns_and_chasms.core.registry.CCBlocks;
@@ -74,9 +73,11 @@ public class CCItemTagsProvider extends BlueprintItemTagsProvider {
 		this.copy(CCBlockTags.CAVE_GROWTHS, CCItemTags.CAVE_GROWTHS);
 		this.tag(CCItemTags.COPPER_INGOTS).addTag(Tags.Items.INGOTS_COPPER).addTag(CCItemTags.INGOTS_EXPOSED_COPPER).addTag(CCItemTags.INGOTS_WEATHERED_COPPER).addTag(CCItemTags.INGOTS_OXIDIZED_COPPER);
 		this.tag(CCItemTags.CUPRIC_FIRE_BASE_BLOCKS).addTag(CCItemTags.COPPER_INGOTS).addTag(Tags.Items.RAW_MATERIALS_COPPER);
-		this.tag(CCItemTags.MAGIC_DAMAGE_ITEMS).add(SILVER_SWORD.get(), SILVER_PICKAXE.get(), SILVER_AXE.get(), SILVER_SHOVEL.get(), SILVER_HOE.get()).addOptional(ResourceLocation.fromNamespaceAndPath("abnormals_delight", "silver_knife"));
-		this.tag(CCItemTags.EXPERIENCE_BOOST_ITEMS).add(Items.GOLDEN_SWORD, Items.GOLDEN_PICKAXE, Items.GOLDEN_AXE, Items.GOLDEN_SHOVEL, Items.GOLDEN_HOE).addOptional(ResourceLocation.fromNamespaceAndPath("farmersdelight", "golden_knife"));
-		this.tag(CCItemTags.SLOWNESS_INFLICTING_ITEMS).add(NECROMIUM_SWORD.get(), NECROMIUM_PICKAXE.get(), NECROMIUM_AXE.get(), NECROMIUM_SHOVEL.get(), NECROMIUM_HOE.get()).addOptional(ResourceLocation.fromNamespaceAndPath("abnormals_delight", "necromium_knife"));
+		this.tag(CCItemTags.BOOSTS_DAMAGE).add(Items.CHAINMAIL_HELMET, Items.CHAINMAIL_CHESTPLATE, Items.CHAINMAIL_LEGGINGS, Items.CHAINMAIL_BOOTS);
+		this.tag(CCItemTags.BOOSTS_MOVEMENT_SPEED).add(Items.GOLDEN_HELMET, Items.GOLDEN_CHESTPLATE, Items.GOLDEN_LEGGINGS, Items.GOLDEN_BOOTS, Items.GOLDEN_HORSE_ARMOR).addOptional(ResourceLocation.withDefaultNamespace("golden_nautilus_armor"));
+		this.tag(CCItemTags.BOOSTS_MAGIC_DAMAGE).add(SILVER_SWORD.get(), SILVER_PICKAXE.get(), SILVER_AXE.get(), SILVER_SHOVEL.get(), SILVER_HOE.get(), SILVER_KNIFE.get(), SILVER_SPEAR.get());
+		this.tag(CCItemTags.BOOSTS_EXPERIENCE_GAIN).add(Items.GOLDEN_SWORD, Items.GOLDEN_PICKAXE, Items.GOLDEN_AXE, Items.GOLDEN_SHOVEL, Items.GOLDEN_HOE).addOptional(ResourceLocation.fromNamespaceAndPath("farmersdelight", "golden_knife")).addOptional(ResourceLocation.withDefaultNamespace("golden_spear"));
+		this.tag(CCItemTags.INFLICTS_SLOWNESS).add(NECROMIUM_SWORD.get(), NECROMIUM_PICKAXE.get(), NECROMIUM_AXE.get(), NECROMIUM_SHOVEL.get(), NECROMIUM_HOE.get(), NECROMIUM_KNIFE.get(), NECROMIUM_SPEAR.get());
 		this.tag(CCItemTags.IGNORE_RAIL_PLACEMENT).addOptional(ResourceLocation.fromNamespaceAndPath("create", "cart_assembler"));
 		this.tag(CCItemTags.GLARE_FOOD).add(Items.GLOW_BERRIES);
 		this.tag(CCItemTags.RAT_FOOD).add(Items.ROTTEN_FLESH);
