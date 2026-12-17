@@ -7,6 +7,7 @@ public class CCConstants {
 
 	public static final ResourceLocation MUD_BALL = ResourceLocation.fromNamespaceAndPath("environmental", "mud_ball");
 
+	public static final ResourceLocation RESIN_BRICK = ResourceLocation.withDefaultNamespace("resin_brick");
 	public static final ResourceLocation EUMUS_BRICK = ResourceLocation.fromNamespaceAndPath(ENDERGETIC, "eumus_brick");
 
 	public static final ResourceLocation STONE_SPEAR = ResourceLocation.withDefaultNamespace("stone_spear");

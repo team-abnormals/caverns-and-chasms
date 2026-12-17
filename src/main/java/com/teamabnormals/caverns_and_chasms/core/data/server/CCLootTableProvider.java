@@ -3,11 +3,7 @@ package com.teamabnormals.caverns_and_chasms.core.data.server;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
 import com.teamabnormals.caverns_and_chasms.common.advancement.CopperGolemPredicate;
-import com.teamabnormals.caverns_and_chasms.common.block.CoalBlock;
-import com.teamabnormals.caverns_and_chasms.common.block.IngotBlock;
-import com.teamabnormals.caverns_and_chasms.common.block.IngotLayer;
-import com.teamabnormals.caverns_and_chasms.common.block.TmtBlock;
-import com.teamabnormals.caverns_and_chasms.core.CavernsAndChasms;
+import com.teamabnormals.caverns_and_chasms.common.block.*;
 import com.teamabnormals.caverns_and_chasms.core.other.CCLootTables;
 import com.teamabnormals.caverns_and_chasms.core.registry.CCBlocks;
 import com.teamabnormals.caverns_and_chasms.core.registry.CCDataComponents;
@@ -20,7 +16,6 @@ import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.core.HolderLookup.RegistryLookup;
 import net.minecraft.core.WritableRegistry;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.BlockFamily;
 import net.minecraft.data.BlockFamily.Variant;
@@ -42,7 +37,7 @@ import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.ItemLike;
-import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.storage.loot.*;
 import net.minecraft.world.level.storage.loot.LootContext.EntityTarget;
 import net.minecraft.world.level.storage.loot.entries.*;
@@ -52,11 +47,14 @@ import net.minecraft.world.level.storage.loot.predicates.*;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.minecraft.world.level.storage.loot.providers.number.NumberProvider;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
+import net.neoforged.neoforge.registries.DeferredHolder;
 
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.BiConsumer;
+import java.util.function.Function;
+import java.util.function.Predicate;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -68,11 +66,11 @@ public class CCLootTableProvider extends LootTableProvider {
 
 	public CCLootTableProvider(PackOutput output, CompletableFuture<Provider> provider) {
 		super(output, BuiltInLootTables.all(), ImmutableList.of(
-				new LootTableProvider.SubProviderEntry(CCBlockLoot::new, LootContextParamSets.BLOCK),
-				new LootTableProvider.SubProviderEntry(CCEntityLoot::new, LootContextParamSets.ENTITY),
-				new LootTableProvider.SubProviderEntry(CCChestLoot::new, LootContextParamSets.CHEST),
-				new LootTableProvider.SubProviderEntry(CCArchaeologyLoot::new, LootContextParamSets.ARCHAEOLOGY),
-				new LootTableProvider.SubProviderEntry(CCGiftLoot::new, LootContextParamSets.GIFT)
+				new SubProviderEntry(CCBlockLoot::new, LootContextParamSets.BLOCK),
+				new SubProviderEntry(CCEntityLoot::new, LootContextParamSets.ENTITY),
+				new SubProviderEntry(CCChestLoot::new, LootContextParamSets.CHEST),
+				new SubProviderEntry(CCArchaeologyLoot::new, LootContextParamSets.ARCHAEOLOGY),
+				new SubProviderEntry(CCGiftLoot::new, LootContextParamSets.GIFT)
 		), provider);
 	}
 
@@ -119,79 +117,40 @@ public class CCLootTableProvider extends LootTableProvider {
 					applyExplosionCondition(ROCKY_DIRT.get(), LootItem.lootTableItem(ROCKY_DIRT.get()))))));
 			this.add(FLINT_BLOCK.get(), (block -> createSilkTouchDispatchTable(block, applyExplosionDecay(block, LootItem.lootTableItem(Items.FLINT)).apply(SetItemCountFunction.setCount(UniformGenerator.between(2.0F, 3.0F))))));
 			this.dropSelf(CHARCOAL_BLOCK.get());
-			this.add(COAL.get(), this::createCoalDrops);
-			this.add(CHARCOAL.get(), this::createCoalDrops);
 
-			this.add(COPPER_INGOT.get(), this::createIngotDrops);
-			this.add(EXPOSED_COPPER_INGOT.get(), this::createIngotDrops);
-			this.add(WEATHERED_COPPER_INGOT.get(), this::createIngotDrops);
-			this.add(OXIDIZED_COPPER_INGOT.get(), this::createIngotDrops);
-			this.add(WAXED_COPPER_INGOT.get(), this::createIngotDrops);
-			this.add(WAXED_EXPOSED_COPPER_INGOT.get(), this::createIngotDrops);
-			this.add(WAXED_WEATHERED_COPPER_INGOT.get(), this::createIngotDrops);
-			this.add(WAXED_OXIDIZED_COPPER_INGOT.get(), this::createIngotDrops);
+			this.add(CoalBlock.class, this::createCoalDrops);
+			this.add(IngotBlock.class, this::createIngotDrops);
+			this.add(ToolboxBlock.class, this::createToolboxDrops);
+			this.add(CaveGrowthsBlock.class, BlockLootSubProvider::createShearsOnlyDrop);
+			this.add(FlowerPotBlock.class, pot -> this.createPotFlowerItemTable(pot.getPotted()));
 
-			this.add(IRON_INGOT.get(), this::createIngotDrops);
-			this.add(GOLD_INGOT.get(), this::createIngotDrops);
-			this.add(NETHERITE_INGOT.get(), this::createIngotDrops);
-			this.add(SILVER_INGOT.get(), this::createIngotDrops);
-			this.add(TIN_INGOT.get(), this::createIngotDrops);
-			this.add(NECROMIUM_INGOT.get(), this::createIngotDrops);
-
-			this.add(BRICK.get(), this::createIngotDrops);
-			this.add(NETHER_BRICK.get(), this::createIngotDrops);
-			this.add(EUMUS_BRICK.get(), this::createIngotDrops);
+			this.add(FlowerBlock.class, this::createSingleItemTable);
+			this.add(SkullBlock.class, this::createSingleItemTable);
+			this.add(SparklerBlock.class, this::createSingleItemTable);
+			this.add(FloodlightBlock.class, this::createSingleItemTable);
+			this.add(BaseRailBlock.class, this::createSingleItemTable);
+			this.add(BrazierBlock.class, this::createSingleItemTable);
+			this.add(LightningRodBlock.class, this::createSingleItemTable);
+			this.add(ButtonBlock.class, this::createSingleItemTable);
+			this.add(BasePressurePlateBlock.class, this::createSingleItemTable);
+			this.add(IronBarsBlock.class, this::createSingleItemTable);
+			this.add(LanternBlock.class, this::createSingleItemTable);
+			this.add(ChainBlock.class, this::createSingleItemTable);
 
 			this.dropSelf(ROTTEN_FLESH_BLOCK.get());
-
 			this.dropSelf(GUNPOWDER_BLOCK.get());
 
-			this.dropSelf(SPARKLER.getFirst().get());
-			this.dropSelf(WHITE_SPARKLER.getFirst().get());
-			this.dropSelf(ORANGE_SPARKLER.getFirst().get());
-			this.dropSelf(MAGENTA_SPARKLER.getFirst().get());
-			this.dropSelf(LIGHT_BLUE_SPARKLER.getFirst().get());
-			this.dropSelf(YELLOW_SPARKLER.getFirst().get());
-			this.dropSelf(LIME_SPARKLER.getFirst().get());
-			this.dropSelf(PINK_SPARKLER.getFirst().get());
-			this.dropSelf(GRAY_SPARKLER.getFirst().get());
-			this.dropSelf(LIGHT_GRAY_SPARKLER.getFirst().get());
-			this.dropSelf(CYAN_SPARKLER.getFirst().get());
-			this.dropSelf(PURPLE_SPARKLER.getFirst().get());
-			this.dropSelf(BLUE_SPARKLER.getFirst().get());
-			this.dropSelf(BROWN_SPARKLER.getFirst().get());
-			this.dropSelf(GREEN_SPARKLER.getFirst().get());
-			this.dropSelf(RED_SPARKLER.getFirst().get());
-			this.dropSelf(BLACK_SPARKLER.getFirst().get());
-
 			this.dropSelf(NECROMIUM_BLOCK.get());
-			this.dropSelf(DEEPER_HEAD.get());
-			this.dropSelf(EVENDEEPER_HEAD.get());
-			this.dropSelf(PEEPER_HEAD.get());
-			this.dropSelf(MIME_HEAD.get());
 
 			this.dropSelf(SILVER_BLOCK.get());
 			this.dropSelf(RAW_SILVER_BLOCK.get());
-			this.dropSelf(MEDIUM_WEIGHTED_PRESSURE_PLATE.get());
-			this.dropSelf(SILVER_BARS.get());
-			this.dropSelf(SILVER_CHAIN.get());
-			this.dropSelf(BRAZIER.get());
-			this.dropSelf(SOUL_BRAZIER.get());
-			this.dropSelf(ENDER_BRAZIER.get());
-			this.dropSelf(CUPRIC_BRAZIER.get());
 
 			this.dropSelf(TIN_BLOCK.get());
 			this.dropSelf(RAW_TIN_BLOCK.get());
-			this.dropSelf(TIN_BARS.get());
-			this.dropSelf(TIN_CHAIN.get());
 			this.dropSelf(TIN_BULB.get());
 			this.dropSelf(FLOAT_GLASS.get());
-			this.dropSelf(FLOAT_GLASS_PANE.get());
 			this.dropSelf(FROSTED_GLASS.get());
-			this.dropSelf(FROSTED_GLASS_PANE.get());
 
-			this.dropSelf(HOLD_PRESSURE_PLATE.get());
-			this.dropSelf(HOLD_BUTTON.get());
 			this.dropSelf(WINCH.get());
 			this.dropSelf(DIMMER.get());
 			this.dropOther(WALL_DIMMER.get(), DIMMER.get());
@@ -203,19 +162,6 @@ public class CCLootTableProvider extends LootTableProvider {
 
 			this.add(ROLLER_DOOR.get(), noDrop());
 			this.add(ROLLER_DOOR_HEADER.get(), noDrop());
-
-			this.dropSelf(COPPER_RAIL.get());
-			this.dropSelf(EXPOSED_COPPER_RAIL.get());
-			this.dropSelf(WEATHERED_COPPER_RAIL.get());
-			this.dropSelf(OXIDIZED_COPPER_RAIL.get());
-			this.dropSelf(WAXED_COPPER_RAIL.get());
-			this.dropSelf(WAXED_EXPOSED_COPPER_RAIL.get());
-			this.dropSelf(WAXED_WEATHERED_COPPER_RAIL.get());
-			this.dropSelf(WAXED_OXIDIZED_COPPER_RAIL.get());
-
-			this.dropSelf(HALT_RAIL.get());
-			this.dropSelf(SPIKED_RAIL.get());
-			this.dropSelf(SLAUGHTER_RAIL.get());
 
 			this.dropSelf(RESISTOR.get());
 			this.dropSelf(REFRACTOR.get());
@@ -232,79 +178,6 @@ public class CCLootTableProvider extends LootTableProvider {
 			this.add(ATONING_TABLE.get(), this::createNameableBlockEntityTable);
 
 			this.dropSelf(LAVA_LAMP.get());
-			this.dropSelf(GOLDEN_BARS.get());
-			this.dropSelf(GOLDEN_CHAIN.get());
-
-			this.dropSelf(FLOODLIGHT.get());
-			this.dropSelf(EXPOSED_FLOODLIGHT.get());
-			this.dropSelf(WEATHERED_FLOODLIGHT.get());
-			this.dropSelf(OXIDIZED_FLOODLIGHT.get());
-			this.dropSelf(WAXED_FLOODLIGHT.get());
-			this.dropSelf(WAXED_EXPOSED_FLOODLIGHT.get());
-			this.dropSelf(WAXED_WEATHERED_FLOODLIGHT.get());
-			this.dropSelf(WAXED_OXIDIZED_FLOODLIGHT.get());
-
-			this.add(TOOLBOX.get(), this::createToolboxDrop);
-			this.add(EXPOSED_TOOLBOX.get(), this::createToolboxDrop);
-			this.add(WEATHERED_TOOLBOX.get(), this::createToolboxDrop);
-			this.add(OXIDIZED_TOOLBOX.get(), this::createToolboxDrop);
-			this.add(WAXED_TOOLBOX.get(), this::createToolboxDrop);
-			this.add(WAXED_EXPOSED_TOOLBOX.get(), this::createToolboxDrop);
-			this.add(WAXED_WEATHERED_TOOLBOX.get(), this::createToolboxDrop);
-			this.add(WAXED_OXIDIZED_TOOLBOX.get(), this::createToolboxDrop);
-
-			this.dropSelf(COPPER_BARS.get());
-			this.dropSelf(EXPOSED_COPPER_BARS.get());
-			this.dropSelf(WEATHERED_COPPER_BARS.get());
-			this.dropSelf(OXIDIZED_COPPER_BARS.get());
-			this.dropSelf(WAXED_COPPER_BARS.get());
-			this.dropSelf(WAXED_EXPOSED_COPPER_BARS.get());
-			this.dropSelf(WAXED_WEATHERED_COPPER_BARS.get());
-			this.dropSelf(WAXED_OXIDIZED_COPPER_BARS.get());
-
-			this.dropSelf(LIFT_BUTTON.get());
-			this.dropSelf(EXPOSED_LIFT_BUTTON.get());
-			this.dropSelf(WEATHERED_LIFT_BUTTON.get());
-			this.dropSelf(OXIDIZED_LIFT_BUTTON.get());
-			this.dropSelf(WAXED_LIFT_BUTTON.get());
-			this.dropSelf(WAXED_EXPOSED_LIFT_BUTTON.get());
-			this.dropSelf(WAXED_WEATHERED_LIFT_BUTTON.get());
-			this.dropSelf(WAXED_OXIDIZED_LIFT_BUTTON.get());
-
-			this.dropSelf(LIFT_PRESSURE_PLATE.get());
-			this.dropSelf(EXPOSED_LIFT_PRESSURE_PLATE.get());
-			this.dropSelf(WEATHERED_LIFT_PRESSURE_PLATE.get());
-			this.dropSelf(OXIDIZED_LIFT_PRESSURE_PLATE.get());
-			this.dropSelf(WAXED_LIFT_PRESSURE_PLATE.get());
-			this.dropSelf(WAXED_EXPOSED_LIFT_PRESSURE_PLATE.get());
-			this.dropSelf(WAXED_WEATHERED_LIFT_PRESSURE_PLATE.get());
-			this.dropSelf(WAXED_OXIDIZED_LIFT_PRESSURE_PLATE.get());
-
-			this.dropSelf(EXPOSED_LIGHTNING_ROD.get());
-			this.dropSelf(WEATHERED_LIGHTNING_ROD.get());
-			this.dropSelf(OXIDIZED_LIGHTNING_ROD.get());
-			this.dropSelf(WAXED_LIGHTNING_ROD.get());
-			this.dropSelf(WAXED_EXPOSED_LIGHTNING_ROD.get());
-			this.dropSelf(WAXED_WEATHERED_LIGHTNING_ROD.get());
-			this.dropSelf(WAXED_OXIDIZED_LIGHTNING_ROD.get());
-
-			this.dropSelf(COPPER_CHAIN.get());
-			this.dropSelf(EXPOSED_COPPER_CHAIN.get());
-			this.dropSelf(WEATHERED_COPPER_CHAIN.get());
-			this.dropSelf(OXIDIZED_COPPER_CHAIN.get());
-			this.dropSelf(WAXED_COPPER_CHAIN.get());
-			this.dropSelf(WAXED_EXPOSED_COPPER_CHAIN.get());
-			this.dropSelf(WAXED_WEATHERED_COPPER_CHAIN.get());
-			this.dropSelf(WAXED_OXIDIZED_COPPER_CHAIN.get());
-
-			this.dropSelf(COPPER_LANTERN.get());
-			this.dropSelf(EXPOSED_COPPER_LANTERN.get());
-			this.dropSelf(WEATHERED_COPPER_LANTERN.get());
-			this.dropSelf(OXIDIZED_COPPER_LANTERN.get());
-			this.dropSelf(WAXED_COPPER_LANTERN.get());
-			this.dropSelf(WAXED_EXPOSED_COPPER_LANTERN.get());
-			this.dropSelf(WAXED_WEATHERED_COPPER_LANTERN.get());
-			this.dropSelf(WAXED_OXIDIZED_COPPER_LANTERN.get());
 
 			this.blockFamily(COBBLESTONE_BRICKS_FAMILY);
 			this.blockFamily(COBBLESTONE_TILES_FAMILY);
@@ -440,7 +313,6 @@ public class CCLootTableProvider extends LootTableProvider {
 			this.blockFamily(WAXED_OXIDIZED_COPPER_BRICKS_FAMILY);
 
 			this.add(CUPRIC_FIRE.get(), noDrop());
-			this.dropSelf(CUPRIC_LANTERN.get());
 			this.dropSelf(CUPRIC_TORCH.get());
 			this.dropOther(CUPRIC_WALL_TORCH.get(), CUPRIC_TORCH.get());
 			this.add(CUPRIC_CAMPFIRE.get(), (block) -> createSilkTouchDispatchTable(block, applyExplosionCondition(block, LootItem.lootTableItem(Items.RAW_COPPER).apply(SetItemCountFunction.setCount(ConstantValue.exactly(1.0F))))));
@@ -452,9 +324,7 @@ public class CCLootTableProvider extends LootTableProvider {
 			this.dropSelf(STRIPPED_AZALEA_WOOD.get());
 			this.dropSelf(AZALEA_SIGNS.getFirst().get());
 			this.dropSelf(AZALEA_HANGING_SIGNS.getFirst().get());
-			this.dropSelf(AZALEA_PRESSURE_PLATE.get());
 			this.dropSelf(AZALEA_TRAPDOOR.get());
-			this.dropSelf(AZALEA_BUTTON.get());
 			this.dropSelf(AZALEA_FENCE.get());
 			this.dropSelf(AZALEA_FENCE_GATE.get());
 			this.dropSelf(AZALEA_BOARDS.get());
@@ -467,25 +337,6 @@ public class CCLootTableProvider extends LootTableProvider {
 			this.dropWhenSilkTouch(CHISELED_AZALEA_BOOKSHELF.get());
 			this.add(AZALEA_CABINET.get(), this::createNameableBlockEntityTable);
 			this.dropSelf(AZALEA_SHELF.get());
-
-			this.dropSelf(FALSE_HOPE.get());
-			this.dropSelf(MOSCHATEL.get());
-			this.add(CAVE_GROWTHS.get(), BlockLootSubProvider::createShearsOnlyDrop);
-			this.add(LURID_CAVE_GROWTHS.get(), BlockLootSubProvider::createShearsOnlyDrop);
-			this.add(WISPY_CAVE_GROWTHS.get(), BlockLootSubProvider::createShearsOnlyDrop);
-			this.add(GRAINY_CAVE_GROWTHS.get(), BlockLootSubProvider::createShearsOnlyDrop);
-			this.add(WEIRD_CAVE_GROWTHS.get(), BlockLootSubProvider::createShearsOnlyDrop);
-			this.add(ZESTY_CAVE_GROWTHS.get(), BlockLootSubProvider::createShearsOnlyDrop);
-
-			this.dropPottedContents(POTTED_FALSE_HOPE.get());
-
-			this.dropPottedContents(POTTED_MOSCHATEL.get());
-			this.dropPottedContents(POTTED_CAVE_GROWTHS.get());
-			this.dropPottedContents(POTTED_LURID_CAVE_GROWTHS.get());
-			this.dropPottedContents(POTTED_WISPY_CAVE_GROWTHS.get());
-			this.dropPottedContents(POTTED_GRAINY_CAVE_GROWTHS.get());
-			this.dropPottedContents(POTTED_WEIRD_CAVE_GROWTHS.get());
-			this.dropPottedContents(POTTED_ZESTY_CAVE_GROWTHS.get());
 
 			this.dropSelf(SADDLED_EGG.get());
 		}
@@ -508,6 +359,19 @@ public class CCLootTableProvider extends LootTableProvider {
 			if (family.getVariants().containsKey(Variant.CHISELED)) {
 				this.dropSelf(family.get(Variant.CHISELED));
 			}
+		}
+
+		public void add(Predicate<Block> predicate, Function<Block, LootTable.Builder> factory) {
+			BLOCKS.getDeferredRegister().getEntries().forEach(holder -> {
+				Block block = holder.get();
+				if (predicate.test(block)) {
+					this.add(block, factory);
+				}
+			});
+		}
+
+		public <T extends Block> void add(Class<T> clazz, Function<T, LootTable.Builder> factory) {
+			this.add(clazz::isInstance, (Function<Block, LootTable.Builder>) factory);
 		}
 
 		protected LootTable.Builder createCoalDrops(Block block) {
@@ -550,7 +414,7 @@ public class CCLootTableProvider extends LootTableProvider {
 					);
 		}
 
-		protected LootTable.Builder createToolboxDrop(Block block) {
+		protected LootTable.Builder createToolboxDrops(Block block) {
 			return LootTable.lootTable().withPool(applyExplosionCondition(block, LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F)).add(LootItem.lootTableItem(block).apply(CopyComponentsFunction.copyComponents(CopyComponentsFunction.Source.BLOCK_ENTITY)
 					.include(DataComponents.CUSTOM_NAME)
 					.include(DataComponents.CONTAINER)
@@ -568,7 +432,7 @@ public class CCLootTableProvider extends LootTableProvider {
 
 		@Override
 		public Iterable<Block> getKnownBlocks() {
-			return BuiltInRegistries.BLOCK.stream().filter(block -> BuiltInRegistries.BLOCK.getKey(block).getNamespace().equals(CavernsAndChasms.MOD_ID)).collect(Collectors.toSet());
+			return BLOCKS.getDeferredRegister().getEntries().stream().map(DeferredHolder::get).collect(Collectors.toSet());
 		}
 	}
 
@@ -691,7 +555,8 @@ public class CCLootTableProvider extends LootTableProvider {
 
 		@Override
 		public Stream<EntityType<?>> getKnownEntityTypes() {
-			return BuiltInRegistries.ENTITY_TYPE.stream().filter(entity -> BuiltInRegistries.ENTITY_TYPE.getKey(entity).getNamespace().equals(CavernsAndChasms.MOD_ID) || entity == EntityType.SILVERFISH);
+			return Stream.concat(ENTITY_TYPES.getDeferredRegister().getEntries().stream().map(DeferredHolder::get),
+					Stream.of(EntityType.SILVERFISH));
 		}
 
 		@Override

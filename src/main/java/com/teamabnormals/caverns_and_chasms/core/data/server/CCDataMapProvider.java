@@ -125,7 +125,8 @@ public class CCDataMapProvider extends DataMapProvider {
 				.add(CCItems.SILVER_INGOT, new PlaceableItem(CCBlocks.SILVER_INGOT, provider), false)
 				.add(CCItems.TIN_INGOT, new PlaceableItem(CCBlocks.TIN_INGOT, provider), false)
 				.add(CCItems.NECROMIUM_INGOT, new PlaceableItem(CCBlocks.NECROMIUM_INGOT, provider), false)
-				.add(CCConstants.EUMUS_BRICK, new PlaceableItem(EUMUS_BRICK, provider), false, CCRecipeProvider.ENDERGETIC_LOADED);
+				.add(CCConstants.EUMUS_BRICK, new PlaceableItem(EUMUS_BRICK, provider), false, CCRecipeProvider.ENDERGETIC_LOADED)
+				.add(CCConstants.RESIN_BRICK, new PlaceableItem(RESIN_BRICK, provider), false, CCRecipeProvider.VANILLA_BACKPORT_LOADED);
 
 		this.builder(NeoForgeDataMaps.VIBRATION_FREQUENCIES)
 				.add(CCGameEvents.TIN_DEFLECT, new VibrationFrequency(2), false)

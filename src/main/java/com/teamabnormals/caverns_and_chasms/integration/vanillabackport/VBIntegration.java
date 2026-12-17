@@ -1,8 +1,10 @@
 package com.teamabnormals.caverns_and_chasms.integration.vanillabackport;
 
 import com.blackgear.vanillabackport.common.level.blocks.ShelfBlock;
+import com.blackgear.vanillabackport.common.level.blocks.properties.SharedBlockProperties;
 import com.blackgear.vanillabackport.common.level.items.spear.SpearItem;
 import com.blackgear.vanillabackport.common.registries.blocks.ModBlockEntities;
+import com.blackgear.vanillabackport.common.registries.blocks.ModBlocks;
 import com.teamabnormals.caverns_and_chasms.core.other.CCTiers.CCArmorMaterials;
 import com.teamabnormals.caverns_and_chasms.core.other.CCTiers.CCItemTiers;
 import com.teamabnormals.caverns_and_chasms.core.registry.CCBlocks;
@@ -15,12 +17,14 @@ import net.minecraft.world.item.Item.Properties;
 import net.minecraft.world.item.Tiers;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.WeatheringCopper.WeatherState;
+import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.BlockEntityTypeAddBlocksEvent;
 
 import java.util.function.Supplier;
 
 public class VBIntegration {
+	public static final BlockBehaviour.Properties RESIN_BRICK = SharedBlockProperties.RESIN_BRICKS;
 	public static final Supplier<Block> AZALEA_SHELF = () -> new ShelfBlock(CCProperties.AZALEA.shelf());
 
 	public static final Supplier<Item> COPPER_SPEAR = createCopperSpear(WeatherState.UNAFFECTED);

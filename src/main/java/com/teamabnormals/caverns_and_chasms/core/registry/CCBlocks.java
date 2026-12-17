@@ -699,7 +699,8 @@ public class CCBlocks {
 
 	public static final DeferredBlock<Block> BRICK = BLOCKS.createPlacedItem("brick", () -> new IngotBlock(() -> Items.BRICK, BlockBehaviour.Properties.ofFullCopy(Blocks.BRICKS)));
 	public static final DeferredBlock<Block> NETHER_BRICK = BLOCKS.createPlacedItem("nether_brick", () -> new IngotBlock(() -> Items.NETHER_BRICK, BlockBehaviour.Properties.ofFullCopy(Blocks.NETHER_BRICKS)));
-	public static final DeferredBlock<Block> EUMUS_BRICK = BLOCKS.createPlacedItem("eumus_brick", () -> new IngotBlock(() -> BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("endergetic", "eumus_brick")), Properties.of().mapColor(MapColor.TERRACOTTA_PURPLE).sound(SoundType.STONE).strength(2, 30)));
+	public static final DeferredBlock<Block> EUMUS_BRICK = BLOCKS.createPlacedItem("eumus_brick", () -> new IngotBlock(() -> BuiltInRegistries.ITEM.get(CCConstants.EUMUS_BRICK), Properties.of().mapColor(MapColor.TERRACOTTA_PURPLE).sound(SoundType.STONE).strength(2, 30)));
+	public static final DeferredBlock<Block> RESIN_BRICK = BLOCKS.createPlacedItem("resin_brick", () -> new IngotBlock(() -> BuiltInRegistries.ITEM.get(CCConstants.RESIN_BRICK), CompatUtil.vanillaBackport() ? VBIntegration.RESIN_BRICK : Properties.of().mapColor(MapColor.TERRACOTTA_ORANGE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().sound(SoundType.STONE).strength(1.5F, 6.0F)));
 
 	public static final DeferredBlock<Block> SADDLED_EGG = BLOCKS.createBlock("saddled_egg", () -> new SaddledEggBlock(CCProperties.SADDLED_EGG));
 

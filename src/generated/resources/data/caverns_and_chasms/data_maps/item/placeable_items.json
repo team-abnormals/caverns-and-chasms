@@ -62,6 +62,15 @@
     },
     "minecraft:netherite_ingot": {
       "placed_item": "caverns_and_chasms:netherite_ingot_placed"
+    },
+    "minecraft:resin_brick": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "vanillabackport"
+        }
+      ],
+      "placed_item": "caverns_and_chasms:resin_brick_placed"
     }
   }
 }
