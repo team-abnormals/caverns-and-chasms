@@ -1,1 +1,2 @@
+- Added placeable Resin Brick when Vanilla Backport is present
 - Fixed a minor issue with Copper Spears & Nautilus Armor creative tab insertion
