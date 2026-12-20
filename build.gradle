@@ -83,8 +83,8 @@ dependencies {
     runtimeOnly "mezz.jei:jei-${mc_version}-neoforge:${jei}"
 
     datagenCompile "maven.modrinth:farmers-delight:${mc_version}-${farmers_delight}"
-    datagenCompile "maven.modrinth:vanillabackport:${vanillabackport}"
-    datagenCompile "maven.modrinth:platform:${platform}"
+    implementation "maven.modrinth:vanillabackport:${vanillabackport}"
+    implementation "maven.modrinth:platform:${platform}"
     compileOnly "maven.modrinth:quark:${quark}"
     compileOnly "maven.modrinth:zeta:${zeta}"
 }
