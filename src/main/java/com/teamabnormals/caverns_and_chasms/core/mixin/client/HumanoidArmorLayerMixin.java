@@ -10,6 +10,7 @@ import com.teamabnormals.caverns_and_chasms.common.item.CCArmorTrim;
 import com.teamabnormals.caverns_and_chasms.common.item.SubtlePotion;
 import com.teamabnormals.caverns_and_chasms.common.item.TetherPotionItem;
 import com.teamabnormals.caverns_and_chasms.common.item.TrimModifierSmithingTemplateItem;
+import com.teamabnormals.caverns_and_chasms.core.CCConfig;
 import com.teamabnormals.caverns_and_chasms.core.CavernsAndChasms;
 import com.teamabnormals.caverns_and_chasms.core.other.tags.CCItemTags;
 import com.teamabnormals.caverns_and_chasms.core.registry.CCItems;
@@ -130,11 +131,7 @@ public abstract class HumanoidArmorLayerMixin<T extends LivingEntity, M extends 
 			model.body.visible = true;
 			model.rightArm.visible = true;
 			model.leftArm.visible = true;
-			if (entity.getItemBySlot(EquipmentSlot.CHEST).is(ItemTags.CHEST_ARMOR)) {
-				setScale(model.head, 0.95F);
-			} else {
-				setScale(model.head, 1.02F);
-			}
+			setScale(model.head, (entity.getItemBySlot(EquipmentSlot.CHEST).is(ItemTags.CHEST_ARMOR) ? CCConfig.CLIENT.cowlArmorDeformation.get() : CCConfig.CLIENT.cowlHelmetDeformation.get()).floatValue());
 		}
 	}
 

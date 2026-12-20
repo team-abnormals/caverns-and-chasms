@@ -18,7 +18,7 @@ public class CCConstants {
 	public static final ResourceLocation GOLDEN_NAUTILUS_ARMOR = ResourceLocation.withDefaultNamespace("golden_nautilus_armor");
 	public static final ResourceLocation NETHERITE_NAUTILUS_ARMOR = ResourceLocation.withDefaultNamespace("netherite_nautilus_armor");
 
-	public static final ResourceLocation STONE_KNIFE = ResourceLocation.fromNamespaceAndPath(CompatUtil.FARMERS_DELIGHT, "stone_knife");
+	public static final ResourceLocation FLINT_KNIFE = ResourceLocation.fromNamespaceAndPath(CompatUtil.FARMERS_DELIGHT, "flint_knife");
 	public static final ResourceLocation GOLDEN_KNIFE = ResourceLocation.fromNamespaceAndPath(CompatUtil.FARMERS_DELIGHT, "golden_knife");
 	public static final ResourceLocation NETHERITE_KNIFE = ResourceLocation.fromNamespaceAndPath(CompatUtil.FARMERS_DELIGHT, "netherite_knife");
 }

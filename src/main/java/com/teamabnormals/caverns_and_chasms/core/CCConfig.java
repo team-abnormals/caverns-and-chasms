@@ -107,6 +107,9 @@ public class CCConfig {
 	}
 
 	public static class Client {
+		public final DoubleValue cowlArmorDeformation;
+		public final DoubleValue cowlHelmetDeformation;
+
 		public final BooleanValue compassesDisplayPosition;
 		public final BooleanValue depthGaugesDisplayPosition;
 		public final BooleanValue barometersDisplayWeather;
@@ -117,6 +120,10 @@ public class CCConfig {
 
 		public Client(ModConfigSpec.Builder builder) {
 			builder.push("items");
+			builder.push("cowl");
+			cowlArmorDeformation = builder.comment("The scale for how much a chestplate under a cowl is shrunk by to avoid clipping with the armor").defineInRange("Cowl armor deformation", 0.99D, 0.0D, 2.0D);
+			cowlHelmetDeformation = builder.comment("The scale for how much the cowl is grown by to avoid clipping with the outer skin layers").defineInRange("Cowl helmet deformation", 1.05D, 0.0D, 2.0D);
+			builder.pop();
 			builder.push("compass");
 			compassesDisplayPosition = builder.comment("Compasses display X and Z coordinates in the item description").define("Compasses display position", true);
 			builder.pop();

@@ -1,2 +1,6 @@
-- Added placeable Resin Brick when Vanilla Backport is present
-- Fixed a minor issue with Copper Spears & Nautilus Armor creative tab insertion
+- Added Tridents to the regular Trial Token loot pool with a 0.625% chance
+- Added Heavy Cores to the Ominous Trial Token loot pool with a 2.5% chance
+- Rats now must be *not* sitting to go on your shoulder, not the other way around
+- Fixed integration spears rendering incorrectly
+- Fixed integration knives not being present in Creative
+- Fixed some scaling issues with Cowls and added a client config for it
