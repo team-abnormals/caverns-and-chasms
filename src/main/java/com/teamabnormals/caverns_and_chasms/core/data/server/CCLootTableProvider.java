@@ -605,8 +605,9 @@ public class CCLootTableProvider extends LootTableProvider {
 
 			consumer.accept(CCLootTables.TRIAL_CHAMBERS_TOKEN, LootTable.lootTable().withPool(LootPool.lootPool()
 							.setRolls(ConstantValue.exactly(1.0F))
-							.add(NestedLootTable.lootTableReference(CCLootTables.TRIAL_CHAMBERS_TOKEN_RARE).setWeight(8))
-							.add(NestedLootTable.lootTableReference(BuiltInLootTables.SPAWNER_TRIAL_CHAMBER_CONSUMABLES).setWeight(2)))
+							.add(NestedLootTable.lootTableReference(CCLootTables.TRIAL_CHAMBERS_TOKEN_RARE).setWeight(127))
+							.add(NestedLootTable.lootTableReference(BuiltInLootTables.SPAWNER_TRIAL_CHAMBER_CONSUMABLES).setWeight(32))
+							.add(LootItem.lootTableItem(Items.TRIDENT).setWeight(1)))
 					.withPool(LootPool.lootPool()
 							.setRolls(UniformGenerator.between(1.0F, 2.0F))
 							.add(NestedLootTable.lootTableReference(BuiltInLootTables.SPAWNER_TRIAL_CHAMBER_CONSUMABLES))));
@@ -628,8 +629,9 @@ public class CCLootTableProvider extends LootTableProvider {
 			consumer.accept(CCLootTables.TRIAL_CHAMBERS_TOKEN_OMINOUS, LootTable.lootTable()
 					.withPool(LootPool.lootPool()
 							.setRolls(ConstantValue.exactly(1.0F))
-							.add(NestedLootTable.lootTableReference(CCLootTables.TRIAL_CHAMBERS_TOKEN_OMINOUS_RARE).setWeight(8))
-							.add(NestedLootTable.lootTableReference(BuiltInLootTables.SPAWNER_OMINOUS_TRIAL_CHAMBER_CONSUMABLES).setWeight(2)))
+							.add(NestedLootTable.lootTableReference(CCLootTables.TRIAL_CHAMBERS_TOKEN_OMINOUS_RARE).setWeight(31))
+							.add(NestedLootTable.lootTableReference(BuiltInLootTables.SPAWNER_OMINOUS_TRIAL_CHAMBER_CONSUMABLES).setWeight(8))
+							.add(LootItem.lootTableItem(Items.HEAVY_CORE).setWeight(1)))
 					.withPool(LootPool.lootPool()
 							.setRolls(UniformGenerator.between(1.0F, 2.0F))
 							.add(NestedLootTable.lootTableReference(BuiltInLootTables.SPAWNER_OMINOUS_TRIAL_CHAMBER_CONSUMABLES))));
