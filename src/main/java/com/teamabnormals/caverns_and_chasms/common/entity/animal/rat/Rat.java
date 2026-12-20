@@ -485,7 +485,7 @@ public class Rat extends ShoulderRidingEntity implements VariantHolder<RatVarian
 	@Override
 	protected void doPush(Entity entity) {
 		if (!this.isAttachedToEntity()) {
-			if (!this.level().isClientSide && this.isSittingBecauseOrdered() && entity instanceof ServerPlayer player && player == this.getOwner() && player.isCrouching()) {
+			if (!this.level().isClientSide && !this.isSittingBecauseOrdered() && entity instanceof ServerPlayer player && player == this.getOwner() && player.isCrouching()) {
 				this.setEntityOnShoulder(player);
 			} else {
 				super.doPush(entity);
