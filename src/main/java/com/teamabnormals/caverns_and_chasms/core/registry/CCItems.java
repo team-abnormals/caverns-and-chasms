@@ -402,7 +402,11 @@ public class CCItems {
 				.tab(REDSTONE_BLOCKS)
 				.addItemsAfter(of(Items.TNT_MINECART), TMT_MINECART)
 				.tab(SPAWN_EGGS)
-				.addSpawnEggsAlphabetically(DEEPER_SPAWN_EGG, EVENDEEPER_SPAWN_EGG, PEEPER_SPAWN_EGG, MIME_SPAWN_EGG, GLARE_SPAWN_EGG, COPPER_GOLEM_SPAWN_EGG, RAT_SPAWN_EGG, CAVEFISH_SPAWN_EGG, GRAZER_SPAWN_EGG, SADDLED_GRAZER_SPAWN_EGG);
+				.addSpawnEggsAlphabetically(DEEPER_SPAWN_EGG, EVENDEEPER_SPAWN_EGG, PEEPER_SPAWN_EGG, MIME_SPAWN_EGG, GLARE_SPAWN_EGG, COPPER_GOLEM_SPAWN_EGG, RAT_SPAWN_EGG, CAVEFISH_SPAWN_EGG, GRAZER_SPAWN_EGG, SADDLED_GRAZER_SPAWN_EGG)
+				.tab(CompatUtil.FARMERS_DELIGHT_TAB)
+				.addItemsAfter(ofID(CCConstants.STONE_KNIFE), COPPER_KNIFE)
+				.addItemsAfter(ofID(CCConstants.GOLDEN_KNIFE), SILVER_KNIFE)
+				.addItemsAfter(ofID(CCConstants.NETHERITE_KNIFE), NECROMIUM_KNIFE);
 	}
 
 	private static void generatePotionEffectTypes(BuildCreativeModeTabContentsEvent event, Predicate<ItemStack> predicate, HolderLookup<Potion> potion, Item potionItem) {

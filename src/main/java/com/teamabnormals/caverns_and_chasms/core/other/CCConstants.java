@@ -1,5 +1,6 @@
 package com.teamabnormals.caverns_and_chasms.core.other;
 
+import com.teamabnormals.blueprint.core.util.CompatUtil;
 import net.minecraft.resources.ResourceLocation;
 
 public class CCConstants {
@@ -16,4 +17,8 @@ public class CCConstants {
 	public static final ResourceLocation IRON_NAUTILUS_ARMOR = ResourceLocation.withDefaultNamespace("iron_nautilus_armor");
 	public static final ResourceLocation GOLDEN_NAUTILUS_ARMOR = ResourceLocation.withDefaultNamespace("golden_nautilus_armor");
 	public static final ResourceLocation NETHERITE_NAUTILUS_ARMOR = ResourceLocation.withDefaultNamespace("netherite_nautilus_armor");
+
+	public static final ResourceLocation STONE_KNIFE = ResourceLocation.fromNamespaceAndPath(CompatUtil.FARMERS_DELIGHT, "stone_knife");
+	public static final ResourceLocation GOLDEN_KNIFE = ResourceLocation.fromNamespaceAndPath(CompatUtil.FARMERS_DELIGHT, "golden_knife");
+	public static final ResourceLocation NETHERITE_KNIFE = ResourceLocation.fromNamespaceAndPath(CompatUtil.FARMERS_DELIGHT, "netherite_knife");
 }
