@@ -84,6 +84,13 @@ public class Cavefish extends AbstractSchoolingFish {
 	}
 
 	@Override
+	public void stopFollowing() {
+		if (this.leader != null) {
+			super.stopFollowing();
+		}
+	}
+
+	@Override
 	public void tick() {
 		super.tick();
 		Level level = this.level();
