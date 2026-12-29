@@ -69,6 +69,7 @@ import net.minecraft.world.entity.animal.IronGolem;
 import net.minecraft.world.entity.animal.Ocelot;
 import net.minecraft.world.entity.animal.horse.AbstractHorse;
 import net.minecraft.world.entity.animal.horse.SkeletonHorse;
+import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.entity.item.FallingBlockEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Creeper;
@@ -872,39 +873,40 @@ public class CCEvents {
 			}
 
 			ItemStack headstack = entity.getItemBySlot(EquipmentSlot.HEAD);
-			if (!level.isClientSide && headstack.is(CCItems.TETHER_POTION)) {
-				TetherPotionItem.updateTetherPotionEffects(entity, headstack, true);
+			if (!level.isClientSide()) {
+				if (headstack.is(CCItems.TETHER_POTION)) {
+					TetherPotionItem.updateTetherPotionEffects(entity, headstack, true);
 
-				PotionContents contents = headstack.get(DataComponents.POTION_CONTENTS);
-				for (MobEffectInstance instance : contents.getAllEffects()) {
-					MobEffect effect = instance.getEffect().value();
-					if (effect.isInstantenous()) {
-						int cooldown = headstack.getOrDefault(CCDataComponents.TETHER_COOLDOWN, 0);
-						if (cooldown > 0) {
-							headstack.set(CCDataComponents.TETHER_COOLDOWN, cooldown - 1);
-						} else {
-							effect.applyInstantenousEffect(entity, entity, entity, instance.getAmplifier(), 1.0D);
-							if (level.isClientSide()) {
+					PotionContents contents = headstack.get(DataComponents.POTION_CONTENTS);
+					for (MobEffectInstance instance : contents.getAllEffects()) {
+						MobEffect effect = instance.getEffect().value();
+						if (effect.isInstantenous()) {
+							int cooldown = headstack.getOrDefault(CCDataComponents.TETHER_COOLDOWN, 0);
+							if (cooldown > 0) {
+								headstack.set(CCDataComponents.TETHER_COOLDOWN, cooldown - 1);
+							} else {
+								effect.applyInstantenousEffect(entity, entity, entity, instance.getAmplifier(), 1.0D);
 								TetherPotionItem.instantEffectParticlesAndSound(level, BlockPos.containing(entity.getEyePosition(1.0F)), contents.getColor());
+								headstack.set(CCDataComponents.TETHER_COOLDOWN, 600);
 							}
-							headstack.set(CCDataComponents.TETHER_COOLDOWN, 600);
 						}
 					}
 				}
-			}
-			if (!level.isClientSide && headstack.getItem() == CCItems.TRAIL_POTION.get()) {
-				MovingPlayer player = entity instanceof MovingPlayer ? (MovingPlayer) entity : null;
-				boolean moving = player == null && (!entity.getDeltaMovement().equals(new Vec3(0, -0.0784000015258789, 0)) && !entity.getDeltaMovement().equals(Vec3.ZERO));
-				if (entity.tickCount % 5 == 0) {
-					if (player != null && player.isMoving() || moving) {
-						TrailPotionItem.makeAreaOfEffectCloud(headstack.get(DataComponents.POTION_CONTENTS), entity, level, false);
+
+				if (headstack.is(CCItems.TRAIL_POTION.get())) {
+					MovingPlayer player = entity instanceof MovingPlayer ? (MovingPlayer) entity : null;
+					boolean moving = player == null && !(entity instanceof ArmorStand) && (!entity.getDeltaMovement().equals(new Vec3(0, -0.0784000015258789, 0))&&!entity.getDeltaMovement().equals(Vec3.ZERO));
+					if (entity.tickCount % 5 == 0) {
+						if (player != null && player.isMoving() || moving) {
+							TrailPotionItem.makeAreaOfEffectCloud(headstack.get(DataComponents.POTION_CONTENTS), entity, level, false);
+						}
 					}
 				}
-			}
 
-			if (!level.isClientSide && entity instanceof Mob mob && mob.getTarget() instanceof Rat rat && rat.isWounded() && mob.getLastHurtByMob() != null && mob.getLastHurtByMob() != rat) {
-				mob.setTarget(null);
-				mob.targetSelector.getAvailableGoals().stream().filter(WrappedGoal::isRunning).filter(wrappedGoal -> wrappedGoal.getGoal() instanceof HurtByTargetGoal).findFirst().ifPresent(Goal::stop);
+				if (entity instanceof Mob mob && mob.getTarget() instanceof Rat rat && rat.isWounded() && mob.getLastHurtByMob() != null && mob.getLastHurtByMob() != rat) {
+					mob.setTarget(null);
+					mob.targetSelector.getAvailableGoals().stream().filter(WrappedGoal::isRunning).filter(wrappedGoal -> wrappedGoal.getGoal() instanceof HurtByTargetGoal).findFirst().ifPresent(Goal::stop);
+				}
 			}
 		}
 	}

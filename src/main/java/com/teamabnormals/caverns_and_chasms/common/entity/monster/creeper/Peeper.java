@@ -105,6 +105,7 @@ public class Peeper extends CCCreeper {
 			if (this.getTarget() instanceof MovingPlayer player) {
 				if (!player.isMoving()) {
 					speedAttribute.addTransientModifier(FREEZE_MODIFIER);
+					this.setDeltaMovement(0.0D, this.getDeltaMovement().y, 0.0D);
 					this.getLookControl().setLookAt(this.getTarget().getX(), this.getTarget().getEyeY(), this.getTarget().getZ());
 				} else {
 					this.followingTicks++;
