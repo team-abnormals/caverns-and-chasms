@@ -55,6 +55,8 @@ public class DeeperHeadRenderer extends SkullBlockRenderer {
 	}
 
 	private void renderDeeperSkull(@Nullable Direction direction, float rot, float anim, PoseStack poseStack, MultiBufferSource buffer, int packedLight, SkullBlock.Type skullblocktype, Holder<DeeperHat> hat) {
+		boolean hasHat = hat != null && !hat.is(CCDeeperHats.NONE);
+
 		poseStack.pushPose();
 		if (direction == null) {
 			poseStack.translate(0.5F, 0.0F, 0.5F);
@@ -65,10 +67,10 @@ public class DeeperHeadRenderer extends SkullBlockRenderer {
 		poseStack.scale(-1.0F, -1.0F, 1.0F);
 		VertexConsumer vertexconsumer = buffer.getBuffer(RenderType.entityCutoutNoCull(skullblocktype == CCSkullTypes.EVENDEEPER ? EVENDEEPER_TEXTURE : DEEPER_TEXTURE));
 		DeeperHeadModel model = skullblocktype == CCSkullTypes.EVENDEEPER ? this.evendeeperModel : this.deeperModel;
-		model.setHatVisibility(!hat.is(CCDeeperHats.NONE));
+		model.setHatVisibility(hasHat);
 		model.setupAnim(anim, rot, 0.0F);
 		model.renderToBuffer(poseStack, vertexconsumer, packedLight, OverlayTexture.NO_OVERLAY);
-		if (!hat.is(CCDeeperHats.NONE)) {
+		if (hasHat) {
 			vertexconsumer = buffer.getBuffer(RenderType.entityTranslucent((skullblocktype == CCSkullTypes.EVENDEEPER ? hat.value().assets().evendeeperTexture() : hat.value().assets().deeperTexture()).withPath(path -> "textures/" + path + ".png")));
 			model.renderToBuffer(poseStack, vertexconsumer, packedLight, OverlayTexture.NO_OVERLAY);
 		}

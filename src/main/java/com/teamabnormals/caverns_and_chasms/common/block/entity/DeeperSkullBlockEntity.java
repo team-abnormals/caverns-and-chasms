@@ -10,12 +10,11 @@ import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.entity.SkullBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import org.checkerframework.checker.nullness.qual.NonNull;
 
+import javax.annotation.Nullable;
 import java.util.Optional;
 
 public class DeeperSkullBlockEntity extends SkullBlockEntity {
@@ -46,9 +45,9 @@ public class DeeperSkullBlockEntity extends SkullBlockEntity {
 				.ifPresent(this::setHat);
 	}
 
-	@NonNull
+	@Nullable
 	public Holder<DeeperHat> getHat() {
-		return this.hat != null ? this.hat :this.level.registryAccess().lookupOrThrow(CCRegistries.DEEPER_HAT).getOrThrow(CCDeeperHats.NONE);
+		return this.hat != null ? this.hat : this.level != null ? this.level.registryAccess().lookupOrThrow(CCRegistries.DEEPER_HAT).getOrThrow(CCDeeperHats.NONE) : null;
 	}
 
 	public void setHat(Holder<DeeperHat> hat) {
