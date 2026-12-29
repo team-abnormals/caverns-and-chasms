@@ -7,5 +7,6 @@
   "conditions": {
     "structure": true
   },
+  "sound": "caverns_and_chasms:block.cave_growths.place",
   "spreads_block_on_explosion": true
 }

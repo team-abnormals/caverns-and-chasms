@@ -12,6 +12,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.RegistryFileCodec;
 import net.minecraft.resources.RegistryFixedCodec;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.random.Weight;
 import net.minecraft.util.random.WeightedEntry;
@@ -25,11 +26,12 @@ import java.util.List;
 import java.util.Optional;
 import java.util.function.Predicate;
 
-public record DeeperHat(DeeperHatAssetGroup assets, Holder<Block> block, boolean spreadsBlockOnExplosion, DeeperHatSpawnConditions conditions) implements WeightedEntry, Predicate<ItemStack> {
+public record DeeperHat(DeeperHatAssetGroup assets, Holder<Block> block, Optional<Holder<SoundEvent>> placeSound, boolean spreadsBlockOnExplosion, DeeperHatSpawnConditions conditions) implements WeightedEntry, Predicate<ItemStack> {
 	public static final Codec<DeeperHat> DIRECT_CODEC = RecordCodecBuilder.create(instance -> {
 		return instance.group(
 				DeeperHatAssetGroup.CODEC.fieldOf("assets").forGetter(entry -> entry.assets),
 				RegistryFixedCodec.create(Registries.BLOCK).fieldOf("block").forGetter(entry -> entry.block),
+				RegistryFixedCodec.create(Registries.SOUND_EVENT).optionalFieldOf("sound").forGetter(entry -> entry.placeSound),
 				Codec.BOOL.fieldOf("spreads_block_on_explosion").forGetter(entry -> entry.spreadsBlockOnExplosion),
 				DeeperHatSpawnConditions.CODEC.fieldOf("conditions").forGetter(entry -> entry.conditions)
 		).apply(instance, DeeperHat::new);

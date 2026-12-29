@@ -3,7 +3,6 @@ package com.teamabnormals.caverns_and_chasms.common.block;
 import com.teamabnormals.caverns_and_chasms.common.block.entity.DeeperSkullBlockEntity;
 import com.teamabnormals.caverns_and_chasms.common.entity.monster.creeper.DeeperHat;
 import com.teamabnormals.caverns_and_chasms.core.registry.CCRegistries;
-import com.teamabnormals.caverns_and_chasms.core.registry.CCSoundEvents;
 import com.teamabnormals.caverns_and_chasms.core.registry.datapack.CCDeeperHats;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -76,7 +75,7 @@ public class DeeperSkullBlock extends SkullBlock {
 				Holder<DeeperHat> hat = DeeperHat.getHatForItem(level.registryAccess(), itemstack);
 				if (DeeperHat.canApplyTo(hat, blockentity.getHat())) {
 					if (!level.isClientSide) {
-						level.playSound(null, pos, CCSoundEvents.CAVE_GROWTHS_PLACE.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
+						hat.value().placeSound().ifPresent(sound -> level.playSound(null, pos, sound.value(), SoundSource.BLOCKS, 1.0F, 1.0F));
 						blockentity.setHat(hat);
 					}
 					if (!player.getAbilities().instabuild)

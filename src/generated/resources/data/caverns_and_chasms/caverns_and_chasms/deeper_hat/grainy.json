@@ -8,5 +8,6 @@
     "biomes": "#caverns_and_chasms:has_feature/grainy_cave_growths",
     "y_level": 0
   },
+  "sound": "caverns_and_chasms:block.cave_growths.place",
   "spreads_block_on_explosion": true
 }
