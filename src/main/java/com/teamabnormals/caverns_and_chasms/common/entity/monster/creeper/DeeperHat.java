@@ -48,8 +48,8 @@ public record DeeperHat(DeeperHatAssetGroup assets, Holder<Block> block, boolean
 		return null;
 	}
 
-	public static boolean canApplyTo(Holder<DeeperHat> old, Holder<DeeperHat> existing) {
-		return old != null && !old.is(CCDeeperHats.NONE) && old != existing && existing.value().block().value().defaultBlockState().canBeReplaced();
+	public static boolean canApplyTo(Holder<DeeperHat> newHat, Holder<DeeperHat> oldHat) {
+		return newHat != null && !newHat.is(CCDeeperHats.NONE) && newHat != oldHat && oldHat.value().block().value().defaultBlockState().canBeReplaced();
 	}
 
 	@Override

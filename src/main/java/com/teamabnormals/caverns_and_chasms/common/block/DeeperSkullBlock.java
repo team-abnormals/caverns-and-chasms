@@ -74,7 +74,7 @@ public class DeeperSkullBlock extends SkullBlock {
 				}
 			} else {
 				Holder<DeeperHat> hat = DeeperHat.getHatForItem(level.registryAccess(), itemstack);
-				if (hat != null && DeeperHat.canApplyTo(hat, blockentity.getHat())) {
+				if (DeeperHat.canApplyTo(hat, blockentity.getHat())) {
 					if (!level.isClientSide) {
 						level.playSound(null, pos, CCSoundEvents.CAVE_GROWTHS_PLACE.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
 						blockentity.setHat(hat);

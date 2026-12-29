@@ -33,7 +33,7 @@ public class DeeperSkullBlockEntity extends SkullBlockEntity {
 	@Override
 	protected void saveAdditional(CompoundTag tag, Provider registries) {
 		super.saveAdditional(tag, registries);
-		this.hat.unwrapKey().ifPresent(key -> tag.putString("hat", key.location().toString()));
+		this.getHat().unwrapKey().ifPresent(key -> tag.putString("hat", key.location().toString()));
 	}
 
 	@Override
@@ -42,20 +42,13 @@ public class DeeperSkullBlockEntity extends SkullBlockEntity {
 		Optional.ofNullable(ResourceLocation.tryParse(tag.getString("hat")))
 				.map(key -> ResourceKey.create(CCRegistries.DEEPER_HAT, key))
 				.flatMap(key -> registries.lookupOrThrow(CCRegistries.DEEPER_HAT).get(key))
+				.or(() -> registries.lookupOrThrow(CCRegistries.DEEPER_HAT).get(CCDeeperHats.NONE))
 				.ifPresent(this::setHat);
-	}
-
-	@Override
-	public void setLevel(Level level) {
-		super.setLevel(level);
-		if (level != null && this.hat == null) {
-			this.hat = level.registryAccess().lookupOrThrow(CCRegistries.DEEPER_HAT).getOrThrow(CCDeeperHats.NONE);
-		}
 	}
 
 	@NonNull
 	public Holder<DeeperHat> getHat() {
-		return this.hat;
+		return this.hat != null ? this.hat :this.level.registryAccess().lookupOrThrow(CCRegistries.DEEPER_HAT).getOrThrow(CCDeeperHats.NONE);
 	}
 
 	public void setHat(Holder<DeeperHat> hat) {
