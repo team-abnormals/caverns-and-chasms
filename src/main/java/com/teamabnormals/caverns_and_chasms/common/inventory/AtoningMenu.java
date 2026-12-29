@@ -179,23 +179,8 @@ public class AtoningMenu extends AbstractContainerMenu {
 					if (!list.isEmpty()) {
 						this.doDurability(output, i, player);
 						player.onEnchantmentPerformed(input, 0);
-						boolean flag = input.is(Items.BOOK);
-//						if (flag) {
-//							output = new ItemStack(Items.ENCHANTED_BOOK);
-//							CompoundTag tag = input.getTag();
-//							if (tag != null) {
-//								output.setTag(tag.copy());
-//							}
-//
-//							this.enchantSlots.setItem(0, output);
-//						}
-
 						for (EnchantmentInstance enchantment : list) {
-							if (flag) {
-								// EnchantedBookItem.addEnchantment(output, enchantment);
-							} else {
-								output.enchant(enchantment.enchantment, enchantment.level);
-							}
+							output.enchant(enchantment.enchantment, enchantment.level);
 						}
 
 						if (!player.getAbilities().instabuild) {

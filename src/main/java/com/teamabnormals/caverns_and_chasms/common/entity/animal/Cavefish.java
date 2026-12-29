@@ -89,13 +89,7 @@ public class Cavefish extends AbstractSchoolingFish {
 		Level level = this.level();
 
 		if (this.leader != null && !this.leader.isAlive()) {
-			this.leader = null;
-		}
-
-		if (this.isFollower()) {
-			if (!tryMergeSchools(this, this.leader)) {
-				this.stopFollowing();
-			}
+			this.stopFollowing();
 		}
 
 		if (!this.isSchoolFull() && this.random.nextInt(50) == 0) {
@@ -120,9 +114,16 @@ public class Cavefish extends AbstractSchoolingFish {
 		}
 	}
 
+	@Override
+	public void stopFollowing() {
+		if (this.leader != null) {
+			super.stopFollowing();
+		}
+	}
+
 	public boolean isSchoolFull() {
 		AbstractSchoolingFish school = this.isFollower() ? this.leader : this;
-		return school.schoolSize >= school.getMaxSchoolSize();
+		return school != null && school.schoolSize >= school.getMaxSchoolSize();
 	}
 
 	public static boolean tryMergeSchools(AbstractSchoolingFish from, AbstractSchoolingFish to) {

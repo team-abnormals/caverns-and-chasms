@@ -7,6 +7,7 @@ import com.teamabnormals.caverns_and_chasms.core.registry.datapack.CCDeeperHats;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup.Provider;
+import net.minecraft.core.HolderLookup.RegistryLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
@@ -32,16 +33,17 @@ public class DeeperSkullBlockEntity extends SkullBlockEntity {
 	@Override
 	protected void saveAdditional(CompoundTag tag, Provider registries) {
 		super.saveAdditional(tag, registries);
-		this.getHat().unwrapKey().ifPresent(key -> tag.putString("hat", key.location().toString()));
+		tag.putString("hat", Optional.ofNullable(this.getHat()).flatMap(Holder::unwrapKey).orElse(CCDeeperHats.NONE).location().toString());
 	}
 
 	@Override
 	public void loadAdditional(CompoundTag tag, Provider registries) {
 		super.loadAdditional(tag, registries);
+		RegistryLookup<DeeperHat> registry = registries.lookupOrThrow(CCRegistries.DEEPER_HAT);
 		Optional.ofNullable(ResourceLocation.tryParse(tag.getString("hat")))
 				.map(key -> ResourceKey.create(CCRegistries.DEEPER_HAT, key))
-				.flatMap(key -> registries.lookupOrThrow(CCRegistries.DEEPER_HAT).get(key))
-				.or(() -> registries.lookupOrThrow(CCRegistries.DEEPER_HAT).get(CCDeeperHats.NONE))
+				.flatMap(registry::get)
+				.or(() -> registry.get(CCDeeperHats.NONE))
 				.ifPresent(this::setHat);
 	}
 
