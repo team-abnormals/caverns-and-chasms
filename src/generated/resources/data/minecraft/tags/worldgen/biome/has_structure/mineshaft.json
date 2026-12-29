@@ -1,6 +1,7 @@
 {
   "remove": [
-    "minecraft:lush_caves"
+    "#caverns_and_chasms:has_structure/mineshaft_lush",
+    "#caverns_and_chasms:has_structure/mineshaft_ice"
   ],
   "values": []
 }

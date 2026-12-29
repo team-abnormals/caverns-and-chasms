@@ -11,6 +11,8 @@ public class CCConstants {
 	public static final ResourceLocation RESIN_BRICK = ResourceLocation.withDefaultNamespace("resin_brick");
 	public static final ResourceLocation EUMUS_BRICK = ResourceLocation.fromNamespaceAndPath(ENDERGETIC, "eumus_brick");
 
+	public static final ResourceLocation ICE_CAVES = ResourceLocation.withDefaultNamespace("ice_caves");
+
 	public static final ResourceLocation STONE_SPEAR = ResourceLocation.withDefaultNamespace("stone_spear");
 	public static final ResourceLocation GOLDEN_SPEAR = ResourceLocation.withDefaultNamespace("golden_spear");
 	public static final ResourceLocation NETHERITE_SPEAR = ResourceLocation.withDefaultNamespace("netherite_spear");

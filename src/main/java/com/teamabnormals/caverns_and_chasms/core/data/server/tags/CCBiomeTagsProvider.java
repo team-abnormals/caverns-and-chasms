@@ -1,9 +1,11 @@
 package com.teamabnormals.caverns_and_chasms.core.data.server.tags;
 
 import com.teamabnormals.caverns_and_chasms.core.CavernsAndChasms;
+import com.teamabnormals.caverns_and_chasms.core.other.CCConstants;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.BiomeTagsProvider;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.world.level.biome.Biomes;
 import net.neoforged.neoforge.common.Tags;
@@ -41,7 +43,8 @@ public class CCBiomeTagsProvider extends BiomeTagsProvider {
 		this.tag(HAS_VAULT).addTag(BiomeTags.IS_OVERWORLD);
 		this.tag(HAS_TIN_MONOLITH).addTag(BiomeTags.IS_OVERWORLD);
 		this.tag(HAS_MINESHAFT_LUSH).add(Biomes.LUSH_CAVES);
-		this.tag(BiomeTags.HAS_MINESHAFT).remove(Biomes.LUSH_CAVES);
+		this.tag(HAS_MINESHAFT_ICE).addOptional(CCConstants.ICE_CAVES);
+		this.tag(BiomeTags.HAS_MINESHAFT).remove(HAS_MINESHAFT_LUSH, HAS_MINESHAFT_ICE);
 
 		this.tag(HAS_DEEPER).addTag(BiomeTags.IS_OVERWORLD).remove(Tags.Biomes.NO_DEFAULT_MONSTERS);
 		this.tag(HAS_PEEPER).addTag(BiomeTags.IS_OVERWORLD).remove(Tags.Biomes.NO_DEFAULT_MONSTERS);
@@ -52,6 +55,6 @@ public class CCBiomeTagsProvider extends BiomeTagsProvider {
 		this.tag(HAS_GLARE).add(Biomes.LUSH_CAVES);
 		this.tag(HAS_LOST_GOAT).addTag(Tags.Biomes.IS_MOUNTAIN_PEAK).addTag(BiomeTags.IS_HILL).add(Biomes.SNOWY_SLOPES, Biomes.MEADOW, Biomes.GROVE);
 
-		this.tag(HAS_ICE_DEEPER_HATS);
+		this.tag(HAS_ICE_DEEPER_HATS).addOptional(CCConstants.ICE_CAVES);
 	}
 }

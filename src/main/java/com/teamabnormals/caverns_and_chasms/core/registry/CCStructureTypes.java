@@ -222,6 +222,8 @@ public class CCStructureTypes {
 
 	public static class CCStructures {
 		public static final ResourceKey<Structure> MINESHAFT_LUSH = createKey("mineshaft_lush");
+		public static final ResourceKey<Structure> MINESHAFT_ICE = createKey("mineshaft_ice");
+
 		public static final ResourceKey<Structure> TIN_MONOLITH = createKey("tin_monolith");
 		public static final ResourceKey<Structure> FORGE = createKey("forge");
 		public static final ResourceKey<Structure> VAULT = createKey("vault");
@@ -231,6 +233,7 @@ public class CCStructureTypes {
 			HolderGetter<StructureTemplatePool> pools = context.lookup(Registries.TEMPLATE_POOL);
 
 			context.register(MINESHAFT_LUSH, new LushMineshaftStructure(new StructureSettings(biomes.getOrThrow(CCBiomeTags.HAS_MINESHAFT_LUSH), Map.of(), Decoration.UNDERGROUND_STRUCTURES, TerrainAdjustment.NONE), Type.LUSH));
+			context.register(MINESHAFT_ICE, new LushMineshaftStructure(new StructureSettings(biomes.getOrThrow(CCBiomeTags.HAS_MINESHAFT_ICE), Map.of(), Decoration.UNDERGROUND_STRUCTURES, TerrainAdjustment.NONE), Type.ICE));
 
 			context.register(FORGE, new JigsawStructure(
 					new StructureSettings(biomes.getOrThrow(CCBiomeTags.HAS_FORGE), Map.of(), Decoration.UNDERGROUND_STRUCTURES, TerrainAdjustment.BEARD_THIN),

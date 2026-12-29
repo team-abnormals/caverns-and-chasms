@@ -11,6 +11,7 @@ import net.minecraft.util.ByIdMap;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.WorldgenRandom;
@@ -61,7 +62,8 @@ public class LushMineshaftStructure extends Structure {
 	}
 
 	public enum Type implements StringRepresentable {
-		LUSH("lush", () -> CCBlocks.AZALEA_LOG.get(), () -> CCBlocks.AZALEA_PLANKS.get(), () -> CCBlocks.AZALEA_FENCE.get());
+		LUSH("lush", () -> CCBlocks.AZALEA_LOG.get(), () -> CCBlocks.AZALEA_PLANKS.get(), () -> CCBlocks.AZALEA_FENCE.get(), () -> CCBlocks.PINK_SPARKLER.getSecond().get()),
+		ICE("ice", () -> Blocks.SPRUCE_LOG, () -> Blocks.SPRUCE_PLANKS, () -> Blocks.SPRUCE_FENCE, () -> CCBlocks.LIGHT_BLUE_SPARKLER.getSecond().get());
 
 		public static final Codec<LushMineshaftStructure.Type> CODEC = StringRepresentable.fromEnum(LushMineshaftStructure.Type::values);
 		private static final IntFunction<LushMineshaftStructure.Type> BY_ID = ByIdMap.continuous(Enum::ordinal, values(), ByIdMap.OutOfBoundsStrategy.ZERO);
@@ -69,12 +71,14 @@ public class LushMineshaftStructure extends Structure {
 		private final BlockState woodState;
 		private final BlockState planksState;
 		private final BlockState fenceState;
+		private final BlockState sparklerState;
 
-		private Type(String p_227985_, Supplier<Block> p_227986_, Supplier<Block> p_227987_, Supplier<Block> p_227988_) {
+		private Type(String p_227985_, Supplier<Block> p_227986_, Supplier<Block> p_227987_, Supplier<Block> p_227988_, Supplier<Block> sparklerState) {
 			this.name = p_227985_;
 			this.woodState = p_227986_.get().defaultBlockState();
 			this.planksState = p_227987_.get().defaultBlockState();
 			this.fenceState = p_227988_.get().defaultBlockState();
+			this.sparklerState = sparklerState.get().defaultBlockState();
 		}
 
 		public String getName() {
@@ -95,6 +99,10 @@ public class LushMineshaftStructure extends Structure {
 
 		public BlockState getFenceState() {
 			return this.fenceState;
+		}
+
+		public BlockState getSparklerState() {
+			return this.sparklerState;
 		}
 
 		public String getSerializedName() {

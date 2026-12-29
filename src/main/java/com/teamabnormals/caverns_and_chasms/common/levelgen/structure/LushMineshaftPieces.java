@@ -362,6 +362,7 @@ public class LushMineshaftPieces extends MineshaftPieces {
 			if (this.isSupportingBox(level, box, minX, maxX, maxY, z)) {
 				BlockState blockstate = this.type.getPlanksState();
 				BlockState blockstate1 = this.type.getFenceState();
+				BlockState sparklerState = this.type.getSparklerState();
 				this.generateBox(level, box, minX, minY, z, minX, maxY - 1, z, blockstate1.setValue(FenceBlock.WEST, Boolean.valueOf(true)), CAVE_AIR, false);
 				this.generateBox(level, box, maxX, minY, z, maxX, maxY - 1, z, blockstate1.setValue(FenceBlock.EAST, Boolean.valueOf(true)), CAVE_AIR, false);
 				if (random.nextInt(4) == 0) {
@@ -369,8 +370,8 @@ public class LushMineshaftPieces extends MineshaftPieces {
 					this.generateBox(level, box, maxX, maxY, z, maxX, maxY, z, blockstate, CAVE_AIR, false);
 				} else {
 					this.generateBox(level, box, minX, maxY, z, maxX, maxY, z, blockstate, CAVE_AIR, false);
-					this.maybeGenerateBlock(level, box, random, 0.05F, minX + 1, maxY, z - 1, CCBlocks.PINK_SPARKLER.getSecond().get().defaultBlockState().setValue(WallTorchBlock.FACING, Direction.SOUTH));
-					this.maybeGenerateBlock(level, box, random, 0.05F, minX + 1, maxY, z + 1, CCBlocks.PINK_SPARKLER.getSecond().get().defaultBlockState().setValue(WallTorchBlock.FACING, Direction.NORTH));
+					this.maybeGenerateBlock(level, box, random, 0.05F, minX + 1, maxY, z - 1, sparklerState.setValue(WallTorchBlock.FACING, Direction.SOUTH));
+					this.maybeGenerateBlock(level, box, random, 0.05F, minX + 1, maxY, z + 1, sparklerState.setValue(WallTorchBlock.FACING, Direction.NORTH));
 				}
 			}
 		}
