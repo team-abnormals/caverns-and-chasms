@@ -88,48 +88,56 @@ public class Cavefish extends AbstractSchoolingFish {
 		super.tick();
 		Level level = this.level();
 
-		if (this.hasFollowers() && this.isFollower()) {
+		if (this.leader != null && !this.leader.isAlive()) {
+			this.leader = null;
+		}
+
+		if (this.isFollower()) {
 			if (!tryMergeSchools(this, this.leader)) {
 				this.stopFollowing();
 			}
 		}
 
 		if (!this.isSchoolFull() && this.random.nextInt(50) == 0) {
-			List<? extends Cavefish> list = level.getEntitiesOfClass(this.getClass(), this.getBoundingBox().inflate(8.0D, 8.0D, 8.0D),
+			List<? extends Cavefish> list = level.getEntitiesOfClass(this.getClass(), this.getBoundingBox().inflate(8.0D),
 					cavefish -> cavefish != this &&
 							((cavefish.canBeFollowed() && cavefish != this.leader) ||
-									(!this.isFollower() && !this.hasFollowers() && cavefish.schoolSize < cavefish.getMaxSchoolSize() && !cavefish.isFollower())));
+									(!this.isFollower() && !this.hasFollowers() && !cavefish.isFollower() && cavefish.schoolSize < cavefish.getMaxSchoolSize()))
+			);
 
 			for (Cavefish cavefish : list) {
-				if ((this.hasFollowers() || this.isFollower()) && tryMergeSchools(this.isFollower() ? this.leader : this, cavefish)) {
-					break;
-				} else if (!this.isFollower() && !this.hasFollowers()) {
+				if (this.isFollower() || this.hasFollowers()) {
+					AbstractSchoolingFish school = this.isFollower() ? this.leader : this;
+
+					if (tryMergeSchools(school, cavefish)) {
+						break;
+					}
+				} else if (cavefish.canBeFollowed()) {
 					this.startFollowing(cavefish);
 					break;
 				}
-
 			}
 		}
 	}
 
 	public boolean isSchoolFull() {
-		return this.hasFollowers() ? this.schoolSize <= this.getMinSchoolSize() : this.isFollower() && this.leader.schoolSize <= this.getMinSchoolSize();
+		AbstractSchoolingFish school = this.isFollower() ? this.leader : this;
+		return school.schoolSize >= school.getMaxSchoolSize();
 	}
 
 	public static boolean tryMergeSchools(AbstractSchoolingFish from, AbstractSchoolingFish to) {
-		if (from.schoolSize + to.schoolSize <= to.getMaxSchoolSize()) {
-			List<? extends Cavefish> fromFollowers = from.level().getEntitiesOfClass(Cavefish.class, from.getBoundingBox().inflate(8.0D, 8.0D, 8.0D),
-					t -> t.isFollower() && t.leader == from);
-
-			fromFollowers.forEach(follower -> {
-				follower.stopFollowing();
-				follower.startFollowing(to);
-			});
-
-			from.startFollowing(to);
-			return true;
+		if (from == null || to == null || from == to || !from.isAlive() || !to.isAlive() || from.isFollower() || to.isFollower() || from.level() != to.level() || from.schoolSize + to.schoolSize > to.getMaxSchoolSize()) {
+			return false;
 		}
-		return false;
+
+		List<? extends Cavefish> followers = from.level().getEntitiesOfClass(Cavefish.class, from.getBoundingBox().inflate(8.0D), fish -> fish.leader == from);
+		for (Cavefish follower : followers) {
+			follower.stopFollowing();
+			follower.startFollowing(to);
+		}
+
+		from.startFollowing(to);
+		return true;
 	}
 
 	@Override
