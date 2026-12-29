@@ -43,6 +43,7 @@ import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
+import net.neoforged.neoforge.items.wrapper.InvWrapper;
 import net.neoforged.neoforge.items.wrapper.SidedInvWrapper;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
@@ -180,6 +181,8 @@ public class CavernsAndChasms {
 	private void registerCapabilities(RegisterCapabilitiesEvent event) {
 		event.registerBlockEntity(ItemHandler.BLOCK, CCBlockEntityTypes.STORAGE_DUCT.get(), StorageDuctBlockEntity::getCapability);
 		event.registerBlockEntity(ItemHandler.BLOCK, CCBlockEntityTypes.TOOLBOX.get(), SidedInvWrapper::new);
+		event.registerBlockEntity(ItemHandler.BLOCK, CCBlockEntityTypes.SPLURTER.get(), (container, side) -> new InvWrapper(container));
+		event.registerBlockEntity(ItemHandler.BLOCK, CCBlockEntityTypes.SCATTERER.get(), (container, side) -> new InvWrapper(container));
 	}
 
 	public static ResourceLocation location(String path) {
