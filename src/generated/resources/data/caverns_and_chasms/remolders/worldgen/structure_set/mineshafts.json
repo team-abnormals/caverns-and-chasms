@@ -1,12 +1,22 @@
 {
   "molding": "json",
-  "remolder": {
-    "type": "add",
-    "target": "structures[]",
-    "value": {
-      "structure": "caverns_and_chasms:mineshaft_lush",
-      "weight": 1
+  "remolder": [
+    {
+      "type": "add",
+      "target": "structures[]",
+      "value": {
+        "structure": "caverns_and_chasms:mineshaft_lush",
+        "weight": 1
+      }
+    },
+    {
+      "type": "add",
+      "target": "structures[]",
+      "value": {
+        "structure": "caverns_and_chasms:mineshaft_ice",
+        "weight": 1
+      }
     }
-  },
+  ],
   "selector": "minecraft:worldgen/structure_set/mineshafts"
 }

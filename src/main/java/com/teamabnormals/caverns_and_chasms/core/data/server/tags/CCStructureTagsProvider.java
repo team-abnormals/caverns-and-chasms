@@ -18,6 +18,6 @@ public class CCStructureTagsProvider extends StructureTagsProvider {
 
 	@Override
 	public void addTags(Provider provider) {
-		this.tag(StructureTags.MINESHAFT).add(CCStructures.MINESHAFT_LUSH);
+		this.tag(StructureTags.MINESHAFT).add(CCStructures.MINESHAFT_LUSH, CCStructures.MINESHAFT_ICE);
 	}
 }

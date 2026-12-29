@@ -94,9 +94,10 @@ public class CCDataRemolderProvider extends RemolderProvider {
 		HolderGetter<Structure> structures = provider.lookupOrThrow(Registries.STRUCTURE);
 		this.entry("worldgen/structure_set/mineshafts")
 				.path("worldgen/structure_set/mineshafts")
-				.remolder(add(target("structures[]"), value(
-						StructureSet.entry(structures.getOrThrow(CCStructures.MINESHAFT_LUSH), 1), StructureSelectionEntry.CODEC)
-				));
+				.remolder(
+						add(target("structures[]"), value(StructureSet.entry(structures.getOrThrow(CCStructures.MINESHAFT_LUSH), 1), StructureSelectionEntry.CODEC)),
+						add(target("structures[]"), value(StructureSet.entry(structures.getOrThrow(CCStructures.MINESHAFT_ICE), 1), StructureSelectionEntry.CODEC))
+				);
 
 		this.entry("enchantment/efficiency").path("enchantment/efficiency").remolder(add(target("effects[\"minecraft:damage\"]"), value(List.of(new ConditionalEffect<>(
 				new AddValue(LevelBasedValue.perLevel(1.0F, 0.5F)),
