@@ -106,7 +106,7 @@ public class AtoningMenu extends AbstractContainerMenu {
 	public void slotsChanged(Container container) {
 		if (container == this.enchantSlots) {
 			ItemStack stack = container.getItem(0);
-			if (!stack.isEmpty() && stack.isEnchantable()) {
+			if (!stack.isEmpty() && stack.isEnchantable() && stack.isDamageableItem()) {
 				this.access.execute((level, pos) -> {
 					IdMap<Holder<Enchantment>> idmap = level.registryAccess().registryOrThrow(Registries.ENCHANTMENT).asHolderIdMap();
 					float enchPower = 5;
